@@ -413,14 +413,24 @@
       ],
       "stars": 53,
       "release": {
-        "tag": "v0.7.0",
-        "asset": "Jelly5-00.007.000.zip",
-        "size": 60188731,
-        "sha256": "559e067239646ba160be370b9b91de2bee69565c154584f00de2a87adae95a57",
-        "published_at": "2026-10-17T07:17:18Z",
-        "notes": "Jelly5 0.7.0 brings the changes currently on `main` since 0.6.1.\n\n- HDR video reaches an HDR10 TV as HDR10, with clean glass overlays. (#49)\n- Set the playback read-ahead buffer from 30 seconds to 5 minutes. (#54)\n- Show library rows on Home as portrait posters if you prefer. (#48)\n- Choose a title's media version in Options or when you press Play. (#55)\n- Navigate and use media keys with the PlayStation Media Remote. (#12)\n- Sign in with a server address without a scheme: Jelly5 tries HTTPS and HTTP. (#61)\n\n**Update:** close Jelly5 with the PS button, then upload the new `PPSA99505` folder's files over the old ones in `/data/homebrew/PPSA99505/` (with ps5upload or FTP). Your accounts and settings are kept.",
-        "content_version": "00.007.000"
-      }
+        "tag": "v0.8.0",
+        "asset": "Jelly5-00.008.000.zip",
+        "size": 60164394,
+        "sha256": "ae6f31ba261e2e8f0ee83a054fa9d53110e13f3bb5fbcfb72228be4af7ca65cc",
+        "content_version": "00.008.000",
+        "title_name": "Jelly5",
+        "published_at": "2026-11-28T16:46:12Z",
+        "notes": "Jelly5 0.8.0 brings the changes currently on `main` since 0.7.0.\n\n**Playback**\n- Live TV and other streams hold up on slower and longer network paths: a larger receive buffer on every connection the player opens. (#86)\n- After a dropped connection or a stall, sound and picture stay in step, and the hardware decoder waits for the next keyframe instead of giving up. (#87)\n- Older 4:3 and anamorphic video keeps its shape on screen. (#62, #64)\n- Each version of a title resumes where it stopped, and the page shows when a title has several versions. (#57, #69)\n- 5.1 played on stereo is as loud as stereo sources. (#56)\n- HDMI bitstream: receivers get time to follow a format change. (#56)\n\n**Browsing**\n- *Tilfeldig* on a series: a random episode, then the rest of the series in random order. The shuffle buttons for music now say *Tilfeldig* too. (#82)\n- *Recently added* rows on Home go on as you scroll, all the way back to the library's first title. (#59, #83)\n- Home follows your Jellyfin home-screen order even when some of its slots are unset. (#80)\n- Library sources slide in a fixed bar, and left/right stay on them. (#85)\n- A missing date no longer shows as 1 January, year 1. (#71)\n\n**Subtitles**\n- ♪ and other symbols are drawn instead of boxes. (#77, #79)\n- A 100 % subtitle background. (#74, #84)\n\n**Seerr**\n- An opt-in to load pictures straight from TMDB, for Seerr servers whose image cache can't be reached. (#73, #78)\n\n**Build**\n- The release ZIP stores every file as 0777, so unpackers that keep file modes leave a working app. (#56)\n- Text no longer comes out wrong in builds where a part of the program lands on an unlucky file offset. (#70)\n\nThanks to TheUnwelcomed ([Jelly5-IPTV](https://github.com/TheUnwelcomed/Jelly5-IPTV)) and m_stefanski for their fixes.\n\n**Update:** close Jelly5 with the PS button, then upload the new `PPSA99505` folder's files over the old ones in `/data/homebrew/PPSA99505/` (with ps5upload or FTP). Your accounts and settings are kept."
+      },
+      "pins": [
+        {
+          "tag": "v0.7.0",
+          "asset": "Jelly5-00.007.000.zip",
+          "size": 60188731,
+          "sha256": "559e067239646ba160be370b9b91de2bee69565c154584f00de2a87adae95a57",
+          "content_version": "00.007.000"
+        }
+      ]
     },
     {
       "id": "emby5",
@@ -1029,7 +1039,7 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 41,
+      "stars": 42,
       "release": {
         "tag": "v1.4.1",
         "asset": "PSFlyCast-v1.4.1.zip",
@@ -1347,7 +1357,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 424,
+      "stars": 423,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1377,7 +1387,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 540,
+      "stars": 541,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1803,7 +1813,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 883,
+      "stars": 887,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -1850,7 +1860,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 39,
+      "stars": 40,
       "release": {
         "tag": "build28",
         "asset": "PSSwanStation-PS5-PPSA99248-build28.zip",
@@ -2356,7 +2366,7 @@
         "switch",
         "eden"
       ],
-      "stars": 8,
+      "stars": 9,
       "release": {
         "tag": "v6.000.000",
         "asset": "ProsperoEden-v6.000.000.zip",
@@ -2421,7 +2431,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 419,
+      "stars": 420,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2464,7 +2474,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 168,
+      "stars": 169,
       "release": {
         "tag": "v2.5.5",
         "asset": "PPSA11018.zip",
@@ -2568,7 +2578,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1122,
+      "stars": 1121,
       "release": {
         "tag": "v0.12.0",
         "asset": "playden-ps5-0.12.0.zip",
@@ -2663,7 +2673,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1708,
+      "stars": 1709,
       "release": {
         "tag": "vk-285-345",
         "asset": "PS5SX2-vk-285-345.zip",
@@ -3226,7 +3236,7 @@
         "battle-net",
         "world-of-warcraft"
       ],
-      "stars": 21,
+      "stars": 22,
       "release": {
         "tag": "01.000.024",
         "asset": "PPSA99030.zip",
@@ -4616,7 +4626,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 68,
+      "stars": 69,
       "release": {
         "tag": "v0.13.7",
         "asset": "EVOPlayer-v0.13.7-PPSA99039.zip",
@@ -5626,7 +5636,7 @@
         "jailbreak",
         "pldmgr"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "v00.001.004",
         "asset": "PPSA67670.zip",
@@ -5890,16 +5900,24 @@
       ],
       "stars": 16,
       "release": {
-        "tag": "v1.8.5",
+        "tag": "v1.8.6",
         "asset": "PPSA99576.zip",
-        "size": 53497375,
-        "sha256": "90da12138142605f43c6685454ff1f7864ec6105ff16d4730421a425e86cc35a",
-        "content_version": "02.008.005",
+        "size": 53542437,
+        "sha256": "62970009b867bbac91c88787b2d0a46fbfb31e3eb9534898af0b44a8430e06f8",
+        "content_version": "02.008.006",
         "title_name": "PS5SD",
-        "published_at": "2026-11-22T12:22:42Z",
-        "notes": "PS5SD 1.8.5 waits when Civitai limits downloads, fixes the memory hint after a model switch, adds a search to the prompt collections, and keeps showing the steps of a run after its tab was in the background.\n\n## Downloads that the server limits (HTTP 429)\n\nCivitai stopped a LoRA at 855 MB with \"Too Many Requests\". 1.8.4 tried again every few seconds on 16 connections and gave up after about a minute, and the row only showed the bytes.\n\n- All connections of a download now pause together: 30, 60, then 120 s, or as long as the server's Retry-After says (at most 300 s). After seven pauses in a row without progress the download fails.\n- A 429 on the first request is asked again three times.\n- The row says why it waits: \"Civitai limits downloads for now (HTTP 429); trying again in 60 s\".\n- A failed download says what happened and that Retry keeps what came in.\n\nOn the console, the 580 MB LoRA that Civitai limited paused 300 s twice and then finished on its own.\n\n## The memory hint under Generate\n\n- It said \"Larger than every run since PS5SD started\" when it meant \"since the model loaded\". It now says what it checks.\n- It warned at FLUX.3 Klein's own 1024x1024 after a switch from another model. Q6_K at 1024x1024 after Q4_K, the run that failed in 0.7, now runs, so 1024x1024 counts as safe for the family.\n- The hint is checked again after each image of a queue, not only when the queue ends.\n\n## Search in the prompt collections\n\n- A box above the collections finds them by name and by their entries. All the words you type must match, in any order, each at the start of a word: \"red\" finds red and reddish, not colored.\n- A collection whose name does not match lists only the entries that do, and its chip shows \"cosplay (3 of 60)\".\n- Tick all and Tick none act on the shown collections while you search.\n\n## The steps after a tab in the background\n\nThe page asked for its job one look at a time. A look that never came back, such as a request the browser held while the tab was in the background, left the page on \"Queued…\" for good.\n\n- A look now has a time limit, and one that hangs for 15 s is replaced.\n- The page looks at once when its tab is shown again.\n- While your image waits behind another one, the page shows the one that runs: its step (\"Queued · running now: step 14 of 20\"), the bar and its live preview. This happens with Random prompt, where each image is sent when the one before is done: images you add to the queue meanwhile line up before the run's next one.\n\n## Install\n\nUpdate from the homebrew store, or unpack `PPSA99576.zip` into `/data/homebrew/` and let ShadowMountPlus scan.\n\n## Next\n\n[ROADMAP.md](https://github.com/Darkatek7/PS5SD/blob/v1.8.5/ROADMAP.md)"
+        "published_at": "2026-11-28T16:00:00Z",
+        "notes": "PS5SD 1.8.6 refuses a run at once when its LoRAs would leave too little memory, and gives models the Info page that LoRAs have, with example pictures whose settings go into the Create tab ([issue 26](https://github.com/Darkatek7/PS5SD/issues/26)).\n\n## A run whose LoRAs leave too little memory\n\nOn a quantized model (a GGUF, or a checkpoint loaded with `--type`) a LoRA stays in memory next to the weights for the whole run. Krea 2 Turbo Q4_K_M (7.2 GB) with a LoRA of 1.56 GB left 3.26 GiB, and PS5SD ended in the first step without a log line.\n\n- The model's weights and its LoRAs must now leave 4 GiB of the console's memory. A run that would not does not start: the job fails at once with `out_of_memory` and a message with the sizes, for example \"With this model, LoRAs of up to 0.7 GB together fit\". It is not tried again.\n- The hint under Generate says the same before the run, and `POST /ps5sd/v1/app/fit` takes the run's LoRAs.\n\nOn the console, Krea 2 with the 1.56 GB LoRA failed within 2 s and the title went on. Two LoRAs, 0.70 GB together and just under the limit, ran at 1024x1024 in 8 steps (166 s). An SDXL checkpoint loaded as q8_0 and FLUX.2 Klein 9B ran with their LoRAs.\n\n## Info for models\n\n**Info** in a model's **⋯** menu (Models tab, Installed) shows the description, the base model, the link to its Civitai or Hugging Face page, pictures made with it, and your notes. It is kept next to the model's main file as `name.json` and `name.preview.png`, as a LoRA's is. Deleting the model deletes both.\n\n- **Look up online** asks Hugging Face for a model from the catalog (the description is its model card) and Civitai for any other file, by its SHA-256. On the console, Z-Image Turbo came from Hugging Face in 0.5 s; a 6.94 GB SDXL checkpoint took 102 s, nearly all of it for the hash.\n- A model downloaded from a Civitai or Hugging Face link gets its info on its own when the download ends.\n- The list shows a model's preview picture.\n\n## Example pictures\n\nPress a picture in Info, of a model or of a LoRA, to see what it was made with: the prompt, steps, CFG, sampler, seed and size, when Civitai says. A mature picture stays blurred until you press it once. Then:\n\n- **Use its settings** puts the prompt and the settings into the Create tab, as Use all does for your own images. A model's picture loads that model first. LoRAs that the picture used and that are installed go in too; the message names the ones that are not, and a sampler that sd.cpp does not have.\n- **Make it the preview** keeps the picture on the console as the model's or the LoRA's picture.\n- **Save the picture** saves Civitai's whole picture on the device you browse with."
       },
       "pins": [
+        {
+          "tag": "v1.8.5",
+          "asset": "PPSA99576.zip",
+          "size": 53497375,
+          "sha256": "90da12138142605f43c6685454ff1f7864ec6105ff16d4730421a425e86cc35a",
+          "content_version": "02.008.005",
+          "title_name": "PS5SD"
+        },
         {
           "tag": "v1.8.2",
           "asset": "PPSA99576.zip",
@@ -5930,14 +5948,6 @@
           "size": 53181875,
           "sha256": "7fd31e3d4fce995dff6da7e7e214e0fe852952774b79f51f26af5060f28967a7",
           "content_version": "02.003.000",
-          "title_name": "PS5SD"
-        },
-        {
-          "tag": "v1.2.1",
-          "asset": "PPSA99576.zip",
-          "size": 53174697,
-          "sha256": "68b3c340edd19c6404253be27a6e494fb161f7adee79f68a8c6c68bdd4373d75",
-          "content_version": "02.002.001",
           "title_name": "PS5SD"
         }
       ]
