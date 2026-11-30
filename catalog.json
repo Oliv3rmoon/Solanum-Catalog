@@ -411,18 +411,26 @@
         "emby",
         "video"
       ],
-      "stars": 55,
+      "stars": 56,
       "release": {
-        "tag": "v0.8.0",
-        "asset": "Jelly5-00.008.000.zip",
-        "size": 60164394,
-        "sha256": "ae6f31ba261e2e8f0ee83a054fa9d53110e13f3bb5fbcfb72228be4af7ca65cc",
-        "content_version": "00.008.000",
+        "tag": "v0.9.0",
+        "asset": "Jelly5-00.009.000.zip",
+        "size": 60325936,
+        "sha256": "5240f8557f28ea7b877a4051bc21277872a57c5e3388c506714e47d9c5aec338",
+        "content_version": "00.009.000",
         "title_name": "Jelly5",
-        "published_at": "2026-11-28T16:46:12Z",
-        "notes": "Jelly5 0.8.0 brings the changes currently on `main` since 0.7.0.\n\n**Playback**\n- Live TV and other streams hold up on slower and longer network paths: a larger receive buffer on every connection the player opens. (#86)\n- After a dropped connection or a stall, sound and picture stay in step, and the hardware decoder waits for the next keyframe instead of giving up. (#87)\n- Older 4:3 and anamorphic video keeps its shape on screen. (#62, #64)\n- Each version of a title resumes where it stopped, and the page shows when a title has several versions. (#57, #69)\n- 5.1 played on stereo is as loud as stereo sources. (#56)\n- HDMI bitstream: receivers get time to follow a format change. (#56)\n\n**Browsing**\n- *Tilfeldig* on a series: a random episode, then the rest of the series in random order. The shuffle buttons for music now say *Tilfeldig* too. (#82)\n- *Recently added* rows on Home go on as you scroll, all the way back to the library's first title. (#59, #83)\n- Home follows your Jellyfin home-screen order even when some of its slots are unset. (#80)\n- Library sources slide in a fixed bar, and left/right stay on them. (#85)\n- A missing date no longer shows as 1 January, year 1. (#71)\n\n**Subtitles**\n- ♪ and other symbols are drawn instead of boxes. (#77, #79)\n- A 100 % subtitle background. (#74, #84)\n\n**Seerr**\n- An opt-in to load pictures straight from TMDB, for Seerr servers whose image cache can't be reached. (#73, #78)\n\n**Build**\n- The release ZIP stores every file as 0777, so unpackers that keep file modes leave a working app. (#56)\n- Text no longer comes out wrong in builds where a part of the program lands on an unlucky file offset. (#70)\n\nThanks to TheUnwelcomed ([Jelly5-IPTV](https://github.com/TheUnwelcomed/Jelly5-IPTV)) and m_stefanski for their fixes.\n\n**Update:** close Jelly5 with the PS button, then upload the new `PPSA99505` folder's files over the old ones in `/data/homebrew/PPSA99505/` (with ps5upload or FTP). Your accounts and settings are kept."
+        "published_at": "2026-11-29T20:48:40Z",
+        "notes": "Jelly5 0.9.0 brings Jelly5 into the PS VR2.\n\n**PS VR2**\n- Hold R3, or just put the headset on, and Jelly5 moves into the PS VR2. Take it off, and you're back on the TV. Tap R3 to face the screen again.\n- The menus become a room around you: the title's art on a far wall that fades into the dark, the room lit in its colours, rows curving past your shoulders, frosted glass, and the focused card lifting toward you with a little bounce.\n- Films play on a big curved screen in a dark room lit by the picture's edges, with black bars cut away. The controls sit below the picture.\n- 3D films (side by side, over and under), 180° and 360° films, and the screen's size and curve, in a VR format panel (L3).\n- Spatial sound: stereo and 5.1/7.1 as speakers fixed around the screen, so the sound stays put when you turn your head.\n- The PS VR2 Sense controllers work like a DualSense.\n- Works with any TV resolution. The PS VR2 settings only appear once a headset has been found; without one, Jelly5 works as before.\n\nBuilt on [PS5VR](https://github.com/kavera001-dev/PS5VR) by Husam Osman, who showed how to drive the PS VR2 from a native app. Thank you!\n\n**Update:** close Jelly5 with the PS button, then upload the new `PPSA99505` folder's files over the old ones in `/data/homebrew/PPSA99505/` (with ps5upload or FTP). Your accounts and settings are kept."
       },
       "pins": [
+        {
+          "tag": "v0.8.0",
+          "asset": "Jelly5-00.008.000.zip",
+          "size": 60164394,
+          "sha256": "ae6f31ba261e2e8f0ee83a054fa9d53110e13f3bb5fbcfb72228be4af7ca65cc",
+          "content_version": "00.008.000",
+          "title_name": "Jelly5"
+        },
         {
           "tag": "v0.7.0",
           "asset": "Jelly5-00.007.000.zip",
@@ -967,7 +975,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 29,
+      "stars": 30,
       "release": {
         "tag": "v1.0.25",
         "asset": "Crux2-v1.0.25.zip",
@@ -1041,16 +1049,24 @@
       ],
       "stars": 42,
       "release": {
-        "tag": "v1.4.2",
-        "asset": "PSFlyCast-v1.4.2.zip",
-        "size": 22515785,
-        "sha256": "436cacddb09193f36e0d014977d9986e6cc4377ca91d2f8eb81ca97edb261a53",
-        "content_version": "01.003.112",
+        "tag": "v1.4.3",
+        "asset": "PSFlyCast-v1.4.3.zip",
+        "size": 22278842,
+        "sha256": "6c276ff9210a251748960302d37cd42313dace21ec9e64607f1b3f7e858ea772",
+        "content_version": "01.003.117",
         "title_name": "PSFlyCast",
-        "published_at": "2026-11-29T20:09:14Z",
-        "notes": "## New in v1.4.2\n\n**Added**\n\n- **Extended storage** (`/mnt/ext0`, `/mnt/ext1`: an M.2 drive, or a USB drive set as extended storage) is used as the USB drives are: its game folders at the top (flycast, dreamcast, dc, naomi, atomiswave, arcade) are in the library, and Folders and Look For My Files offer it for game folders, BIOS files, save states, covers, cheats and texture packs.\n\n**Changed**\n\n- **Flycast** is its `dev` branch at d025d7726 (29 November 2026): the full MMU emulated for the games that need it (on demand; the others are as fast as before), the SH4's multiply-and-accumulate saturation, the sound chip's DMA abort, games with a generic ID told apart by their disc's volume name, achievements and broadband adapter fixes, and Spanish.\n- **The graphics driver** frees the memory of destroyed buffers before taking more, and waits for the GPU and tries again when memory runs short (Crux2's fix): a high internal resolution, which remakes large render targets, no longer leaves memory held.\n\nYour settings, saves and games are kept when this version is installed over an earlier one.\n\nNot run on a console before this release: v1.4.2's Flycast update (the full MMU emulated on demand among it), extended storage and the driver's memory fix. If something fails, `flycast-boot.log` says where: please attach it to an issue.\n\n## Install or update\n1. Copy the `PPSA99247` folder from the ZIP to your homebrew folder on the console (`/data/homebrew/`), over an older one if you have it, or update from Settings > About > Check for updates.\n2. Your own games in `games/` (or on a USB drive or a network share), your own BIOS in `bios/`. None included, none ever will be.\n3. Read `LEGAL.txt` and `README.md` in the folder. Shaders are compiled again once after the update.\n\n## Reporting problems\nOpen an issue with `flycast-boot.log` from the title folder, copied before PSFlyCast is started again. Never attach games, BIOS files, firmware or keys.\n\n## Source\nThis ZIP was built from this release's tag. The source of every part is public: this repository at the tag (the port, its interface, Flycast and the libraries it carries, its own patches to Mesa's RADV in `shell/ps5/mesa/`, and `shell/ps5/build-radv-psflycast.sh`, which makes the driver), Crux2's driver patches at [`08c3507a3ac3`](https://github.com/Press5elect/Crux2/tree/08c3507a3ac3f3f904cb36f02cef1f36335a67bc/ps5/patches/mesa-27), PS5_Mesa at [`1ba9874f4786`](https://github.com/mihawk-99/PS5_Mesa/tree/1ba9874f478657ccf6da72ce55f0260164cc0bd0), and every other part at the revision `licenses/README.txt` and `licenses/components.json` in the ZIP name. The app as a whole is distributed under the GPL, version 3, with the additional terms in `licenses/psflycast/ADDITIONAL-TERMS.txt`: keep the credit to Press5elect."
+        "published_at": "2026-11-30T06:54:32Z",
+        "notes": "## New in v1.4.3\n\n**Added**\n\n- **Extended storage** (`/mnt/ext0`, `/mnt/ext1`: an M.2 drive, or a USB drive set as extended storage) is used as the USB drives are: its game folders at the top (flycast, dreamcast, dc, naomi, atomiswave, arcade) are in the library, and Folders and Look For My Files offer it for game folders, BIOS files, save states, covers, cheats and texture packs.\n- **What's new** (Settings > System > Updates): the last versions' notes, newest first, as Added, Changed and Fixed, scrolled with up and down (L1 and R1 a page at a time).\n- **The update screen shows every newer version's notes in full**, not only the newest's first lines, so what an update brings can be read before it is installed.\n\n**Changed**\n\n- **Flycast** is its `dev` branch at d025d7726 (29 November 2026): the full MMU emulated for the games that need it (on demand; the others are as fast as before), the SH4's multiply-and- accumulate saturation, the sound chip's DMA abort, games with a generic ID told apart by their disc's volume name, achievements and broadband adapter fixes, and Spanish.\n- **The graphics driver** frees the memory of destroyed buffers before taking more, and waits for the GPU and tries again when memory runs short (Crux2's fix): a high internal resolution, which remakes large render targets, no longer leaves memory held.\n- **The Library's focus is on the game played last** when PSFlyCast starts and when a game is left, in every view, until a button is pressed.\n- **Smaller:** the translations of Flycast's desktop screens (which the PS5 does not show) are no longer in the program, about 1 MB.\n\n**Fixed**\n\n- **A crash when a second game was started** after the first was quit: Flycast now makes the emulated machine at each game's start and ends it at its end, and the recompiler's code went to a new place for the second game while it still jumped into the first one's. The code stays in one place for the whole run, as on other systems.\n- **A crash when a game could not be loaded** after another had been played (its file gone, an archive's unpacking cancelled): the machine of the game before was ended a second time.\n- **Rewind only worked for the first game** of a run.\n- **Memory lost with each game** left while a frame waited to be drawn (8 MiB a game).\n- **An update stopped while its files were put in place** (the title closed, the power lost) left the title part old and part new, said it was up to date, and could keep it from starting: the next start now puts this version's files back.\n- **L2 could restart PSFlyCast** without being pressed again, when it was still held from a page or letter jump while a setting waited for a restart.\n- **Settings left at their defaults** for the run if reading the defaults at start failed."
       },
       "pins": [
+        {
+          "tag": "v1.4.2",
+          "asset": "PSFlyCast-v1.4.2.zip",
+          "size": 22515785,
+          "sha256": "436cacddb09193f36e0d014977d9986e6cc4377ca91d2f8eb81ca97edb261a53",
+          "content_version": "01.003.112",
+          "title_name": "PSFlyCast"
+        },
         {
           "tag": "v1.4.1",
           "asset": "PSFlyCast-v1.4.1.zip",
@@ -1201,7 +1217,7 @@
         "turbografx",
         "mednafen"
       ],
-      "stars": 2,
+      "stars": 3,
       "release": {
         "tag": "v1.1.1",
         "asset": "BeetlePCEPS5-v1.1.1-PPSA99925.zip",
@@ -1395,7 +1411,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 543,
+      "stars": 544,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1868,7 +1884,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 40,
+      "stars": 41,
       "release": {
         "tag": "build29",
         "asset": "PSSwanStation-PS5-PPSA99248-build29.zip",
@@ -2500,7 +2516,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 170,
+      "stars": 171,
       "release": {
         "tag": "v2.6.0",
         "asset": "PPSA11018.zip",
@@ -2604,7 +2620,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1124,
+      "stars": 1122,
       "release": {
         "tag": "v0.12.0",
         "asset": "playden-ps5-0.12.0.zip",
@@ -2699,7 +2715,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1714,
+      "stars": 1716,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -3469,16 +3485,24 @@
       ],
       "stars": 97,
       "release": {
-        "tag": "build-143",
+        "tag": "build-144",
         "asset": "halo-ps5-release.zip",
-        "size": 59290292,
-        "sha256": "9e7e207e6d84d83f650129c9387b871f9eb2e63a3d7db866486209be294a2918",
-        "content_version": "01.000.143",
+        "size": 61017427,
+        "sha256": "852ee699c1989b7fcc728db76373192503ce492ff496128e11e099ade6d74cbf",
+        "content_version": "01.000.144",
         "title_name": "SlipstreamCE",
-        "published_at": "2026-11-15T07:08:56Z",
-        "notes": "Build 143: Faster map sharing, custom Xbox maps and moving game files!\n\n### Map sharing\n\n- New: between two SlipstreamCE machines, maps go over a fast encrypted connection of their own instead of the game's tunnel, for both MCC packages and Custom Edition maps. A joiner opens up to 16 connections to the host (4 on the Switch), all through one port, which the host forwards with UPnP; a host serves 32 in all. Over the internet a joiner connects straight to the host's address when it can. A Custom Edition map still comes from the other players too, with the host as one more source. OpenCE hosts and joiners work as before. (thelinkin3000)\n- Uploads use the whole line outside a game. During a game they leave room for the game's own traffic and slow down only when the players' pings show the line filling up. (thelinkin3000)\n- The upload limits in Network Setup and Server Setup go up to 250 MB/s. (thelinkin3000)\n- A download's speed is shown correctly past 2 MB/s. (thelinkin3000)\n- Fixed: a download stuck at 0 KB/s when the host offered the map as the player joined. (thelinkin3000)\n- Fixed: the Switch froze for 20 to 30 seconds while downloading a map and was dropped from the game. Downloaded pieces are now written to the SD card on a thread of their own. (thelinkin3000)\n\n### Custom Xbox multiplayer maps\n\n- New: Xbox multiplayer maps (from mods such as Halo CE+ X) can go in custom_maps. They're listed, described as \"Custom Xbox multiplayer map\", shared, and played like the game's own maps, even when they have the same names as the stock ones. (thelinkin3000)\n- A dedicated server's rotation takes them. An Xbox campaign map is still refused, with a message saying why. (thelinkin3000)\n- A game on one of these maps needs a client that supports them. A player whose client doesn't is told \"You need a client with support for custom OG Xbox multiplayer maps.\" and removed. (thelinkin3000)\n\n### Game files (Android)\n\n- New: Settings > Gameplay > GAME FILES moves your maps, custom maps, mods and MCC maps to another place: APP DATA (the app's storage) or OTHER FOLDER (any folder you choose, such as one on a memory card). The game restarts to move them and shows its progress, then says where they are. A move that stops loses nothing: try again, or move them back. (thelinkin3000)\n\n### Hosted servers\n\n- Watching a player through their eyes from the host's screen now turns smoothly, as a replay does, instead of jumping each time their input arrives. (thelinkin3000)\n\n### Custom campaigns (experimental)"
+        "published_at": "2026-11-30T03:14:28Z",
+        "notes": "Build 144: What do you mean vacation?!\n\n### Packed maps\n\n- New: Settings > Gameplay > PACK MAPS keeps your maps packed with zstd on the storage. They take about half the room and load faster from a slow SD card. WHEN LOADED packs a map once you've played it; ALL MAPS packs every map in maps, custom_maps and mcc_maps, and the ones that arrive later; OFF stops packing, and packed maps keep loading as before. Packing runs in the background at the lowest priority, one map at a time, and says \"<map> correctly compressed\" as each one finishes. (thelinkin3000, puginatux)\n- Any map loads whether it's packed or not. Network games, map sharing and MCC file sharing work as before: maps are always sent unpacked, and a packed map plays with an unpacked copy of itself on another machine. A packed map is still a .map file; `zstd -d` on a computer unpacks it. (thelinkin3000)\n\n### HaloMD and Halo PC maps\n\n- New: HaloMD and Halo PC 1.0 maps (cache version 7) load and play from custom_maps, using Custom Edition's bitmaps.map and sounds.map. (thelinkin3000)\n- Broken data their tools left in them is corrected instead of refused: misaligned tags, script data with other data packed inside it, model strips past their vertices, bitmaps with fewer mipmaps than they claim, tags sharing one tag's data, and out-of-range item scales. Ten of HaloMD's maps tested load with corrections only. (thelinkin3000)\n- Network games on HaloMD maps work with ChupathingyCE in both directions. An older SlipstreamCE is told \"You need a client with support for Halo PC (HaloMD) maps.\" (thelinkin3000)\n- A Custom Edition map this build can't run now goes back to the menu and says why, instead of leaving an empty screen. (thelinkin3000)\n\n### Manage Content\n\n- New: Settings > MANAGE CONTENT gathers the places maps come from. The Steam Workshop's browsing and installed files move here (the Steam account stays in Network Setup). (thelinkin3000)\n- New: FractumSeraph's map archive: search, sort and download over 5,700 Custom Edition maps straight into custom_maps. Each download is checked against his signed map list. (thelinkin3000)\n- Steam Workshop items say who made them, in the Workshop's details and in the lobby. (thelinkin3000)\n\n### Switch and PS5 menus\n\n- A screen's buttons are presses now, shown in a hint bar along its bottom: A accepts, B goes back, X saves, Y restores the defaults. Choosers beside lists turn with the shoulder buttons, and lists wrap around. (thelinkin3000)\n- Fixed: on the join screen, A on a LAN game tried to paste an invite link instead of joining the game. (thelinkin3000)\n- Fixed: the LAN game list used most of the CPU and dropped frames when a game was on a Custom Edition map in a folder of custom_maps. Settings are also looked up faster everywhere. (thelinkin3000)"
       },
       "pins": [
+        {
+          "tag": "build-143",
+          "asset": "halo-ps5-release.zip",
+          "size": 59290292,
+          "sha256": "9e7e207e6d84d83f650129c9387b871f9eb2e63a3d7db866486209be294a2918",
+          "content_version": "01.000.143",
+          "title_name": "SlipstreamCE"
+        },
         {
           "tag": "build-142",
           "asset": "halo-ps5-release.zip",
@@ -3510,14 +3534,6 @@
           "sha256": "6b81d73a8f6f665031f4b1e3a1ae927272a869f978c02a20789f8554411f608e",
           "content_version": "01.000.138",
           "title_name": "SlipstreamCE"
-        },
-        {
-          "tag": "build-135",
-          "asset": "halo-ps5-release.zip",
-          "size": 56800869,
-          "sha256": "4890a9ddeabcc82b30b35f638d5f3dded18fb137356feced5e50aa7feca8b6bb",
-          "content_version": "01.000.135",
-          "title_name": "Halo: Combat Evolved"
         }
       ]
     },
@@ -3571,7 +3587,7 @@
         "amiga",
         "platformer"
       ],
-      "stars": 26,
+      "stars": 27,
       "release": {
         "tag": "v1.0.2",
         "asset": "JamesPond2-PS5-1.0.2.zip",
@@ -3855,7 +3871,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 61,
+      "stars": 62,
       "release": {
         "tag": "01.000.308",
         "asset": "PPSA99874.zip",
@@ -5041,7 +5057,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "01.000.218",
         "asset": "SmartTube-PPSA98260.zip",
@@ -5292,7 +5308,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 45,
+      "stars": 46,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -5445,7 +5461,7 @@
         "dualsense",
         "controls"
       ],
-      "stars": 10,
+      "stars": 12,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA99510.zip",
@@ -5934,7 +5950,7 @@
         "stable-diffusion",
         "images"
       ],
-      "stars": 16,
+      "stars": 17,
       "release": {
         "tag": "v1.10.0",
         "asset": "PPSA99576.zip",
