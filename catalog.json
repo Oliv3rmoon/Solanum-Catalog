@@ -530,7 +530,7 @@
         "video",
         "ffmpeg"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "v1.7.1",
         "asset": "MediaPlayerClassicPS5-v1.7.1-PPSA99015.zip",
@@ -1047,7 +1047,7 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 42,
+      "stars": 43,
       "release": {
         "tag": "v1.4.3",
         "asset": "PSFlyCast-v1.4.3.zip",
@@ -1119,18 +1119,26 @@
         "wii",
         "dolphin"
       ],
-      "stars": 256,
+      "stars": 263,
       "release": {
-        "tag": "v4.5",
-        "asset": "Porpoise-4.5.zip",
-        "size": 27286409,
-        "sha256": "e772faa79b9e9609d23ff0e82ebc7a8b2156594e97f34aed7d6ac3cbb3f8caeb",
-        "content_version": "04.500.000",
+        "tag": "v5.0",
+        "asset": "Porpoise-5.0.zip",
+        "size": 27874171,
+        "sha256": "e373d6f7e83d4a892141928b9f1c25ab7918cd320db262c9fdcd1767345d5b3a",
+        "content_version": "05.000.000",
         "title_name": "Porpoise",
-        "published_at": "2026-11-03T19:07:50Z",
-        "notes": "<p align=\"center\"><img src=\"https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/raw/Main/docs/images/banner.png\" alt=\"Porpoise\" width=\"100%\"></p>\n\n**Porpoise 4.5**\n\nA new look, PlayStation Move motion controls, up to four players in Wii games, Triforce arcade games, and VRR.\n\n### The new look\n- **A new Porpoise look** built around your collection: real disc cases you move through with the stick, in **Light**, **Dark** or **OLED**\n- **The side menu:** press **Triangle**, or swipe in from the right edge of the touch pad, to reach Settings and everything else from anywhere\n- **The island**, top right: your controllers, their batteries, the camera and the time. Swipe down on the touch pad to open it\n- **New menu music**, \"Soundscape\" by LOiME, and a new boot animation\n- The classic look is still here as **Porpoise Legacy**, along with **Revolution** and **Star Cube**\n\n### PlayStation Move\n- **Play Wii games with a PlayStation Move as the Wii Remote:** aiming, swings and rumble on the Move\n- **Both Move models work**, the original and the newer one\n- **A PS3 Eye camera keeps your aim from drifting.** Pick the ball color it tracks in the Controller Hub\n- **Point at Porpoise's menus with the Move:** hold Start for a second\n\n### Controller Hub\n- **The Wii controller setup, rebuilt:** pick what you're holding, then what it plays as. Also in the in-game menu\n- **Up to four players:** each player gets a page (tap **L1 / R1**). Pick what they hold (DualSense, PlayStation Move, Move + Navigation, Move + DualSense) and what their DualSense plays as. Saved for every Wii game\n- **The Navigation controller** as the Nunchuk, and Moves for players 2 to 4, through **Move Management by REXCRAFT88**\n- The pointer follows a tilted controller all the way round\n\n### Triforce arcade games (beta)\n- Your own Triforce dumps show in the library with your GameCube games, marked **Triforce**\n- **Touch pad** inserts a coin, **L1** opens the test menu, **L3 + R3** is the service button\n- Put your own **`segaboot.gcm`** in `/data/porpoise/bios/` for the test menu. Some games need it to get past their startup checks; if a game still won't start, use a patched copy of it\n\n### Display\n- **Refresh Rate** in Settings → Video: **Fixed 120 Hz**, or **VRR (beta)**, where each frame shows the moment it's ready, up to 120 Hz\n- **Frame Generation works with VRR on**, 60 to 120 included\n- **Display** in Settings → Video shows what your TV is running at\n- **The menus run at 120 Hz** on a 120 Hz screen\n- Frame Generation now says when your setup keeps it from running\n\n### Faster and steadier\n- Several games run faster or steadier, and Auto Boost's tested picks now apply by themselves\n- Less stutter in games that stream from virtual memory\n- Snappier menus and controller setup"
+        "published_at": "2026-11-30T16:01:11Z",
+        "notes": "<p align=\"center\"><img src=\"https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/raw/Main/docs/images/banner.png\" alt=\"Porpoise\" width=\"100%\"></p>\n\n**Porpoise 5.0**\n\nReal Wii Remotes, GameCube controllers, up to four PlayStation Moves, SMAA, Lossless Scaling frame generation, Dynamic Resolution, and less stutter the first time you play.\n\n### Controllers\n- **Real Wii Remotes** through a **Mayflash DolphinBar** (mode 4): up to four, with their Nunchuk, Classic Controller, MotionPlus, pointer, motion, rumble and speaker\n- **Controllers & Accessories**, a new page with a live test of every controller and accessory, and what to do when something doesn't work\n- **GameCube controllers:** Nintendo's **GameCube adapter** (or a Mayflash in Wii U mode) for four real controllers with rumble, and the **Switch 2's GameCube controller** by USB or Bluetooth\n- **Up to four PlayStation Moves straight from the PS5**, no Move Management needed (it still works as a fallback). Each player's ball gets its own color\n- **Trigger Press Point** for L2 and R2: how far they go down before they count as a press\n\n### Picture and speed\n- **SMAA** and **SMAA Ultra** in Settings → Video and the in-game menu: far cleaner edges than Smooth Edges, much cheaper than MSAA or SSAA\n- **Lossless Scaling frame generation** (Settings → Video → Frame Generation Method), ported by swordpdf. Use your own `Lossless.dll` with **Import Lossless.dll from USB**. Nothing of Lossless Scaling ships with Porpoise\n- **Frame Generation Quality:** Auto, Best or Fast. Fast is much cheaper at 4K\n- **Dynamic Resolution:** when the graphics slow a game down, the internal resolution steps down a notch, and back up once there's room. Each game starts where it settled last time\n- **Shared shader lists:** each game's list downloads with the covers and joins yours when the game starts, so effects don't stutter the first time. **Settings → About → Share Shader Lists** copies yours to a USB drive to send in\n- **PS5 Pro found on its own:** Auto Boost uses a game's Pro picks\n- **Auto Boost picks** for Punch-Out!! and WWE Day of Reckoning 2: 720p with Dynamic Resolution (1080p on a Pro)\n\n### Sound\n- **5.1 surround sound** (Dolby Pro Logic II) in Settings → Audio, from **DaniTG**\n\n### Everything else\n- **What's New in 5.0** at the first start\n- **Compatibility notes:** how a game runs on PS5, at the top of its Auto Boost. The full list is on [the compatibility page](https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/blob/Main/docs/compatibility.md)\n- **Report This Game:** scan the code to open a GitHub issue with the game, the problem and your version filled in\n- **Swedish**, from **yeager**, and **every language complete**: all 16 have every text"
       },
       "pins": [
+        {
+          "tag": "v4.5",
+          "asset": "Porpoise-4.5.zip",
+          "size": 27286409,
+          "sha256": "e772faa79b9e9609d23ff0e82ebc7a8b2156594e97f34aed7d6ac3cbb3f8caeb",
+          "content_version": "04.500.000",
+          "title_name": "Porpoise"
+        },
         {
           "tag": "v4.0",
           "asset": "Porpoise-4.0.zip",
@@ -1411,7 +1419,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 544,
+      "stars": 546,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1798,7 +1806,7 @@
         "llm",
         "chat"
       ],
-      "stars": 71,
+      "stars": 72,
       "release": {
         "tag": "01.007.000",
         "asset": "PPSA99004.zip",
@@ -1837,7 +1845,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 890,
+      "stars": 891,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2518,16 +2526,24 @@
       ],
       "stars": 171,
       "release": {
-        "tag": "v2.6.0",
+        "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
-        "size": 328354255,
-        "sha256": "5af9d221c26af8807c35efe63a679aec98f9458570770477266fceb5ad6a387a",
-        "content_version": "02.006.000",
+        "size": 328354917,
+        "sha256": "7a75d2a93f8e3f5c426652776c1f97f672b094918777609e8b36c759d269a2cf",
+        "content_version": "02.006.001",
         "title_name": "PC5",
-        "published_at": "2026-11-29T17:30:27Z",
-        "notes": "PC5 2.6.0 fixes two games that stopped at their start: 64-bit games that look for memory near their own code (Bodycam), and Infinity Engine games that said there wasn't enough hard drive space (Icewind Dale II).\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. It downloads only what changed when you have the version before, otherwise the whole app. PC5 restarts by itself when the update is installed.\n\n### Fixed\n\n- **64-bit games that stopped in their first seconds with an error box** (Bodycam, #793): a game that looks for free memory near its own code (as games with mods, ReShade or their own hooks do) was told memory was free where the console itself had something, and gave up after trying it again and again. Windows' answer now matches what is really free.\n- **\"Not enough hard drive space to continue\"** in Icewind Dale II (#746) and other Infinity Engine games: they count the free space in a way that goes wrong on big drives, so PC5 now shows them at most 2 GB free, as the Windows of their time did.\n\n### New\n\n- PC5's log names every drive it sees at start (USB drives, extended storage and the M.2 drive) with its free space, so a log shows at once whether a drive can take games.\n\n### Which games run\n\nSee the [game compatibility list](https://github.com/bornaradusin/PC5/wiki/Game-compatibility), made from players' reports and issues. Got a game running? Use **Report it works** (a game's **△ › Manage**, or PC5's web page), or [add it here](https://github.com/bornaradusin/PC5/discussions/new?category=game-compatibility): the form takes a minute.\n\n### Reporting a problem\n\nPlease report problems as an [issue on GitHub](https://github.com/bornaradusin/PC5/issues/new/choose), not in ProsperoStore's comments:\n- **A game doesn't run** for a game.\n- **A problem with PC5** for PC5 itself.\n\nAttach the game's zip from `/data/prospero-win/logs/`: an `issue-…zip`, or the game's newest `log-…zip` when nothing crashed. The form asks for it, as the cause can't be found without it. **△** on PC5's crash message, or a game's **△ › Manage › Report a problem**, opens the form for you, filled in.\n\nIf an update from PC5 fails, the message says why. Turn on **Settings › System › Keep all logs**, try again and attach PC5's own log. See [Logs and debugging](https://github.com/bornaradusin/PC5/wiki/Logs-and-debugging) for what an issue may ask for.\n\n### Not supported\n\n- Games that need a store's launcher or client running (Steam, EA app, Ubisoft Connect, Rockstar Games Launcher).\n- Anti-cheat, games that need kernel drivers, and DRM-protected games.\n- .NET programs that mix .NET and C++ (C++/CLI)."
+        "published_at": "2026-11-30T11:33:37Z",
+        "notes": "PC5 2.6.1 fixes Icewind Dale II's \"Not enough hard drive space\" for a game on a USB drive, and keeps PC5's log readable on a console without a network.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. It downloads only what changed when you have the version before, otherwise the whole app. PC5 restarts by itself when the update is installed.\n\n### Fixed\n\n- **\"Not enough hard drive space to continue\"** in Icewind Dale II (#746) and other Infinity Engine games, still there in 2.6.0 for a game on a USB drive: the game asked about the console's own drive, not the USB drive, and found next to no space there. PC5 now tells these games 2 GB free on any drive, as the Windows of their time did.\n- **PC5's log on a console without a network**: the search for covers and backgrounds wrote a \"no address\" line for every site and every game, about 160 lines at once. A site that can't be found is now left alone for a minute, with one line saying so.\n\n### Which games run\n\nSee the [game compatibility list](https://github.com/bornaradusin/PC5/wiki/Game-compatibility), made from players' reports and issues. Got a game running? Use **Report it works** (a game's **△ › Manage**, or PC5's web page), or [add it here](https://github.com/bornaradusin/PC5/discussions/new?category=game-compatibility): the form takes a minute.\n\n### Reporting a problem\n\nPlease report problems as an [issue on GitHub](https://github.com/bornaradusin/PC5/issues/new/choose), not in ProsperoStore's comments:\n- **A game doesn't run** for a game.\n- **A problem with PC5** for PC5 itself.\n\nAttach the game's zip from `/data/prospero-win/logs/`: an `issue-…zip`, or the game's newest `log-…zip` when nothing crashed. The form asks for it, as the cause can't be found without it. **△** on PC5's crash message, or a game's **△ › Manage › Report a problem**, opens the form for you, filled in.\n\nIf an update from PC5 fails, the message says why. Turn on **Settings › System › Keep all logs**, try again and attach PC5's own log. See [Logs and debugging](https://github.com/bornaradusin/PC5/wiki/Logs-and-debugging) for what an issue may ask for.\n\n### Not supported\n\n- Games that need a store's launcher or client running (Steam, EA app, Ubisoft Connect, Rockstar Games Launcher).\n- Anti-cheat, games that need kernel drivers, and DRM-protected games.\n- .NET programs that mix .NET and C++ (C++/CLI).\n- 16-bit Windows and DOS programs.\n- Recording or saving video from inside a game.\n- Frame generation for DirectDraw games and games drawn without 3D, and HDR output.\n\n<!-- pc5-update-from: 2.6.0 -->"
       },
       "pins": [
+        {
+          "tag": "v2.6.0",
+          "asset": "PPSA11018.zip",
+          "size": 328354255,
+          "sha256": "5af9d221c26af8807c35efe63a679aec98f9458570770477266fceb5ad6a387a",
+          "content_version": "02.006.000",
+          "title_name": "PC5"
+        },
         {
           "tag": "v2.5.5",
           "asset": "PPSA11018.zip",
@@ -2558,14 +2574,6 @@
           "size": 328019302,
           "sha256": "b11b51a2dc1c7bb1801a158a727d4729894b7983d334b04481759faffbace105",
           "content_version": "02.004.009",
-          "title_name": "PC5"
-        },
-        {
-          "tag": "v2.4.7",
-          "asset": "PPSA11018.zip",
-          "size": 328006232,
-          "sha256": "fda2b173f994be5063495b46534ee07f30a289611ac343a4169e02ca6b85237c",
-          "content_version": "02.004.007",
           "title_name": "PC5"
         }
       ]
@@ -2620,7 +2628,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1122,
+      "stars": 1123,
       "release": {
         "tag": "v0.12.0",
         "asset": "playden-ps5-0.12.0.zip",
@@ -2715,7 +2723,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1716,
+      "stars": 1717,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2788,7 +2796,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 455,
+      "stars": 456,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3587,7 +3595,7 @@
         "amiga",
         "platformer"
       ],
-      "stars": 27,
+      "stars": 28,
       "release": {
         "tag": "v1.0.2",
         "asset": "JamesPond2-PS5-1.0.2.zip",
@@ -5308,7 +5316,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 46,
+      "stars": 48,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -5952,16 +5960,24 @@
       ],
       "stars": 17,
       "release": {
-        "tag": "v1.10.0",
+        "tag": "v1.11.0",
         "asset": "PPSA99576.zip",
-        "size": 53626336,
-        "sha256": "bc3feba3898a1083b1f4cdbbd7f7c81c2fcf17ea50359142b1b71d7bb16e68ff",
-        "content_version": "02.010.000",
+        "size": 53659383,
+        "sha256": "1a1259f219c62ac2cd9c68da1add523654d3a2b9fad254499174480973b8d4de",
+        "content_version": "02.011.000",
         "title_name": "PS5SD",
-        "published_at": "2026-11-29T18:48:54Z",
-        "notes": "PS5SD 1.10.0 adds Anima, an anime and illustration model, to the catalog ([issue 28](https://github.com/Darkatek7/PS5SD/issues/28)).\n\n## Anima in the catalog\n\n[Anima](https://huggingface.co/circlestone-labs/Anima) (CircleStone Labs and Comfy Org, 2 billion parameters) draws anime and illustration, not photos. It reads Danbooru tags, plain sentences and both mixed. **Get more** has it three times:\n\n- **Anima Turbo (Q8_0)** (featured): 10 steps at CFG 1. Start with this one.\n- **Anima Aesthetic (Q8_0)**: tuned for a finished art style, at CFG 4.5 with a negative prompt, 30 steps.\n- **Anima Base (Q8_0)**: the model as it was trained, the one LoRAs are made for. The same settings as Aesthetic.\n\nAll three use Qwen3 0.6B Base as the text encoder and the Qwen-Image VAE. Each is 3.1 GB, of which they share 0.9 GB. The model's card names sizes from 512×512 to 1536×1536; 1024×1024, 832×1216 and 1536×1536 ran on the console. [MODELS.md](https://github.com/Darkatek7/PS5SD/blob/v1.10.0/docs/MODELS.md#anima) has the prompt rules from the model's card.\n\nThe licence is CircleStone Labs' non-commercial one: the model may not be sold or hosted for money. The pictures it makes are yours, also to sell.\n\n## Anima models and LoRAs are told by their tensors\n\n- An Anima file, and an Anima LoRA, now has the family `Anima`. Before, PS5SD took both for Wan.\n- The LoRA list shows which LoRAs fit, and the Civitai search starts at base model \"Anima\" when Anima is loaded.\n- **Make a preset** on an Anima diffusion model that came alone fills in the text encoder and the VAE.\n\n## Civitai search\n\n- A model with versions for several base models (a style for Pony, SDXL and Anima) shows the version for the searched base model first. Before, the card showed the newest version, whatever it was for.\n- After a reload on the Civitai tab, the search uses the loaded model's base model. Before, it searched with \"Any\" while the field named the base model.\n\n## Measured on the console\n\n| Run | Steps, CFG | Time |\n|---|---|---|\n| Turbo, 1024×1024 | 10, 1 | 36 s |\n| Turbo, 1536×1536 | 10, 1 | 1 min 44 s |\n| Aesthetic or Base, 1024×1024 | 30, 4.5 | 2 min 45 s |\n| Base with a Turbo LoRA, 1024×1024 | 10, 1 | 40 s |\n\n- 6.3 GiB or more of the 11.44 GiB of memory stayed free after each run.\n- `--cache-mode spectrum` halved the time of Aesthetic (84 s), but the picture was softer, so the presets run without it.\n\n## Install\n\nUpdate from the homebrew store, or unpack `PPSA99576.zip` into `/data/homebrew/` and let ShadowMountPlus scan.\n\n## Next\n\n[ROADMAP.md](https://github.com/Darkatek7/PS5SD/blob/v1.10.0/ROADMAP.md): a text model on the console, for an Enhance button that writes a short prompt out (issue 27) and for a description of a picture (issue 14)."
+        "published_at": "2026-11-30T09:43:58Z",
+        "notes": "PS5SD 1.11.0 adds Enhance: the text encoder of the loaded model writes a full prompt from a few words ([issue 27](https://github.com/Darkatek7/PS5SD/issues/27)).\n\n## Enhance\n\n**Enhance** under the prompt turns \"a cat on a roof\" into a paragraph with the cat, the roof, the light, the colours and the composition. The text goes into the prompt box, where you can change it; no image starts by itself.\n\n- It needs no model of its own. The text encoders of Z-Image, FLUX.2 Klein 4B, FLUX.3 Klein and Krea 2 are whole language models (Qwen3 4B and Qwen3-VL 4B), and the loaded one writes. Nothing is downloaded and nothing leaves the console.\n- It takes about half a minute.\n- The text is a job in the queue: it waits while an image is made, and **Stop** ends it.\n- **Undo** gives your prompt back. Enhance once more writes another version of your prompt.\n- Words in quotation marks stay letter for letter, so `a sign that says \"OPEN\"` keeps its sign. `__lora__` and `__lora:NAME__` stay as typed.\n- The answer is in English, whatever language your prompt is in.\n\nThe button shows only while the loaded model can write:\n\n| Model | Its text encoder | Enhance |\n|---|---|---|\n| Z-Image Turbo, FLUX.2 Klein 4B | Qwen3 4B | yes |\n| FLUX.3 Klein, Krea 2 | Qwen3-VL 4B | yes |\n| FLUX.2 Klein 9B | Qwen3 8B | not yet: its file has an output head of its own |\n| MOSS-Image | Qwen3.5 9B | not yet: an output head and a tokenizer of its own |\n| Anima | Qwen3 0.6B Base | no: a base model, which continues text and answers no chat |\n| SDXL, SD 1.5 | CLIP | no: not a language model |\n\n[MODELS.md](https://github.com/Darkatek7/PS5SD/blob/v1.11.0/docs/MODELS.md#enhance-a-fuller-prompt) has the details.\n\n## Text through the API\n\n`POST /sdcpp/v1/txt_gen` gives the same engine to other programs: a chat (`messages`), `max_tokens`, `temperature`, `top_p` and `seed`. The answer is a job of the kind `txt_gen` in the queue of the images, and `GET /sdcpp/v1/capabilities` says in `text_generation` whether the loaded model can write. [API.md](https://github.com/Darkatek7/PS5SD/blob/v1.11.0/docs/API.md#text-from-the-text-encoder) has the request.\n\n## Measured on the console\n\n| Model | A prompt from Enhance |\n|---|---|\n| Krea 2 Turbo | 73 to 108 tokens in 24 to 38 s |\n| Z-Image Turbo | 87 to 104 tokens in 26 to 38 s |\n| FLUX.2 Klein 4B | 83 to 105 tokens in 25 to 39 s |\n| FLUX.3 Klein | 88 to 105 tokens in 26 to 36 s |\n\n- The encoders write about 3 tokens a second. A long chat is slower, since the whole chat is computed again for each token: 0.9 tokens a second at 1000 tokens.\n- Images between text jobs were as before, and as much memory was free after an image with a text job before it as without one."
       },
       "pins": [
+        {
+          "tag": "v1.10.0",
+          "asset": "PPSA99576.zip",
+          "size": 53626336,
+          "sha256": "bc3feba3898a1083b1f4cdbbd7f7c81c2fcf17ea50359142b1b71d7bb16e68ff",
+          "content_version": "02.010.000",
+          "title_name": "PS5SD"
+        },
         {
           "tag": "v1.8.6",
           "asset": "PPSA99576.zip",
@@ -5992,14 +6008,6 @@
           "size": 53282338,
           "sha256": "370480cd72a450a2c3a829b9f55b815b2d4b0cfad738007ff68f22ded675a9fa",
           "content_version": "02.007.000",
-          "title_name": "PS5SD"
-        },
-        {
-          "tag": "v1.3.1",
-          "asset": "PPSA99576.zip",
-          "size": 53182149,
-          "sha256": "fc8381eb7602b64d0cf766b4f34ec8ed12e0afcf05227a559194c7fafacf83dd",
-          "content_version": "02.003.001",
           "title_name": "PS5SD"
         }
       ]
