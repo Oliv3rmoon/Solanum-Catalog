@@ -411,7 +411,7 @@
         "emby",
         "video"
       ],
-      "stars": 56,
+      "stars": 57,
       "release": {
         "tag": "v0.9.0",
         "asset": "Jelly5-00.009.000.zip",
@@ -975,18 +975,26 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 30,
+      "stars": 31,
       "release": {
-        "tag": "v1.0.25",
-        "asset": "Crux2-v1.0.25.zip",
-        "size": 39413364,
-        "sha256": "720030c54c31277af49a8e27c4dcb6ba1eb7990b545034c81c7f499acf28b453",
-        "content_version": "01.025.000",
+        "tag": "v1.0.26",
+        "asset": "Crux2-v1.0.26.zip",
+        "size": 39988206,
+        "sha256": "c7257da4a0743487ade019a51e1d25fcc2950db06e9425689d891f38ef048c5d",
+        "content_version": "01.026.000",
         "title_name": "Crux2",
-        "published_at": "2026-11-28T23:15:06Z",
-        "notes": "# Crux2 v1.0.25\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware or keys are included, and none ever will be. Use only legally obtained backups of games you own and a BIOS dumped from your own PlayStation 2.\n\nHeavy games at very high resolutions no longer run out of graphics memory, and work the emulation thread did for others moves off it.\n\n## Added\n- **Audio Output On Its Own Thread** (Settings > PlayStation 5; on by default): the work after the sound is mixed (time stretching, surround expansion, the copy to the output) runs on a core of its own instead of the emulation thread. The mixing stays where it is: the game hears nothing different.\n- **Graphics Memory From the Top** (Settings > PlayStation 5; on by default): the graphics driver takes its memory from the top of the console's memory, its small pieces apart from its large ones, so they no longer break up the free memory between large render targets.\n- **Wait Loop Detection Across Two Blocks** (Settings > Emulation > Advanced, on by default): a game that waits for a value in memory with a test and a read split in two pieces of code had the processor spin through every pass; the time is now skipped to the next event, as wait loop detection does for the one-piece kind.\n- **Free Unused Targets When Memory Is Short** (Settings > Picture > Graphics, ADVANCED; on by default): when graphics memory runs short, render targets not drawn to for two frames whose picture is kept elsewhere, and cached textures no draw uses, are freed. The resolution stays as you chose.\n- **Fast Writes to Console Storage** (Settings > PlayStation 5, on by default): large files written to the console's storage (a texture pack moved or downloaded there, a disc image) are written by a helper the title starts (`write-broker.elf`, from OGBox), which the console does not slow down after the first 1.3 GB as it slows the title. If the helper fails, the title writes the rest itself.\n\n## Changed\n- **Disable Render Target Compression** (Settings > Picture > Graphics, ADVANCED) is on by default: colour render targets are made without surface compression, which is never decompressed when a draw reads the target it draws to. A game set to off keeps its choice.\n- The VU1 recompiler's state and the objects the emulation thread checks at every event test are on cache lines of their own: they shared one with the counter the VU thread updates in every VU1 block, and the emulation thread waited for that line again and again (on a PC, 3-9% of its work; about 5% faster in the game measured).\n\n## Fixed"
+        "published_at": "2026-12-01T19:34:20Z",
+        "notes": "# Crux2 v1.0.26\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board. Save states from v1.0.25 and older do not load!\n\nArcade games made for Namco's System 246, System 256 and Super System 256 boards now run, with PCSX2x6's code. Crux2 is also built on a newer PCSX2.\n\n## Added\n- **Arcade games** (Namco System 246, System 256 and Super System 256), with the code of [PCSX2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6). Each game boots with its arcade BIOS, its dongle and its media (CD, DVD or hard disk image). Arcade games have their own **Arcade** shelf in the library.\n  - **Controls:** the cabinet's controls are mapped to the controllers' buttons the first time a game starts. A coin is the touch pad's left half, Service is R3 and the Test switch is L3.\n  - **Light gun games** aim with the controller's motion sensor or a PlayStation Move, as GunCon 2 games do.\n  - **Settings:** an arcade game has its own settings: the Settings tab on its game page, or the quick menu while it runs.\n  - **PlayStation 2 games run as before:** every change PCSX2x6 makes for the arcade is active only while an arcade game runs.\n\n## Changed\n- Built on PCSX2 master of 2026-11-30 (`8b37ff4`, v2.9.206, with a newer controller database). It brings fixes to:\n  - the EE and VU square root flags;\n  - an unaligned LWR in the EE recompiler;\n  - VU0 FBRST ordering;\n  - a VIF unpack mask;\n  - the ordered view (ROV) draws, which now have a pipeline layout of their own.\n- **Save states made by v1.0.25 and older do not load:** PCSX2 changed their format.\n\n## Setting up arcade games\nNothing for them is included. You need the board's BIOS, the game's dongle and its media, all dumped from hardware you own, and the game's boot program. All paths below are in the title folder, `/data/homebrew/PPSA99249/`, unless said otherwise.\n\n| File | Where it goes | Example |\n| --- | --- | --- |\n| The board's BIOS (COH-H) | `bios/`, next to your PlayStation 2 BIOS | `bios/r27v1602f.8g` |\n| The game's media (`.iso` or `.chd`) | any games folder (local, USB or network share) | `NM00026 TED1 DVD0 (DVD-ROM).iso` |\n| The boot program | `arcade/<gameid>/boot.elf`, or next to the media | `arcade/NM00026/boot.elf` |\n| The dongle (memory card dump) | `memcards/`, or next to the media | `memcards/NM00026 TED1, Ver.A13 ....bin` |\n| An `.acgame` file (optional) | next to the media's folder | `NM00026.acgame` |\n\n- **The BIOS:** an arcade game picks its BIOS by itself, and your PlayStation 2 games keep theirs."
       },
       "pins": [
+        {
+          "tag": "v1.0.25",
+          "asset": "Crux2-v1.0.25.zip",
+          "size": 39413364,
+          "sha256": "720030c54c31277af49a8e27c4dcb6ba1eb7990b545034c81c7f499acf28b453",
+          "content_version": "01.025.000",
+          "title_name": "Crux2"
+        },
         {
           "tag": "v1.0.24",
           "asset": "Crux2-v1.0.24.zip",
@@ -1017,14 +1025,6 @@
           "size": 38880815,
           "sha256": "d3d1f0e27f8195fd6e3f8ba709c2bfc53c1340915ec3e220ed9d52f78f2f3f62",
           "content_version": "01.021.000",
-          "title_name": "Crux2"
-        },
-        {
-          "tag": "v1.0.19",
-          "asset": "Crux2-v1.0.19.zip",
-          "size": 38467991,
-          "sha256": "3352e46699f41838b51853ea95f019f3fef0846be80df68cfae00ffb953a7c86",
-          "content_version": "01.019.000",
           "title_name": "Crux2"
         }
       ]
@@ -1119,7 +1119,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 263,
+      "stars": 264,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1166,7 +1166,7 @@
         "psp",
         "ppsspp"
       ],
-      "stars": 57,
+      "stars": 56,
       "release": {
         "tag": "v1.000.100",
         "asset": "PPSA99131.zip",
@@ -1360,7 +1360,7 @@
         "flash",
         "ruffle"
       ],
-      "stars": 20,
+      "stars": 21,
       "release": {
         "tag": "v1.3.0",
         "asset": "PPSA68091.zip",
@@ -1419,7 +1419,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 546,
+      "stars": 549,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1670,7 +1670,7 @@
         "file-manager",
         "tool"
       ],
-      "stars": 10,
+      "stars": 11,
       "release": {
         "tag": "v1.2",
         "asset": "chiral-ftp-ps5-1.2.zip",
@@ -2524,7 +2524,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 171,
+      "stars": 172,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2628,7 +2628,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1123,
+      "stars": 1124,
       "release": {
         "tag": "v0.12.0",
         "asset": "playden-ps5-0.12.0.zip",
@@ -2723,7 +2723,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1717,
+      "stars": 1722,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2796,7 +2796,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 456,
+      "stars": 458,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3595,7 +3595,7 @@
         "amiga",
         "platformer"
       ],
-      "stars": 28,
+      "stars": 29,
       "release": {
         "tag": "v1.0.2",
         "asset": "JamesPond2-PS5-1.0.2.zip",
@@ -3879,7 +3879,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 62,
+      "stars": 63,
       "release": {
         "tag": "01.000.308",
         "asset": "PPSA99874.zip",
@@ -5316,7 +5316,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 48,
+      "stars": 49,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -5927,7 +5927,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 527,
+      "stars": 526,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
