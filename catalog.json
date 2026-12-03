@@ -674,7 +674,7 @@
         "cd",
         "media-player"
       ],
-      "stars": 12,
+      "stars": 13,
       "release": {
         "tag": "v1.1.2",
         "asset": "PPSA98427.zip",
@@ -733,7 +733,7 @@
         "radio",
         "streaming"
       ],
-      "stars": 5,
+      "stars": 6,
       "release": {
         "tag": "01.000.010",
         "asset": "PPSA99001.zip",
@@ -1119,7 +1119,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 264,
+      "stars": 265,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1389,7 +1389,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 424,
+      "stars": 425,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1419,7 +1419,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 549,
+      "stars": 551,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1845,7 +1845,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 891,
+      "stars": 890,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2406,7 +2406,7 @@
         "switch",
         "eden"
       ],
-      "stars": 10,
+      "stars": 11,
       "release": {
         "tag": "v6.000.000",
         "asset": "ProsperoEden-v6.000.000.zip",
@@ -2481,7 +2481,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 422,
+      "stars": 420,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2524,7 +2524,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 172,
+      "stars": 175,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2628,7 +2628,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1124,
+      "stars": 1129,
       "release": {
         "tag": "v0.12.0",
         "asset": "playden-ps5-0.12.0.zip",
@@ -2723,7 +2723,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1722,
+      "stars": 1727,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2796,7 +2796,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 458,
+      "stars": 459,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3491,7 +3491,7 @@
         "xbox",
         "fps"
       ],
-      "stars": 97,
+      "stars": 98,
       "release": {
         "tag": "build-144",
         "asset": "halo-ps5-release.zip",
@@ -4134,7 +4134,7 @@
         "blur",
         "racing"
       ],
-      "stars": 11,
+      "stars": 12,
       "release": {
         "tag": "01.008.000",
         "asset": "PPSA99404.zip",
@@ -5316,7 +5316,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 49,
+      "stars": 50,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -5600,7 +5600,7 @@
         "saves",
         "backup"
       ],
-      "stars": 35,
+      "stars": 34,
       "release": {
         "tag": "v1.3.17",
         "asset": "PPSA99700.zip",
@@ -5656,7 +5656,7 @@
         "library",
         "box-art"
       ],
-      "stars": 50,
+      "stars": 49,
       "release": {
         "tag": "01.107.000",
         "asset": "PPSA99062.zip",
@@ -6029,7 +6029,7 @@
         "discord",
         "chat"
       ],
-      "stars": 4,
+      "stars": 5,
       "release": {
         "tag": "v01.000.010",
         "asset": "PPSA99190.zip",
