@@ -248,7 +248,7 @@
       "asset": "PPSA76526.zip",
       "folder": "PPSA76526",
       "checksums": "SHA256SUMS",
-      "attested": true,
+      "attested": false,
       "license": "GPL-3.0-or-later",
       "author": "Oliv3rmoon",
       "tags": [
@@ -262,16 +262,24 @@
       },
       "stars": 16,
       "release": {
-        "tag": "0.4.0",
+        "tag": "1.0.0",
         "asset": "PPSA76526.zip",
-        "size": 17453133,
-        "sha256": "bbf703b3844623958085e97a929d638758a5771a955d9f8aba7b1dbe86a4626a",
-        "content_version": "00.004.000",
+        "size": 22599656,
+        "sha256": "1e5893d2ac5e9a54ae6d4ab0e72e0d14c749a8f6cdf981077c321116fa15c2e5",
+        "content_version": "01.000.000",
         "title_name": "Solanum",
-        "published_at": "2026-10-31T19:57:08Z",
-        "notes": "Solanum 0.4.0: 154 apps. ProsperoStore's catalog's apps are in Solanum's catalog now, 98 more, and Solanum installs\nthem all: apps that publish only pre-releases, ports that need your own game files, and apps that share a title ID\nwith another.\n\n**Install:** unzip `PPSA76526.zip` and copy its `PPSA76526` folder to `/data/homebrew/` with permissions `777`, over\n0.3.0 or new. It needs the HEN's payload loader (port 9021) for its install helper and launch payload. 0.3.0 updates\nitself to it.\n\n- **98 more apps,** from ProsperoStore's catalog: decompiled and recompiled console games and engine ports that run\n  your own game files, PC-game launchers on Wine, more emulators (RetroArch, PS5SX2, Snes9x, Genesis Plus GX, FBNeo,\n  Arcade Gallery...), media and streaming clients, AI apps and tools. Six of its apps are left out by the catalog's\n  rules (backup tools, a release with game data, and two releases with nothing to check) and five by choice.\n- **Needs your own game files** marks a port that ships none: it runs the copy of a game you own, which you copy\n  over as its README says.\n- **No license** marks an app whose repository states none. Solanum installs the author's own release, as published.\n- **Pre-release apps install.** An app that publishes only pre-releases (or other platforms' releases between its\n  own) is offered its newest release with its file, and its page says **Pre-release**.\n- **Two apps of one title ID.** vkQuake and Dulcamara share one, and a console holds one of them. Solanum shows which\n  one is installed, and asks before installing the other in its place (Versions too); your saved data stays. When it\n  can't tell which app is there, it says so and leaves it alone.\n- **nightly, the community.** About shows the Nightshade apps' Discord server, `discord.gg/pSqgRU3YP9`, with a QR\n  code your phone opens it with; Triangle shows the code larger. The first start shows it once on a card, and any\n  button closes it for good.\n- In all ten languages.\n\nCheck the download with `gh attestation verify PPSA76526.zip -R Oliv3rmoon/Solanum`, or against `SHA256SUMS`."
+        "published_at": "2026-12-04T17:26:52Z",
+        "notes": "Solanum 1.0.0 — Solanum 1.0: Herbarium (Wave 1: Foundation of Project Quicksilver, PPSA76526, contentVersion 01.000.000), shipping alongside NightMount 2.0 (shadowmountplus.elf / NightMount-2.0.0.zip).\n\n**Install:** unzip `PPSA76526.zip` and copy `PPSA76526` to `/data/homebrew/` with permissions `777`. `0.4.0` updates itself automatically.\n\n- **Project Quicksilver UI & 4K Art:** Obsidian/crimson/amethyst glass theme with dual ambient orbs, Nightshade Family Live Hero Spotlight + 2x4 Visual Card Grid, Hero App Detail Header, 4K BC7 Home/Launch art, 18 offline Living Seasons, and DualSense battery % HUD.\n- **Solanum-Exclusive Family Hub & L2 Suite Setup:** 1-click installs for upcoming Waves 2-4 via nightly-store (SHA-256 pinned, resumable Range downloads, public GPL-3.0 source QR/links) plus L2 Install Nightshade Suite.\n- **Hardened PS5 Installer & NightMount 2.0:** Nullfs/exFAT-safe port-9021 helper, atomic logs, automatic NightMount 2.0 home-screen rescans & live X-Ray telemetry, optional runtime packs (Nightshade 2 & Dulcamara 3.0 12 packs), Title ID migration (PPSA99010 -> PPSA75483), pause/resume 32-job queue, paired LAN Phone Companion, Diagnostics Export, and 528 strings across 10 languages.\n- **Verification:** Tier 1 static/asset/i18n PASS, Tier 2 Colab Linux ASan/UBSan/TSan + PS5 cross-compile PASS; Tier 3 physical PS5 verification pending. Verify against `SHA256SUMS`; complete GPL-3.0 source ships on GitHub Releases."
       },
       "pins": [
+        {
+          "tag": "0.4.0",
+          "asset": "PPSA76526.zip",
+          "size": 17453133,
+          "sha256": "bbf703b3844623958085e97a929d638758a5771a955d9f8aba7b1dbe86a4626a",
+          "content_version": "00.004.000",
+          "title_name": "Solanum"
+        },
         {
           "tag": "0.3.0",
           "asset": "PPSA76526.zip",
