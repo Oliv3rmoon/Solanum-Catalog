@@ -983,7 +983,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 32,
+      "stars": 31,
       "release": {
         "tag": "v1.0.26",
         "asset": "Crux2-v1.0.26.zip",
@@ -1055,7 +1055,7 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 43,
+      "stars": 42,
       "release": {
         "tag": "v1.4.3",
         "asset": "PSFlyCast-v1.4.3.zip",
@@ -1127,7 +1127,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 266,
+      "stars": 265,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1174,7 +1174,7 @@
         "psp",
         "ppsspp"
       ],
-      "stars": 57,
+      "stars": 56,
       "release": {
         "tag": "v1.000.100",
         "asset": "PPSA99131.zip",
@@ -1203,7 +1203,7 @@
         "n64",
         "mupen64plus"
       ],
-      "stars": 38,
+      "stars": 37,
       "release": {
         "tag": "0.7.5",
         "asset": "Mupen64PlusPS5.zip",
@@ -1993,7 +1993,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 223,
+      "stars": 222,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2731,7 +2731,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 269,
+      "stars": 268,
       "release": {
         "tag": "v0.3.0",
         "asset": "prospero-win-v0.3.0.zip",
@@ -2761,7 +2761,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1730,
+      "stars": 1729,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
