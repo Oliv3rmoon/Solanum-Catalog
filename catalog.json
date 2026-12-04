@@ -315,7 +315,7 @@
         "music",
         "vlc"
       ],
-      "stars": 78,
+      "stars": 77,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -1419,7 +1419,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 554,
+      "stars": 556,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1955,7 +1955,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 222,
+      "stars": 223,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2524,18 +2524,26 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 175,
+      "stars": 176,
       "release": {
-        "tag": "v2.6.1",
+        "tag": "v2.6.2",
         "asset": "PPSA11018.zip",
-        "size": 328354917,
-        "sha256": "7a75d2a93f8e3f5c426652776c1f97f672b094918777609e8b36c759d269a2cf",
-        "content_version": "02.006.001",
+        "size": 328359701,
+        "sha256": "0e0d20b8c20e3aa56229698fc18be076a13287dc0d29c19257a3ca0ef91b1a5d",
+        "content_version": "02.006.002",
         "title_name": "PC5",
-        "published_at": "2026-11-30T11:33:37Z",
-        "notes": "PC5 2.6.1 fixes Icewind Dale II's \"Not enough hard drive space\" for a game on a USB drive, and keeps PC5's log readable on a console without a network.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. It downloads only what changed when you have the version before, otherwise the whole app. PC5 restarts by itself when the update is installed.\n\n### Fixed\n\n- **\"Not enough hard drive space to continue\"** in Icewind Dale II (#746) and other Infinity Engine games, still there in 2.6.0 for a game on a USB drive: the game asked about the console's own drive, not the USB drive, and found next to no space there. PC5 now tells these games 2 GB free on any drive, as the Windows of their time did.\n- **PC5's log on a console without a network**: the search for covers and backgrounds wrote a \"no address\" line for every site and every game, about 160 lines at once. A site that can't be found is now left alone for a minute, with one line saying so.\n\n### Which games run\n\nSee the [game compatibility list](https://github.com/bornaradusin/PC5/wiki/Game-compatibility), made from players' reports and issues. Got a game running? Use **Report it works** (a game's **△ › Manage**, or PC5's web page), or [add it here](https://github.com/bornaradusin/PC5/discussions/new?category=game-compatibility): the form takes a minute.\n\n### Reporting a problem\n\nPlease report problems as an [issue on GitHub](https://github.com/bornaradusin/PC5/issues/new/choose), not in ProsperoStore's comments:\n- **A game doesn't run** for a game.\n- **A problem with PC5** for PC5 itself.\n\nAttach the game's zip from `/data/prospero-win/logs/`: an `issue-…zip`, or the game's newest `log-…zip` when nothing crashed. The form asks for it, as the cause can't be found without it. **△** on PC5's crash message, or a game's **△ › Manage › Report a problem**, opens the form for you, filled in.\n\nIf an update from PC5 fails, the message says why. Turn on **Settings › System › Keep all logs**, try again and attach PC5's own log. See [Logs and debugging](https://github.com/bornaradusin/PC5/wiki/Logs-and-debugging) for what an issue may ask for.\n\n### Not supported\n\n- Games that need a store's launcher or client running (Steam, EA app, Ubisoft Connect, Rockstar Games Launcher).\n- Anti-cheat, games that need kernel drivers, and DRM-protected games.\n- .NET programs that mix .NET and C++ (C++/CLI).\n- 16-bit Windows and DOS programs.\n- Recording or saving video from inside a game.\n- Frame generation for DirectDraw games and games drawn without 3D, and HDR output.\n\n<!-- pc5-update-from: 2.6.0 -->"
+        "published_at": "2026-12-04T08:08:38Z",
+        "notes": "PC5 2.6.2 adds support for games that make Windows system calls directly, lets you limit how many CPU cores a game sees, and brings fixes for Need for Speed Heat and Phantom Blade Zero.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. It downloads only what changed when you have the version before, otherwise the whole app. PC5 restarts by itself when the update is installed.\n\nTemprary link [https://github.com/youss17x/kstuff-ng/releases/tag/v1.03-sud-v3](url) Kstuff with support until implemented into [https://github.com/EchoStretch/kstuff-ng](url)\n\n### New\n\n- **Games that make Windows system calls directly** (#816): some games bypass Windows' usual functions and ask the operating system directly. PC5 can now pass those calls to Wine, letting games that stopped there get further.\n- **A CPU core limit for each game**: add `CPU_TOPOLOGY=4:0,1,2,3` to the game's `pc5/env.txt` to make it see four CPU cores. This helps games that need fewer cores to run.\n- **SP Football Life 2027** (`FL_2027.exe`): the contributor reports it boots and runs in-game at a locked 60 FPS with the new system call support and `CPU_TOPOLOGY=4:0,1,2,3`.\n\n### Fixed\n\n- **Need for Speed Heat** (#838): no longer freezes at startup when the game's threads wait on a lock a DLL never let go. Games that start a second copy of themselves on purpose can add `WINE_PS5_NO_SELF_HANDOFF=1` to their `pc5/env.txt`.\n- **Phantom Blade Zero** (#838, #852): several Wine fixes help it start, including its menus and pop-up windows, and it no longer runs out of memory when the PS5 refuses part of a large memory block: PC5 now falls back to ordinary memory there.\n- **Faster system calls with newer kstuff** (#842, #845): with a kstuff-ng that supports it, Wine's busiest calls (reading, writing, waiting) skip a slow detour. Older kstuff works as before.\n- **PC5's web page after an update** (#843, fixes #812): PC5 closes its web and FTP servers before it restarts to install an update, and tries again if the web page's port is still busy, so the web page comes back after the update.\n\nThanks to @youss17x for the changes and testing.\n\n### Which games run\n\nSee the [game compatibility list](https://github.com/bornaradusin/PC5/wiki/Game-compatibility), made from players' reports and issues. Got a game running? Use **Report it works** (a game's **△ › Manage**, or PC5's web page), or [add it here](https://github.com/bornaradusin/PC5/discussions/new?category=game-compatibility): the form takes a minute.\n\n### Reporting a problem\n\nPlease report problems as an [issue on GitHub](https://github.com/bornaradusin/PC5/issues/new/choose), not in ProsperoStore's comments:"
       },
       "pins": [
+        {
+          "tag": "v2.6.1",
+          "asset": "PPSA11018.zip",
+          "size": 328354917,
+          "sha256": "7a75d2a93f8e3f5c426652776c1f97f672b094918777609e8b36c759d269a2cf",
+          "content_version": "02.006.001",
+          "title_name": "PC5"
+        },
         {
           "tag": "v2.6.0",
           "asset": "PPSA11018.zip",
@@ -2566,14 +2574,6 @@
           "size": 328026293,
           "sha256": "b61b754dcea643fae3fa3281d585119e6db3a8970ee2ae29015cc6eef9c3c14f",
           "content_version": "02.005.000",
-          "title_name": "PC5"
-        },
-        {
-          "tag": "v2.4.9",
-          "asset": "PPSA11018.zip",
-          "size": 328019302,
-          "sha256": "b11b51a2dc1c7bb1801a158a727d4729894b7983d334b04481759faffbace105",
-          "content_version": "02.004.009",
           "title_name": "PC5"
         }
       ]
@@ -2693,7 +2693,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 270,
+      "stars": 269,
       "release": {
         "tag": "v0.3.0",
         "asset": "prospero-win-v0.3.0.zip",
@@ -2723,7 +2723,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1729,
+      "stars": 1730,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2796,7 +2796,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 461,
+      "stars": 462,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -4676,7 +4676,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 70,
+      "stars": 71,
       "release": {
         "tag": "v0.13.7",
         "asset": "EVOPlayer-v0.13.7-PPSA99039.zip",
@@ -4993,7 +4993,7 @@
         "addons",
         "torrent"
       ],
-      "stars": 9,
+      "stars": 10,
       "release": {
         "tag": "0.6.00",
         "asset": "PPSA74126.zip",
@@ -5218,15 +5218,25 @@
       ],
       "stars": 27,
       "release": {
-        "tag": "0.3.0",
-        "asset": "OpenNOW-PS5-0.3.0.zip",
-        "size": 28378998,
-        "sha256": "027ad6f1cf77fa605927b9523e755505d7a64b0b89b1c7b14b949ac0dc0040c2",
-        "content_version": "00.003.000",
+        "tag": "0.3.3",
+        "asset": "OpenNOW-PS5-0.3.3.zip",
+        "size": 28483663,
+        "sha256": "9556c13f489e1cb30c931a9183863f874abc9b6696af38b4862daa1f0758ce80",
+        "content_version": "00.003.003",
         "title_name": "OpenNOW PS5 - Prototype",
-        "published_at": "2026-10-16T14:57:05Z",
-        "notes": "OpenNOW PS5 0.3.0 maps to native content version `00.003.000`, title ID `PPSA99082`. It was tested on a PS5 running firmware 13.60.\n\n## A new interface\n\nThe interface now follows OpenNOW's own console mode:\n\n- Library and Store poster grids, a game details page with \"Play on\" store chips, a sidebar for Settings, a numbered launch and queue screen, and DualSense button hints.\n- Real store logos: Steam, Epic Games, Xbox/Microsoft Store, Ubisoft Connect, EA, GOG, Battle.net, NVIDIA and Gaijin.\n- Animation that runs on frame time, so it stays smooth at 60 and 120 Hz. The focus ring glides, the focused poster scales up, the grid scrolls smoothly, pages fade in, sheets slide in, cover art fades in, and toggles, sliders and progress bars animate. The UI stops redrawing when nothing moves.\n- Drawing a frame takes about a quarter of the time it took in 0.2.0, based on host-preview measurements.\n- Cover art saved on the PS5 loads at startup, and the rows next to the visible ones load ahead of time.\n\n## Home-screen tiles for individual games\n\nPress Triangle in a game's details to add that game to the PS5 home screen, for example Forza Horizon 6. OpenNOW builds the tile, with its icon and backgrounds, in its own sandbox. Then a separate installer payload copies the tile into `/data/homebrew` through elfldr. After a homebrew rescan in ShadowMountPlus, the tile opens OpenNOW straight into that game, using your saved login and stream settings. OpenNOW itself is never elevated.\n\nTiles use the standard PS5 Forwarder Format, so they work with Forwarder Manager and the standard launcher. Requirements: ShadowMountPlus, and elfldr on port 9021. See [title forwarding](https://github.com/OpenCloudGaming/OpenNOW-PS5/blob/main/docs/TITLE_FORWARDING.md).\n\n## Streaming and sessions matched to OpenNOW\n\n- Session requests match OpenNOW: regional discovery, network test, queue position and setup progress.\n- A session that is already running is detected instead of starting a second one.\n- After an app restart, OpenNOW resumes the session that is still running.\n- NVST signaling and the data channels are stricter. The stream recovers from stalls and handles the server's idle and shutdown messages. QoS reports are accurate.\n- Rumble reaches the DualSense.\n- New **Settings → Input & controllers**: left and right stick dead zones, vibration intensity, mouse sensitivity, and keeping in-game settings between sessions for games that support it.\n- Token renewal during a stream no longer blocks.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.3.0.zip`, `OpenNOW-PS5-0.3.0.manifest.json` and `SHA256SUMS`.\n2. Check them against `SHA256SUMS`.\n3. Close OpenNOW and keep a copy of your current `PPSA99082` folder outside the folders your loader scans."
-      }
+        "published_at": "2026-12-04T15:52:23Z",
+        "notes": "OpenNOW PS5 0.3.3 is built from `cfa1e5b00c8f8aa563355a2fac4fe4384cf96a63`.\n\nPublic version: **0.3.3** · PS5 content version: **00.003.003** · Title ID: **PPSA99082**.\n\n## Streaming\n\n- Signaling now registers the same way as the desktop and web clients: signaling 3.0, `peer_role`, and the full browser version (#38).\n- When the app resumes a cloud session it saved itself (after a crash, a failed stream or a restart), it reconnects to the same seat with `reconnect=1` instead of registering as a new peer (#38).\n\n## Controller\n\n- New option, **Settings > Controller > Swap Cross and Circle in games**. It is off by default. It swaps only the buttons sent to the game; the OpenNOW menus keep the console layout (#39).\n- The setting is saved in settings file format v6. Settings from earlier versions still load, with the swap off. The swap is kept even if the saved video profile falls back to the best available one.\n\n## Regions\n\n- The region list shows each region's latency, for example \"France 1 · 18 ms\". Refreshing the regions measures every region with one request each, for 12 s at most (#37).\n\n## Session recovery\n\n- If a retained cloud session cannot continue on this console, the failure screen now says so: **\"This cloud session can't continue\"**, with a prompt to end it and start the game again (#36). Hold Options + Touchpad to end the session.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.3.3.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login and settings stay in `/download0/opennow`. Never attach `account.bin` or `session.bin` to an issue.\n\n## Validation and remaining limits\n\n- Host-validation CI passed for this exact source commit: https://github.com/OpenCloudGaming/OpenNOW-PS5/actions/runs/47368592318\n- The native GPU package was built on a Linux build host and passed import auditing. The tile installer ELF and all license files are identical to 0.3.2.\n- On a PS5, a test build with the same four changes launched a game, applied the Cross/Circle swap and showed region latencies. **This exact package has not been run on a PS5.**\n- Not yet seen on a console: resuming a seat with `reconnect=1` after a crash, and the \"can't continue\" screen.\n- 120 FPS over long sessions and real HDR game content have not been validated. Audio is stereo only.\n\nWhen reporting a regression, give the build version, PS5 firmware, loader, and steps to reproduce. Do not attach credentials or saved-login files."
+      },
+      "pins": [
+        {
+          "tag": "0.3.0",
+          "asset": "OpenNOW-PS5-0.3.0.zip",
+          "size": 28378998,
+          "sha256": "027ad6f1cf77fa605927b9523e755505d7a64b0b89b1c7b14b949ac0dc0040c2",
+          "content_version": "00.003.000",
+          "title_name": "OpenNOW PS5 - Prototype"
+        }
+      ]
     },
     {
       "id": "steam-remote-play",
@@ -5316,7 +5326,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 53,
+      "stars": 54,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -6060,7 +6070,7 @@
         "saves",
         "sync"
       ],
-      "stars": 130,
+      "stars": 131,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
