@@ -1409,6 +1409,36 @@
       }
     },
     {
+      "id": "px360",
+      "name": "PX360",
+      "category": "emulator",
+      "summary": "Xbox 360 emulator for PS5 forked from PS5X360 1.2.0 with game patches and frame generation support.",
+      "title_id": "PPSA50360",
+      "repo": "suckerpunchjj/PX360",
+      "asset": "PX360-v{version}-PPSA50360-ProsperoStore.zip",
+      "folder": "PPSA50360",
+      "checksums": "SHA256SUMS",
+      "attested": false,
+      "license": "MIT",
+      "author": "suckerpunchjj",
+      "tags": [
+        "emulator",
+        "xbox-360",
+        "xenia"
+      ],
+      "stars": 2,
+      "release": {
+        "tag": "v3.3.0",
+        "asset": "PX360-v3.3.0-PPSA50360-ProsperoStore.zip",
+        "size": 34392322,
+        "sha256": "2026c57701cdf672f518d2a08fafff6128e0fcfcd8473dc71d54c37c73d71c20",
+        "content_version": "03.003.000",
+        "title_name": "PX360",
+        "published_at": "2026-12-02T04:14:18Z",
+        "notes": "- **Dual-Core Switcher (3.3.0 / 3.2.3):** Switch any game between the latest `3.3.0` core (default) and the classic `3.2.3` backup core in Tuning, with isolated shader caches (`shaders_v3` vs `shaders`) so cores never overwrite each other.\n- **Performance, Audio & Shader Improvements:** Fixed PS5 background worker CPU pinning, enabled RADV Wave32 compute + NIR disk cache, narrowed Vulkan shared-memory barriers, tuned PS5 pipeline workers/prewarm concurrency, improved true async shader handling, and smoothed audio & frame pacing.\n- **Game Presets & Fixes:** Updated built-in presets (including Virtua Tennis 4 menu text fix via video data readback) and expanded per-game tuning guidance.\n- **Home UI Polish:** Added Clean & Informative Home layouts, startup onboarding & optional launch effects/popups, vector controller status icons (P1-P4), active core header badge, and refreshed broad tuning tips.\n- **Shader Cache Tools:** Added per-core Clear Shaders (compiled `.vk.bin` only or full reset) in the PS5 UI and a new **Shaders** tab in the Web UI to export/import `.zip` shader packs and manage caches per core.\n\nInstaller ZIP SHA-256 2026c57701cdf672f518d2a08fafff6128e0fcfcd8473dc71d54c37c73d71c20"
+      }
+    },
+    {
       "id": "ps5-ecam",
       "name": "PS5-ECAM",
       "category": "emulator",
