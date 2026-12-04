@@ -106,6 +106,61 @@ class OfflineTest(unittest.TestCase):
         self.assertIsNone(self.check(app(release=pinned)))
         self.assertIn('prerelease', self.check(app(release=dict(pinned, prerelease='yes'))))
         self.assertIn('title_name', self.check(app(release=dict(pinned, title_name='x' * 64))))
+        self.assertIsNone(self.check(app(family=True, solanum_exclusive=True, release=pinned,
+                                         source_url='https://nightly-store.nightly-ps5.workers.dev/v1/source/thing/1.0.0/')))
+        self.assertIn('Nightshade family', self.check(app(solanum_exclusive=True, release=pinned)))
+        self.assertIn('pinned release', self.check(app(family=True, solanum_exclusive=True)))
+        self.assertIn('solanum_exclusive', self.check(app(family=True, solanum_exclusive='yes')))
+        for bad_url in ('http://example.com/src.tar.zst', 'https:///', 'https://user@evil.com/src',
+                        'https://nightly-store.nightly-ps5.workers.dev/v1/../etc', 'https://localhost/src',
+                        'javascript:alert(1)'):
+            self.assertIn('source_url', self.check(app(source_url=bad_url)), bad_url)
+        self.assertIn('safe tag', self.check(app(asset='Thing.zip',
+                                                 release=dict(pinned, tag='../bad', asset='Thing.zip'))))
+
+    def test_online_solanum_exclusive_checks_store_and_source(self):
+        pinned = {'tag': 'v1.0.0', 'asset': 'Thing-1.0.0.zip', 'size': 42, 'sha256': 'a' * 64}
+        exclusive = app(family=True, solanum_exclusive=True, release=pinned,
+                        source_url='https://nightly-store.nightly-ps5.workers.dev/v1/source/thing/v1.0.0/')
+
+        class FakeResp:
+            def __init__(self, url, headers=None, body=b''):
+                self._url = url
+                self.headers = headers or {}
+                self._body = body
+
+            def geturl(self):
+                return self._url
+
+            def read(self):
+                return self._body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def ok_open(req, timeout=30):
+            if '/v1/releases/' in req.full_url:
+                self.assertEqual(req.get_method(), 'HEAD')
+                self.assertEqual(req.get_header('X-solanum-client'), '1')
+                return FakeResp(req.full_url, {'Content-Length': '42'})
+            return FakeResp(req.full_url, {}, json.dumps({'files': [{'name': 'src.tar.gz'}]}).encode())
+
+        with mock.patch.object(check_catalog.urllib.request, 'urlopen', ok_open), \
+                contextlib.redirect_stdout(io.StringIO()):
+            check_catalog.check_online([exclusive])
+
+        def empty_source_open(req, timeout=30):
+            if '/v1/releases/' in req.full_url:
+                return FakeResp(req.full_url, {'Content-Length': '42'})
+            return FakeResp(req.full_url, {}, json.dumps({'files': []}).encode())
+
+        with mock.patch.object(check_catalog.urllib.request, 'urlopen', empty_source_open), \
+                contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(SystemExit):
+            check_catalog.check_online([exclusive])
+        self.assertIn('no Corresponding Source files', out.getvalue())
 
     def test_a_title_id_is_one_apps_unless_a_later_one_shares_it(self):
         first, fork = app(), app(id='fork', repo='other/fork')

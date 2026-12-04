@@ -289,6 +289,76 @@ class PinTest(unittest.TestCase):
         self.assertLessEqual(len(long.encode('utf-8')), 63)          # bytes, as the check and Solanum count them
         self.assertEqual(long, ('タイトル' * 20)[:21])                 # 21 whole three-byte characters, none cut
 
+    def test_solanum_exclusive_pin_verification(self):
+        body = app_zip('ABCD12345', name='Exclusive App')
+        sha = hashlib.sha256(body).hexdigest()
+        pinned = {'tag': 'v1.0.0', 'asset': 'Thing-1.0.0.zip', 'size': len(body), 'sha256': sha,
+                  'content_version': '01.002.000', 'title_name': 'Exclusive App'}
+        app = entry(family=True, solanum_exclusive=True, stars=7, release=dict(pinned))
+
+        class FakeResp:
+            def __init__(self, headers, data=b''):
+                self.headers = headers
+                self._buf = io.BytesIO(data)
+
+            def read(self, n=-1):
+                return self._buf.read(n)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        import urllib.error
+
+        # 1. Exact size match passes with zero downloads
+        with mock.patch.object(pin_catalog, 'get_json', lambda url: {'stargazers_count': 7}), \
+                mock.patch.object(pin_catalog.urllib.request, 'urlopen',
+                                  lambda req, timeout=30: FakeResp({'Content-Length': str(len(body))})), \
+                tempfile.TemporaryDirectory() as work:
+            logs = []
+            self.assertFalse(pin_catalog.pin_app(app, work, logs.append))
+            self.assertTrue(any('verified on nightly-store' in line for line in logs))
+
+        # 2. Size mismatch raises tamper Problem
+        with mock.patch.object(pin_catalog, 'get_json', lambda url: {'stargazers_count': 7}), \
+                mock.patch.object(pin_catalog.urllib.request, 'urlopen',
+                                  lambda req, timeout=30: FakeResp({'Content-Length': str(len(body) + 1)})), \
+                tempfile.TemporaryDirectory() as work, \
+                self.assertRaisesRegex(pin_catalog.Problem, 'bytes, pinned'):
+            pin_catalog.pin_app(app, work, lambda _: None)
+
+        # 3. 404 raises Problem, while transient 503 warns and keeps pin
+        def raise_code(code):
+            def _open(req, timeout=30):
+                raise urllib.error.HTTPError(req.full_url, code, 'err', {}, None)
+            return _open
+
+        with mock.patch.object(pin_catalog, 'get_json', lambda url: {'stargazers_count': 7}), \
+                mock.patch.object(pin_catalog.urllib.request, 'urlopen', raise_code(404)), \
+                tempfile.TemporaryDirectory() as work, \
+                self.assertRaisesRegex(pin_catalog.Problem, 'answered 404'):
+            pin_catalog.pin_app(app, work, lambda _: None)
+
+        with mock.patch.object(pin_catalog, 'get_json', lambda url: {'stargazers_count': 7}), \
+                mock.patch.object(pin_catalog.urllib.request, 'urlopen', raise_code(503)), \
+                tempfile.TemporaryDirectory() as work:
+            logs = []
+            self.assertFalse(pin_catalog.pin_app(app, work, logs.append))
+            self.assertTrue(any('transient HTTP 503' in line for line in logs))
+
+        # 4. Missing content_version downloads and verifies SHA-256 + backfills param.json metadata
+        no_cv = entry(family=True, solanum_exclusive=True, stars=7,
+                      release={'tag': 'v1.0.0', 'asset': 'Thing-1.0.0.zip', 'size': len(body), 'sha256': sha})
+        with mock.patch.object(pin_catalog, 'get_json', lambda url: {'stargazers_count': 7}), \
+                mock.patch.object(pin_catalog.urllib.request, 'urlopen',
+                                  lambda req, timeout=30: FakeResp({'Content-Length': str(len(body))}, body)), \
+                tempfile.TemporaryDirectory() as work:
+            self.assertTrue(pin_catalog.pin_app(no_cv, work, lambda _: None))
+            self.assertEqual(no_cv['release']['content_version'], '01.002.000')
+            self.assertEqual(no_cv['release']['title_name'], 'Exclusive App')
+
 
 if __name__ == '__main__':
     unittest.main()

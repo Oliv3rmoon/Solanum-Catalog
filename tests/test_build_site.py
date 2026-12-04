@@ -418,6 +418,48 @@ class HelpersTest(unittest.TestCase):
             self.skipTest('needs node')
         subprocess.run([node, '--check', str(ROOT / 'web' / 'app.js')], check=True)
 
+    def test_solanum_exclusive_and_security_guards(self):
+        self.assertEqual(build_site.safe_https_url('javascript:alert(1)'), '')
+        self.assertEqual(build_site.safe_https_url('http://example.com/src.tar.gz'), '')
+        self.assertEqual(build_site.safe_https_url('https://user@evil.com/src'), '')
+        self.assertEqual(build_site.safe_https_url('https://nightly-store.nightly-ps5.workers.dev/v1/source/a/1.0.0/'),
+                         'https://nightly-store.nightly-ps5.workers.dev/v1/source/a/1.0.0/')
+        self.assertIsNone(build_site.safe_bundled_icon({'icon': {'path': '/etc/passwd'}}))
+        self.assertIsNone(build_site.safe_bundled_icon({'icon': {'path': 'icons/../catalog.json'}}))
+        self.assertIsNone(build_site.safe_bundled_icon({'icon': 'icons/solanum.png'}))
+        self.assertIsNotNone(build_site.safe_bundled_icon({'icon': {'path': 'icons/solanum.png'}}))
+
+        catalog = {
+            'schema': 1,
+            'apps': [{
+                'id': 'exclusive-app',
+                'name': 'Exclusive App',
+                'family': True,
+                'solanum_exclusive': True,
+                'source_url': 'javascript:alert(1)',
+                'icon': {'path': '/etc/passwd'},
+                'category': 'game',
+                'summary': 'Installed through Solanum.',
+                'title_id': 'PPSA12345',
+                'repo': 'Oliv3rmoon/Exclusive',
+                'asset': 'PPSA12345.zip',
+                'folder': 'PPSA12345',
+                'checksums': 'SHA256SUMS',
+                'attested': True,
+                'license': 'GPL-3.0-or-later',
+                'release': {'tag': 'v1.0.0', 'asset': 'PPSA12345.zip', 'size': 1024, 'sha256': 'a' * 64},
+            }],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'site'
+            build_site.Site(catalog, 'https://example.org/cat', out, Path(tmp) / 'empty').write()
+            page = (out / 'apps' / 'exclusive-app' / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('Solanum Exclusive', page)
+            self.assertIn('Install via Solanum', page)
+            self.assertNotIn('javascript:alert(1)', page)
+            self.assertNotIn('/releases/tag/v1.0.0', page)
+            self.assertFalse((out / 'icons' / 'exclusive-app.png').exists())
+
 
 if __name__ == '__main__':
     unittest.main()

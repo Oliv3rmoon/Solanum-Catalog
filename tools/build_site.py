@@ -50,6 +50,7 @@ CATEGORY_ONE = {'emulator': 'Emulator', 'media': 'Media', 'streaming': 'Streamin
                 'store': 'Store'}
 REPO = re.compile(r'^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$')
 SPDX = re.compile(r'^[A-Za-z0-9.+-]+$')
+BUNDLED_ICON_PATH = re.compile(r'^icons/[a-z0-9][a-z0-9._-]*\.png$')
 NO_LICENSE = 'none stated'  # an app whose repository states no license
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
           'November', 'December')
@@ -91,6 +92,40 @@ def app_url(app):
 
 def github(repo):
     return f'https://github.com/{repo}' if REPO.match(repo or '') else ''
+
+
+def safe_https_url(url):
+    """Defense-in-depth strict lowercase https:// validator mirroring Solanum's catalog_source_url_valid()."""
+    if not isinstance(url, str) or not url.startswith('https://') or len(url.encode('utf-8')) > 255:
+        return ''
+    if any(ord(c) <= 0x20 or ord(c) >= 0x7f or c in ('\\', '@') for c in url) or '..' in url:
+        return ''
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != 'https' or not parts.netloc or parts.username is not None or parts.password is not None:
+        return ''
+    if ':' in parts.netloc or '[' in parts.netloc or ']' in parts.netloc:
+        return ''
+    host = parts.netloc
+    if '.' not in host or host.startswith('.') or host.endswith('.') or '..' in host:
+        return ''
+    if not re.fullmatch(r'[A-Za-z0-9.-]+', host):
+        return ''
+    return url
+
+
+def safe_bundled_icon(app):
+    """Returns a resolved Path inside ROOT/icons when app['icon']['path'] is a valid bundled PNG, else None."""
+    icon = app.get('icon')
+    if not isinstance(icon, dict):
+        return None
+    rel = icon.get('path')
+    if not isinstance(rel, str) or not BUNDLED_ICON_PATH.match(rel) or '..' in rel:
+        return None
+    icons_root = (ROOT / 'icons').resolve()
+    candidate = (ROOT / rel).resolve()
+    if not candidate.is_relative_to(icons_root) or not candidate.is_file():
+        return None
+    return candidate
 
 
 def sorted_apps(apps):
@@ -307,6 +342,8 @@ def fetch_icons(apps, cache=CACHE, token=''):
     cache.mkdir(parents=True, exist_ok=True)
     now = time.time()
     for app in apps:
+        if safe_bundled_icon(app) is not None:
+            continue
         if not REPO.match(app.get('repo', '')):
             continue
         png, none = cache / f'{app["id"]}.png', cache / f'{app["id"]}.none'
@@ -340,6 +377,8 @@ def badges(app):
     found = ''
     if app.get('family'):
         found += '<span class="badge family">Nightshade family</span>'
+    if app.get('solanum_exclusive'):
+        found += '<span class="badge exclusive">Solanum Exclusive</span>'
     if app.get('attested'):
         found += '<span class="badge good">Attested</span>'
     if app.get('needs_game_files'):
@@ -359,7 +398,14 @@ class Site:
         self.base_path = urllib.parse.urlparse(self.base_url).path.rstrip('/')
         self.out = Path(out)
         self.icons = Path(icons)
-        self.have_icon = {a['id'] for a in self.apps if (self.icons / f'{a["id"]}.png').is_file()}
+        self.icon_sources = {}
+        for a in self.apps:
+            bundled = safe_bundled_icon(a)
+            if bundled is not None:
+                self.icon_sources[a['id']] = bundled
+            elif (self.icons / f'{a["id"]}.png').is_file():
+                self.icon_sources[a['id']] = self.icons / f'{a["id"]}.png'
+        self.have_icon = set(self.icon_sources)
         self.solanum = next((a for a in self.apps if a.get('repo') == APP_REPO), None)
         self.by_id = {a['id']: a for a in self.apps}
 
@@ -390,7 +436,7 @@ class Site:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#0b0b0d">
 <meta property="og:site_name" content="Solanum Catalog">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -493,7 +539,7 @@ class Site:
 
         if release.get('tag'):
             version = esc(release['tag'])
-            if repo_url:
+            if repo_url and not app.get('solanum_exclusive'):
                 tag_url = f'{repo_url}/releases/tag/{urllib.parse.quote(release["tag"])}'
                 version = f'<a href="{esc(tag_url)}" rel="noopener">{version}</a>'
             if release.get('prerelease'):
@@ -502,7 +548,8 @@ class Site:
             if format_date(release.get('published_at')):
                 fact('Released', esc(format_date(release['published_at'])))
             if format_size(release.get('size')):
-                fact('Download', f'{esc(release.get("asset", ""))} · {esc(format_size(release["size"]))}')
+                via = ' · Solanum Exclusive' if app.get('solanum_exclusive') else ''
+                fact('Download', f'{esc(release.get("asset", ""))} · {esc(format_size(release["size"]))}{via}')
         else:
             fact('Latest version', '<span class="dim">Not pinned yet: the catalog workflow pins it on its next run.</span>')
         license_id = app.get('license', '')
@@ -527,6 +574,9 @@ class Site:
         fact('Title ID', f'<code>{esc(title_id)}</code>')
         if app.get('attested'):
             fact('Attested', 'Its own CI attests every build; <code>gh attestation verify</code> checks them.')
+        source_url = safe_https_url(app.get('source_url'))
+        if source_url:
+            fact('Corresponding Source', f'<a href="{esc(source_url)}" rel="noopener">GPL-3.0 source archive</a>')
         if repo_url:
             fact('Source', f'<a href="{esc(repo_url)}" rel="noopener">github.com/{esc(app["repo"])}</a>')
         tags = ''.join(f'<a class="tag" href="../../?q=%23{urllib.parse.quote(t)}">#{esc(t)}</a>'
@@ -536,7 +586,16 @@ class Site:
         if release.get('sha256'):
             sha_html = ('<h2>SHA-256</h2><p>Solanum checks every download of this release against it before anything is '
                         f'unpacked.</p><p class="hash"><code>{esc(release["sha256"])}</code></p>')
-        button = f'<a class="button" href="{esc(repo_url)}" rel="noopener">View on GitHub</a>' if repo_url else ''
+        links_parts = []
+        if app.get('solanum_exclusive'):
+            links_parts.append('<a class="button" href="../../get-solanum/">Install via Solanum</a>')
+            if source_url:
+                links_parts.append(f'<a class="button ghost" href="{esc(source_url)}" rel="noopener">Download GPL-3.0 Source</a>')
+            elif repo_url:
+                links_parts.append(f'<a class="button ghost" href="{esc(repo_url)}" rel="noopener">View on GitHub</a>')
+        elif repo_url:
+            links_parts.append(f'<a class="button" href="{esc(repo_url)}" rel="noopener">View on GitHub</a>')
+        button = ' '.join(links_parts)
         page_url = f'{self.base_url}/{app_url(app)}'
         code = qr.to_svg(page_url, f'QR code for {page_url}')
         facts_html = ''.join(facts)
@@ -556,7 +615,7 @@ class Site:
 {tags_html}
 {sha_html}
 <h2>Links</h2>
-<p>{button}</p>
+<p class="actions">{button}</p>
 </div>
 <aside class="col-side">
 <section class="install">
@@ -662,7 +721,7 @@ class Site:
                 info += f'<p class="hash"><span class="dim">SHA-256</span> <code>{esc(release["sha256"])}</code></p>'
         body = f'''<section class="page-head">
 <h1>Get Solanum</h1>
-<p class="lead">A store for PS5 homebrew. It installs, updates, rolls back and uninstalls the apps of this catalog from their own GitHub releases, each checked against the SHA-256 the catalog pinned.</p>
+<p class="lead">A store for PS5 homebrew. It installs, updates, rolls back and uninstalls Nightshade Family apps and open-source homebrew across this catalog, each checked against its pinned SHA-256.</p>
 <p class="actions"><a class="button" href="{esc(download)}" rel="noopener">Download {esc(asset)}</a> <a class="button ghost" href="https://github.com/{APP_REPO}/releases/latest" rel="noopener">Release notes</a></p>
 {info}
 </section>
@@ -710,7 +769,7 @@ class Site:
         if self.have_icon:
             (out / 'icons').mkdir()
             for app_id in sorted(self.have_icon):
-                shutil.copy(self.icons / f'{app_id}.png', out / 'icons' / f'{app_id}.png')
+                shutil.copy(self.icon_sources[app_id], out / 'icons' / f'{app_id}.png')
 
 
 def default_base_url():

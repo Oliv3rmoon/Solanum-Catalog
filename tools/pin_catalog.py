@@ -44,6 +44,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -51,6 +52,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'catalog.json'
 API = 'https://api.github.com/repos/'
+STORE_CDN_BASE = 'https://nightly-store.nightly-ps5.workers.dev'
 MAX_FILE = 0x80000000  # 2 GiB, the install helper's own limit
 MAX_PINS = 5           # pinned releases kept besides the newest
 NOTES_BYTES = 2800     # Solanum keeps 3,072 bytes of notes
@@ -234,6 +236,69 @@ def pin_app(app, work, log, names=False):
     if app.get('stars') != stars:
         app['stars'] = stars
         changed = True
+    if app.get('solanum_exclusive'):
+        pinned = app.get('release') or {}
+        if not pinned.get('tag') or not pinned.get('asset'):
+            log(f'WARNING {app["id"]}: solanum_exclusive app has no pinned release yet')
+            return changed
+        url = (f'{STORE_CDN_BASE}/v1/releases/{urllib.parse.quote(app["id"], safe="")}/'
+               f'{urllib.parse.quote(pinned["tag"], safe="")}/{urllib.parse.quote(pinned["asset"], safe="")}')
+        req = urllib.request.Request(url, method='HEAD', headers={
+            'X-Solanum-Client': '1',
+            'User-Agent': 'solanum-catalog-pin (Solanum)',
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                raw_len = (response.headers.get('Content-Length') or '').strip()
+        except urllib.error.HTTPError as error:
+            if error.code in (403, 404, 410):
+                raise Problem(f'{app["id"]}: nightly-store answered {error.code} for '
+                              f'{pinned["tag"]}/{pinned["asset"]}') from error
+            log(f'WARNING {app["id"]}: nightly-store transient HTTP {error.code}; keeping pin')
+            return changed
+        except urllib.error.URLError as error:
+            log(f'WARNING {app["id"]}: nightly-store unreachable ({error}); keeping pin')
+            return changed
+        if not raw_len.isdigit():
+            raise Problem(f'{app["id"]}: nightly-store returned invalid Content-Length {raw_len!r} '
+                          f'for {pinned["tag"]}/{pinned["asset"]}')
+        length = int(raw_len)
+        if length != pinned['size']:
+            raise Problem(f'{app["id"]}: {pinned["tag"]}/{pinned["asset"]} on nightly-store is {length} bytes, '
+                          f'pinned {pinned["size"]}')
+        if not pinned.get('content_version') or (names and 'title_name' not in pinned):
+            path = Path(work) / f'{app["id"]}.zip'
+            dl_req = urllib.request.Request(url, headers={
+                'X-Solanum-Client': '1',
+                'User-Agent': 'solanum-catalog-pin (Solanum)',
+                'Accept': 'application/octet-stream',
+            })
+            digest = hashlib.sha256()
+            dl_size = 0
+            with urllib.request.urlopen(dl_req, timeout=60) as resp, open(path, 'wb') as out:
+                while True:
+                    piece = resp.read(1 << 20)
+                    if not piece:
+                        break
+                    dl_size += len(piece)
+                    if dl_size > MAX_FILE:
+                        raise Problem(f'{app["id"]}: download exceeded {MAX_FILE} bytes')
+                    digest.update(piece)
+                    out.write(piece)
+            sha256 = digest.hexdigest()
+            if sha256 != pinned['sha256'] or dl_size != pinned['size']:
+                raise Problem(f'{app["id"]}: {pinned["tag"]}/{pinned["asset"]} on nightly-store hashes to {sha256}, '
+                              f'not its pin {pinned["sha256"]}: it was replaced')
+            try:
+                found = inspect_app(path, app['title_id'])
+            except (ValueError, zipfile.BadZipFile, KeyError, json.JSONDecodeError) as error:
+                raise Problem(f'{app["id"]}: {pinned["tag"]}/{pinned["asset"]} isn\'t the app: {error}') from error
+            pinned['content_version'] = found['content_version']
+            pinned['title_name'] = found['title_name']
+            path.unlink()
+            changed = True
+        log(f'{app["id"]}: {pinned["tag"]} verified on nightly-store (Solanum Exclusive)')
+        return changed
     release = find_release(app, log)
     if release is None:
         return changed

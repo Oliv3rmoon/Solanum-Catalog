@@ -29,6 +29,7 @@ import re
 import struct
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 from pathlib import Path
@@ -58,8 +59,39 @@ ICON_PATH_BYTES = 95
 ICON_PIXELS = 256
 ICON_BYTES = 128 * 1024
 ICON_KEYS = {'path', 'sha256', 'size'}
+STORE_CDN_BASE = 'https://nightly-store.nightly-ps5.workers.dev'
+TAG_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$')
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 warnings = []
+
+
+def valid_https_url(url):
+    """Mirrors Solanum's catalog_source_url_valid(): strict lowercase https://, dotted ASCII host, no @/port/brackets/.."""
+    if not isinstance(url, str) or not url.startswith('https://') or len(url.encode('utf-8')) > 255:
+        return False
+    if any(ord(c) <= 0x20 or ord(c) >= 0x7f or c in ('\\', '@') for c in url):
+        return False
+    if '..' in url:
+        return False
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != 'https' or not parts.netloc or parts.username is not None or parts.password is not None:
+        return False
+    if ':' in parts.netloc or '[' in parts.netloc or ']' in parts.netloc:
+        return False
+    host = parts.netloc
+    if '.' not in host or host.startswith('.') or host.endswith('.') or '..' in host:
+        return False
+    return bool(re.fullmatch(r'[A-Za-z0-9.-]+', host))
+
+
+def parse_content_length(headers):
+    raw = headers.get('Content-Length')
+    if raw is None:
+        return None
+    raw = raw.strip()
+    if not raw.isdigit():
+        return None
+    return int(raw)
 
 
 def fail(message):
@@ -81,6 +113,8 @@ def check_pin(app, pin, what):
         fail(f'{app["id"]}: {what}\'s title_name is not text of at most 63 bytes')
     if 'prerelease' in pin and not isinstance(pin['prerelease'], bool):
         fail(f'{app["id"]}: {what}\'s prerelease is true or false')
+    if not isinstance(pin['tag'], str) or not TAG_RE.match(pin['tag']) or '..' in pin['tag']:
+        fail(f'{app["id"]}: {what}\'s tag {pin["tag"]!r} is not a safe tag')
     if pattern_name(app['asset'], pin['tag']) != pin['asset']:
         fail(f'{app["id"]}: {what} pins {pin["asset"]}, but the pattern names {pattern_name(app["asset"], pin["tag"])} '
              f'for {pin["tag"]}')
@@ -182,8 +216,15 @@ def check_offline(catalog, root=ROOT):
         if not app['license'].strip():
             fail(f'{app["id"]}: no license')
         if not isinstance(app['attested'], bool) or not isinstance(app.get('family', False), bool) or \
-                not isinstance(app.get('needs_game_files', False), bool):
-            fail(f'{app["id"]}: attested, family and needs_game_files are true or false')
+                not isinstance(app.get('needs_game_files', False), bool) or \
+                not isinstance(app.get('solanum_exclusive', False), bool):
+            fail(f'{app["id"]}: attested, family, needs_game_files and solanum_exclusive are true or false')
+        if app.get('solanum_exclusive') and not app.get('family'):
+            fail(f'{app["id"]}: solanum_exclusive is only for Nightshade family apps')
+        if app.get('solanum_exclusive') and 'release' not in app:
+            fail(f'{app["id"]}: solanum_exclusive app must have a pinned release')
+        if 'source_url' in app and not valid_https_url(app['source_url']):
+            fail(f'{app["id"]}: source_url must be a strict https:// URL of at most 255 bytes')
         if 'channel' in app and app['channel'] not in CHANNELS:
             fail(f'{app["id"]}: channel is one of {sorted(CHANNELS)}, or left out for GitHub\'s latest release')
         if not pattern_name(app['asset'], 'v1.0.0'):
@@ -249,6 +290,51 @@ def newest_release(app):
 
 def check_online(apps):
     for app in apps:
+        if app.get('solanum_exclusive'):
+            pinned = app.get('release') or {}
+            if not pinned.get('tag') or not pinned.get('asset'):
+                fail(f'{app["id"]}: solanum_exclusive app must have a pinned release')
+            tag, asset = pinned['tag'], pinned['asset']
+            url = (f'{STORE_CDN_BASE}/v1/releases/{urllib.parse.quote(app["id"], safe="")}/'
+                   f'{urllib.parse.quote(tag, safe="")}/{urllib.parse.quote(asset, safe="")}')
+            req = urllib.request.Request(url, method='HEAD', headers={
+                'X-Solanum-Client': '1',
+                'User-Agent': 'solanum-catalog-check (Solanum)',
+            })
+            try:
+                with urllib.request.urlopen(req, timeout=30) as response:
+                    length = parse_content_length(response.headers)
+            except urllib.error.URLError as error:
+                fail(f'{app["id"]}: nightly-store check failed for {tag}/{asset}: {error}')
+            if length is None:
+                fail(f'{app["id"]}: nightly-store returned missing or invalid Content-Length for {tag}/{asset}')
+            if length != pinned['size']:
+                fail(f'{app["id"]}: {tag}/{asset} on nightly-store is {length} bytes, pinned {pinned["size"]}')
+            if app.get('source_url'):
+                surl = app['source_url']
+                try:
+                    if surl.endswith('/'):
+                        sreq = urllib.request.Request(surl, headers={'User-Agent': 'solanum-catalog-check',
+                                                                     'Accept': 'application/json'})
+                        with urllib.request.urlopen(sreq, timeout=30) as sres:
+                            if not sres.geturl().startswith('https://'):
+                                fail(f'{app["id"]}: source_url redirected off HTTPS')
+                            payload = json.loads(sres.read().decode('utf-8', 'replace'))
+                            if not payload.get('files'):
+                                fail(f'{app["id"]}: source_url index {surl} lists no Corresponding Source files')
+                    else:
+                        sreq = urllib.request.Request(surl, method='HEAD',
+                                                      headers={'User-Agent': 'solanum-catalog-check'})
+                        with urllib.request.urlopen(sreq, timeout=30) as sres:
+                            if not sres.geturl().startswith('https://'):
+                                fail(f'{app["id"]}: source_url redirected off HTTPS')
+                            slen = parse_content_length(sres.headers)
+                            if slen is not None and slen <= 0:
+                                fail(f'{app["id"]}: source_url {surl} is empty')
+                except (urllib.error.URLError, json.JSONDecodeError, ValueError) as error:
+                    fail(f'{app["id"]}: source_url check failed for {surl}: {error}')
+            print(f'{app["id"]}: {tag} {asset}, checked against nightly-store (Solanum Exclusive)')
+            continue
         release = newest_release(app)
         tag = release['tag_name']
         asset = pattern_name(app['asset'], tag)
