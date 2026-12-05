@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 58,
+      "stars": 59,
       "release": {
         "tag": "v0.9.0",
         "asset": "Jelly5-00.009.000.zip",
@@ -770,7 +770,7 @@
         "radio",
         "visualizer"
       ],
-      "stars": 9,
+      "stars": 8,
       "release": {
         "tag": "01.000.006",
         "asset": "PPSA47770.zip",
@@ -1397,7 +1397,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 426,
+      "stars": 428,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1708,7 +1708,7 @@
         "file-manager",
         "tool"
       ],
-      "stars": 12,
+      "stars": 13,
       "release": {
         "tag": "v1.2",
         "asset": "chiral-ftp-ps5-1.2.zip",
@@ -1883,7 +1883,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 892,
+      "stars": 894,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2666,7 +2666,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1133,
+      "stars": 1135,
       "release": {
         "tag": "v0.12.0",
         "asset": "playden-ps5-0.12.0.zip",
@@ -5714,16 +5714,24 @@
       ],
       "stars": 49,
       "release": {
-        "tag": "01.107.000",
+        "tag": "01.200.000",
         "asset": "PPSA99062.zip",
-        "size": 42511416,
-        "sha256": "e38f72806f902e661dd5687a2ba4a622f3b8e6f31bbddcd73d5f23dc93f61246",
-        "content_version": "01.107.000",
+        "size": 42642819,
+        "sha256": "7bfb2ef0ef072ff54e12de26a642381a6eb31df2b50d9c2a3135bf8b9b120290",
+        "content_version": "01.200.000",
         "title_name": "ORION Media Center",
-        "published_at": "2026-11-02T06:49:48Z",
-        "notes": "Network drives on ORION: games on a Windows shared folder or a NAS on their systems' tabs, PS5 games and packages installed straight from the drive, and the console's own drives opened from a PC. Plus your own background picture, sub-tabs, moving several games at once, sizes, German, and fixes for the issues you reported.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*); your settings, favourites and box art stay. A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n**Network drives**\n- **Games on a network drive**: Settings, Network drives. Games on a Windows shared folder or a NAS (SMB) show on their systems' tabs and copy to the console the first time you play them. Add a drive by name or address, from the console or from a phone with the QR code; *Find drives* searches the network.\n- **Install PS5 games** from a network drive: a game's folder, a `.ffpkg` or `.exfat` image, or a ZIP, 7z or RAR archive (in parts too), unpacked as it comes off the network, to the drive you choose.\n- **PS4 and PS5 packages**: a drive's *Install from this drive* lists `.pkg` games, add-ons and updates, shows which are installed, and hands them to the console's installer; *Install all not installed* queues them one after another. Activity (L3) shows the queue.\n- **This console on a PC**: Settings, Network drives, *Share this console's drives*. On a PC, `\\\\<console>` in File Explorer opens its storage and USB drives, to copy games and files both ways.\n\n**Library**\n- **Sub-tabs**: Settings, Tabs, a tab, *Inside*, or *New tab inside this one*: a tab under another, with All first. L2 and R2 step through them.\n- **Several at once**: Options, *Select several*: tick titles with Cross, then Options moves them all to a tab.\n- **Your own order**: Options, *Move within this tab*: the direction buttons carry a title; the tab keeps your *Custom order*.\n- **Sizes**: the console's free space at the top of the Library, each title's size under the covers, and sorting by *Largest* or *Smallest first*.\n- **Delete installed apps**: Options, *Remove*: installed games and apps go through the console's own uninstall, and ELF programs can be deleted.\n- **Labels**: ORION's GAME, PS4, HOMEBREW and MEDIA labels on any title, and labelling a title GAME makes it a game (its shelf, its Details). Settings, Tabs, a tab, *Default label* gives its titles one.\n- **Emulators**: Porpoise lists Wii `.wad` games, PS5X360 lists Games on Demand and Arcade games, and ProsperoEden Switch UI is known as well as ProsperoEden."
+        "published_at": "2026-12-05T03:59:46Z",
+        "notes": "Your library on a shelf: every game stands in its system's own case, at its real size, with real backs and spines. Turn a case round, open it to look inside, and watch the disc go into its console when you start a game. Plus a theme browser, more from Select several, a Christmas look, and fixes.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*); your settings, favourites and box art stay. A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n**3D cases**\n- **Cases view** stands each game in its system's own case at its real size: blue Blu-ray cases for PS5 and PS4, the red Switch case, the wide DS case, DVD cases, jewel cases and cardboard boxes, the Game Boys' square ones among them. The ones beside the focus turn toward the middle and show their spines. Settings, Library, *3D cases* off shows them flat.\n- **Backs and spines**: every case has a back, one laid out from its cover or the real one. GameCube, Wii, Wii U, Switch, DS and 3DS covers come whole with their box art, Xbox 360 sleeves whole, PS2 and PS1 backs and spines from the OPL Manager art collection. PSP and PS4 games, the few PS5 games anyone has scanned, and what those sources miss come from ORION's art server. A case with no scan has a plain spine in its cover's colour.\n- **Turn a case round**: the right stick turns the case in focus as far as you push it, to its spine and round to its back; Down turns it round and leaves it there.\n- **A game goes in**: starting a game opens its case, and the disc or the cartridge lifts out and goes into its console or handheld, whose light comes on. Settings, Library, *Launch animation* turns it off, and Reduce motion leaves it out.\n- **Look inside a case**: Options on a game, *Open case*: it opens and stays open with the disc or the cartridge in it, and nothing starts.\n- **Your own case scans**: a scan of a whole cover (back, spine and front side by side) in `/data/orion/case-scans`, named after the game or its title ID, wraps round its case.\n\n**Library**\n- **Select several does more**: Square ticks a whole tab, and Options shows the ticked titles on another tab, stars, hides, labels or deletes them together as well as moving them.\n- **Also show in**: Options, *Also show in*: a title on more of your tabs as well, launched from any of them.\n- **Square covers**: *Find other art* offers SteamGridDB's square covers too."
       },
       "pins": [
+        {
+          "tag": "01.107.000",
+          "asset": "PPSA99062.zip",
+          "size": 42511416,
+          "sha256": "e38f72806f902e661dd5687a2ba4a622f3b8e6f31bbddcd73d5f23dc93f61246",
+          "content_version": "01.107.000",
+          "title_name": "ORION Media Center"
+        },
         {
           "tag": "01.106.000",
           "asset": "PPSA99062.zip",
@@ -6256,7 +6264,7 @@
       "tags": [
         "trophies"
       ],
-      "stars": 11,
+      "stars": 12,
       "release": {
         "tag": "v0.1.1",
         "asset": "Trophy-Manager-v0.1.1-PPSA99842.zip",
