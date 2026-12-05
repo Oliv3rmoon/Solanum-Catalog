@@ -421,16 +421,24 @@
       ],
       "stars": 59,
       "release": {
-        "tag": "v0.9.0",
-        "asset": "Jelly5-00.009.000.zip",
-        "size": 60325936,
-        "sha256": "5240f8557f28ea7b877a4051bc21277872a57c5e3388c506714e47d9c5aec338",
-        "content_version": "00.009.000",
+        "tag": "v0.9.1",
+        "asset": "Jelly5-00.009.001.zip",
+        "size": 60325816,
+        "sha256": "965b0e0dd169a71eb508e3dde5cb3ddcbe44dfa327c0b30d336b11e0878a4c38",
+        "content_version": "00.009.001",
         "title_name": "Jelly5",
-        "published_at": "2026-11-29T20:48:40Z",
-        "notes": "Jelly5 0.9.0 brings Jelly5 into the PS VR2.\n\n**PS VR2**\n- Hold R3, or just put the headset on, and Jelly5 moves into the PS VR2. Take it off, and you're back on the TV. Tap R3 to face the screen again.\n- The menus become a room around you: the title's art on a far wall that fades into the dark, the room lit in its colours, rows curving past your shoulders, frosted glass, and the focused card lifting toward you with a little bounce.\n- Films play on a big curved screen in a dark room lit by the picture's edges, with black bars cut away. The controls sit below the picture.\n- 3D films (side by side, over and under), 180° and 360° films, and the screen's size and curve, in a VR format panel (L3).\n- Spatial sound: stereo and 5.1/7.1 as speakers fixed around the screen, so the sound stays put when you turn your head.\n- The PS VR2 Sense controllers work like a DualSense.\n- Works with any TV resolution. The PS VR2 settings only appear once a headset has been found; without one, Jelly5 works as before.\n\nBuilt on [PS5VR](https://github.com/kavera001-dev/PS5VR) by Husam Osman, who showed how to drive the PS VR2 from a native app. Thank you!\n\n**Update:** close Jelly5 with the PS button, then upload the new `PPSA99505` folder's files over the old ones in `/data/homebrew/PPSA99505/` (with ps5upload or FTP). Your accounts and settings are kept."
+        "published_at": "2026-12-05T17:56:20Z",
+        "notes": "One fix.\n\n- **Split subtitle lines in the right order:** when an SRT splits one caption over two entries with the same timing, the second half was shown above the first. The lines now read top to bottom, in file order. Thanks to @m-stefanski for the fix!\n\n**Update:** close Jelly5 with the PS button, then upload the new `PPSA99505` folder's files over the old ones in `/data/homebrew/PPSA99505/` (with ps5upload or FTP). Your accounts and settings are kept."
       },
       "pins": [
+        {
+          "tag": "v0.9.0",
+          "asset": "Jelly5-00.009.000.zip",
+          "size": 60325936,
+          "sha256": "5240f8557f28ea7b877a4051bc21277872a57c5e3388c506714e47d9c5aec338",
+          "content_version": "00.009.000",
+          "title_name": "Jelly5"
+        },
         {
           "tag": "v0.8.0",
           "asset": "Jelly5-00.008.000.zip",
@@ -1545,7 +1553,7 @@
         "shooter",
         "multiplayer"
       ],
-      "stars": 0,
+      "stars": 1,
       "release": {
         "tag": "01.004.002",
         "asset": "PPSA77305.zip",
@@ -1883,7 +1891,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 894,
+      "stars": 895,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -1993,7 +2001,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 222,
+      "stars": 223,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2666,7 +2674,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1135,
+      "stars": 1136,
       "release": {
         "tag": "v0.12.0",
         "asset": "playden-ps5-0.12.0.zip",
@@ -2761,7 +2769,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1729,
+      "stars": 1730,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2834,7 +2842,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 462,
+      "stars": 463,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -5031,7 +5039,7 @@
         "addons",
         "torrent"
       ],
-      "stars": 10,
+      "stars": 11,
       "release": {
         "tag": "0.6.00",
         "asset": "PPSA74126.zip",
@@ -6024,16 +6032,24 @@
       ],
       "stars": 17,
       "release": {
-        "tag": "v1.11.0",
+        "tag": "v1.12.0",
         "asset": "PPSA99576.zip",
-        "size": 53659383,
-        "sha256": "1a1259f219c62ac2cd9c68da1add523654d3a2b9fad254499174480973b8d4de",
-        "content_version": "02.011.000",
+        "size": 53701961,
+        "sha256": "eb3c922e0b65a3138b9aff0fff7c4db073dc4eedc34618e97b88a0967ce18cf1",
+        "content_version": "02.012.000",
         "title_name": "PS5SD",
-        "published_at": "2026-11-30T09:43:58Z",
-        "notes": "PS5SD 1.11.0 adds Enhance: the text encoder of the loaded model writes a full prompt from a few words ([issue 27](https://github.com/Darkatek7/PS5SD/issues/27)).\n\n## Enhance\n\n**Enhance** under the prompt turns \"a cat on a roof\" into a paragraph with the cat, the roof, the light, the colours and the composition. The text goes into the prompt box, where you can change it; no image starts by itself.\n\n- It needs no model of its own. The text encoders of Z-Image, FLUX.2 Klein 4B, FLUX.3 Klein and Krea 2 are whole language models (Qwen3 4B and Qwen3-VL 4B), and the loaded one writes. Nothing is downloaded and nothing leaves the console.\n- It takes about half a minute.\n- The text is a job in the queue: it waits while an image is made, and **Stop** ends it.\n- **Undo** gives your prompt back. Enhance once more writes another version of your prompt.\n- Words in quotation marks stay letter for letter, so `a sign that says \"OPEN\"` keeps its sign. `__lora__` and `__lora:NAME__` stay as typed.\n- The answer is in English, whatever language your prompt is in.\n\nThe button shows only while the loaded model can write:\n\n| Model | Its text encoder | Enhance |\n|---|---|---|\n| Z-Image Turbo, FLUX.2 Klein 4B | Qwen3 4B | yes |\n| FLUX.3 Klein, Krea 2 | Qwen3-VL 4B | yes |\n| FLUX.2 Klein 9B | Qwen3 8B | not yet: its file has an output head of its own |\n| MOSS-Image | Qwen3.5 9B | not yet: an output head and a tokenizer of its own |\n| Anima | Qwen3 0.6B Base | no: a base model, which continues text and answers no chat |\n| SDXL, SD 1.5 | CLIP | no: not a language model |\n\n[MODELS.md](https://github.com/Darkatek7/PS5SD/blob/v1.11.0/docs/MODELS.md#enhance-a-fuller-prompt) has the details.\n\n## Text through the API\n\n`POST /sdcpp/v1/txt_gen` gives the same engine to other programs: a chat (`messages`), `max_tokens`, `temperature`, `top_p` and `seed`. The answer is a job of the kind `txt_gen` in the queue of the images, and `GET /sdcpp/v1/capabilities` says in `text_generation` whether the loaded model can write. [API.md](https://github.com/Darkatek7/PS5SD/blob/v1.11.0/docs/API.md#text-from-the-text-encoder) has the request.\n\n## Measured on the console\n\n| Model | A prompt from Enhance |\n|---|---|\n| Krea 2 Turbo | 73 to 108 tokens in 24 to 38 s |\n| Z-Image Turbo | 87 to 104 tokens in 26 to 38 s |\n| FLUX.2 Klein 4B | 83 to 105 tokens in 25 to 39 s |\n| FLUX.3 Klein | 88 to 105 tokens in 26 to 36 s |\n\n- The encoders write about 3 tokens a second. A long chat is slower, since the whole chat is computed again for each token: 0.9 tokens a second at 1000 tokens.\n- Images between text jobs were as before, and as much memory was free after an image with a text job before it as without one."
+        "published_at": "2026-12-05T15:24:11Z",
+        "notes": "PS5SD 1.12.0 lets you choose what moves to another drive, and keeps a backup of the models, LoRAs and presets on a USB drive ([issue 30](https://github.com/Darkatek7/PS5SD/issues/30)).\n\n## Choose what moves\n\nIn Settings, under **Storage**, each drive has a box for **Models** and one for **LoRAs**. **Move here** moves what is ticked. So the LoRAs can go to a USB stick that is too small for the models, while the models stay where they are.\n\n- The models and the LoRAs each have their own drive now. **Models and LoRAs** at the top of the card says where each of them is.\n- A model's download goes to the models' drive, a LoRA's to the LoRAs' drive. A download waits while its drive is gone.\n- An update keeps everything where it is.\n\n## A backup on a USB drive\n\nA recovery of the console wipes `/data`, and with it what is there. A copy on a USB drive brings it back without downloading it again.\n\n- **Copy here** copies the models, LoRAs and presets to the drive. Nothing changes on the console, and images can be made meanwhile. Downloads and uploads cannot start until it is done.\n- Copy again after changes: large files that are on the drive already with the same size are skipped, so only new files and the small ones (info, pictures, presets) are copied.\n- A drive with a copy says **A copy on this drive** and has **Load from this drive**. It copies back only the files that are missing. A file that is on the console already is never overwritten, so a preset you changed keeps your change.\n- **Move here** on that drive uses the copy where it is instead: the large files are skipped, and the old copies are deleted afterwards. The drive then holds the only copy.\n- The drive must be exFAT for models of 4 GB or more. A drive the PS5 formatted as extended storage works too, but a PC cannot read it.\n\nThe API has it too: `POST /ps5sd/v1/app/storage/copy` and `POST /ps5sd/v1/app/storage/restore`, with `\"what\"` to pick some of the three. [API.md](https://github.com/Darkatek7/PS5SD/blob/v1.12.0/docs/API.md#copying-them-to-a-drive-and-loading-them-back) and [MODELS.md](https://github.com/Darkatek7/PS5SD/blob/v1.12.0/docs/MODELS.md#a-backup-on-a-usb-drive) have the details.\n\n## Fixed\n\n- During a move, the web UI took the unloaded model for a failed switch: it said \"Could not load ...\", went to Models and asked for a model. It now says that the model loads again when the move is done. This was so since 1.9.0.\n- The time a move or copy takes is now right for a USB drive the PS5 formatted as extended storage. It used the M.2's rate and said about a third of the real time.\n\n## Measured on the console\n\nOn a USB drive the PS5 formatted as extended storage (`ext0`), with 176 LoRA files (17.8 GB) and 30 presets:\n\n| Run | Time |\n|---|---|"
       },
       "pins": [
+        {
+          "tag": "v1.11.0",
+          "asset": "PPSA99576.zip",
+          "size": 53659383,
+          "sha256": "1a1259f219c62ac2cd9c68da1add523654d3a2b9fad254499174480973b8d4de",
+          "content_version": "02.011.000",
+          "title_name": "PS5SD"
+        },
         {
           "tag": "v1.10.0",
           "asset": "PPSA99576.zip",
@@ -6064,14 +6080,6 @@
           "size": 53461325,
           "sha256": "16ae7fd89cf8b0606182aabc471c17b611b3732da4211bb82d7db07797913063",
           "content_version": "02.008.002",
-          "title_name": "PS5SD"
-        },
-        {
-          "tag": "v1.7.0",
-          "asset": "PPSA99576.zip",
-          "size": 53282338,
-          "sha256": "370480cd72a450a2c3a829b9f55b815b2d4b0cfad738007ff68f22ded675a9fa",
-          "content_version": "02.007.000",
           "title_name": "PS5SD"
         }
       ]
