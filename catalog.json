@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 60,
+      "stars": 61,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -1405,7 +1405,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 427,
+      "stars": 428,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1465,7 +1465,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 556,
+      "stars": 557,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1784,7 +1784,7 @@
         "controller",
         "tester"
       ],
-      "stars": 6,
+      "stars": 7,
       "release": {
         "tag": "01.000.000",
         "asset": "PPSA98766.zip",
@@ -1891,7 +1891,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 897,
+      "stars": 900,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -1938,7 +1938,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 41,
+      "stars": 42,
       "release": {
         "tag": "build29",
         "asset": "PSSwanStation-PS5-PPSA99248-build29.zip",
@@ -2570,7 +2570,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 176,
+      "stars": 180,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2674,18 +2674,26 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1137,
+      "stars": 1139,
       "release": {
-        "tag": "v0.12.0",
-        "asset": "playden-ps5-0.12.0.zip",
-        "size": 60189524,
-        "sha256": "05c620fe9e6ce3b6efd08631df64a1912bf74097d21f40a57f51647070477a1f",
-        "content_version": "00.012.000",
+        "tag": "v0.13.0",
+        "asset": "playden-ps5-0.13.0.zip",
+        "size": 60831043,
+        "sha256": "c540010826d020f73d2a7815a2cf1428b565a6cee570e0480790f0b2c5889f75",
+        "content_version": "00.013.000",
         "title_name": "Playden",
-        "published_at": "2026-11-27T09:24:33Z",
-        "notes": "Online play is here, GOG is a second store, and controller layouts can be set on the PS5 and shared in community recipes. Games can use the controller's microphone and Steam Workshop items, and games that need the Rockstar Games Launcher can run (experimental). New runtime kit 0.36 fixes Unreal Engine 5 games on Direct3D 12 and Unity games stuck on their first spinner.\n\n> [!WARNING]\n> Alpha software. Playden signs in to your real Steam account and reads and writes your Steam Cloud saves. Online play signs that account in to Steam from the console, and a game with Valve Anti-Cheat could get it banned from that game. Read [Before you use it](https://github.com/leolobato/playden-ps5#before-you-use-it) and [Online play](https://github.com/leolobato/playden-ps5/blob/main/docs/online-play.md) first.\n\n## Downloads\n\n| File | What it is |\n| --- | --- |\n| `playden-ps5-0.12.0.zip` | The Playden app (the `FAKE77031` folder), the console tools (`tools/`), the README, the compatibility list and the license files. |\n| `playden-kit-0.36.zip` | Runtime kit 0.36. Playden downloads it by itself; you need this file only to install the runtime kit by hand. |\n| `playden-update.json` | Used by Playden to update itself and to find its runtime kit. You don't need to download it. |\n\n**Updating from 0.6.0 or newer:** Playden offers the update the next time it starts, or from Settings › Updates › Check now. It updates the app and runtime kit 0.36 (about 515 MB). Make sure console storage has at least **8 GB free** first (PS5 Settings › Storage). Your sign-in, games, saves and Game settings are kept. On a 0.12.0 beta with runtime kit 0.36, only the app is downloaded (60 MB).\n\n**After the update:** games set up with an older runtime kit show \"Runtime kit update available\". Playden asks once whether to update them all to the new runtime kit. This takes about 30 seconds per game and downloads nothing from Steam. If you choose Later, Play updates a game's runtime kit first, and the Runtimes tab of Settings › Games › Manage installed games updates many at once. No Recreate bottle is needed.\n\n**Updating from 0.5.0 or older:** update to [0.6.0](https://github.com/leolobato/playden-ps5/releases/tag/v0.6.0) first (see its notes), then let Playden update itself.\n\n**New install:** unzip `playden-ps5-0.12.0.zip` into a folder of its own and copy the `FAKE77031` folder to `/data/homebrew/` (see the [README](https://github.com/leolobato/playden-ps5#install)). On its first start Playden offers to download the runtime kit; you can sign in while it downloads.\n\n## What's new"
+        "published_at": "2026-12-06T19:06:31Z",
+        "notes": "Epic Games Store games join the Library: sign in to Epic from your phone, and your Epic games install, update and play like Steam games. 0.13.0 also brings experimental Denuvo games support, starts Steam CEG games such as Aliens vs. Predator, plays Ubisoft Connect games such as Far Cry 3 offline, and starts Max Payne 3. New runtime kit 0.42 gets Metal Gear Solid V past \"Failed to load SteamAPI\", gives sound to games with more than eight audio channels, and moves Direct3D 12 games to vkd3d-proton 3.1.\n\n> [!WARNING]\n> Alpha software. Playden signs in to your real Steam account and reads and writes your Steam Cloud saves. Online play signs that account in to Steam from the console, and a game with Valve Anti-Cheat could get it banned from that game. Read [Before you use it](https://github.com/leolobato/playden-ps5#before-you-use-it) and [Online play](https://github.com/leolobato/playden-ps5/blob/main/docs/online-play.md) first.\n\n## Downloads\n\n| File | What it is |\n| --- | --- |\n| `playden-ps5-0.13.0.zip` | The Playden app (the `FAKE77031` folder), the console tools (`tools/`), the README, the compatibility list and the license files. |\n| `playden-kit-0.42.zip` | Runtime kit 0.42. Playden downloads it by itself; you need this file only to install the runtime kit by hand. |\n| `kstuff-ng-e065672.elf` | kstuff-ng with Syscall User Dispatch, for Denuvo games: a build of commit `e065672` of EchoStretch/kstuff-ng's `sud-pr9-test` branch, which carries [EchoStretch/kstuff-ng#9](https://github.com/EchoStretch/kstuff-ng/pull/9) (not merged yet). Load it in place of kstuff. Source: the pull request and that branch, GPL-3.0. The same file as in the 0.13.0 betas. |\n| `playden-update.json` | Used by Playden to update itself and to find its runtime kit. You don't need to download it. |\n\n**Updating from 0.6.0 or newer:** Playden offers the update the next time it starts, or from Settings › System › Check now. It updates the app and runtime kit 0.42 (about 518 MB). Make sure console storage has at least **8 GB free** first (PS5 Settings › Storage). Your sign-in, games, saves and Game settings are kept. On 0.13.0-beta.5, only the app is downloaded (about 61 MB).\n\n**After the update:** games set up with an older runtime kit show \"Runtime kit update available\". Playden asks once whether to update them all to the new runtime kit. This takes about 30 seconds per game and downloads nothing from Steam. If you choose Later, Play updates a game's runtime kit first, and the Runtimes tab of Settings › Games › Manage installed games updates many at once. No Recreate bottle is needed.\n\n**Updating from 0.5.0 or older:** update to [0.6.0](https://github.com/leolobato/playden-ps5/releases/tag/v0.6.0) first (see its notes), then let Playden update itself."
       },
       "pins": [
+        {
+          "tag": "v0.12.0",
+          "asset": "playden-ps5-0.12.0.zip",
+          "size": 60189524,
+          "sha256": "05c620fe9e6ce3b6efd08631df64a1912bf74097d21f40a57f51647070477a1f",
+          "content_version": "00.012.000",
+          "title_name": "Playden"
+        },
         {
           "tag": "v0.11.0",
           "asset": "playden-ps5-0.11.0.zip",
@@ -2769,7 +2777,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1730,
+      "stars": 1732,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2842,7 +2850,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 465,
+      "stars": 466,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3935,16 +3943,24 @@
       ],
       "stars": 64,
       "release": {
-        "tag": "01.000.308",
+        "tag": "01.000.313",
         "asset": "PPSA99874.zip",
-        "size": 128697374,
-        "sha256": "e1b48dcb60428229df05b8ad740ffbdf2820e8c439e7d865f2f5540938366c69",
-        "content_version": "01.000.308",
+        "size": 128718660,
+        "sha256": "1668a93840396185790f339970733cc15eed889023c3f60f820ef596879e178f",
+        "content_version": "01.000.313",
         "title_name": "ProsperoCraft",
-        "published_at": "2026-11-25T16:50:12Z",
-        "notes": "## Dedicated servers in early beta\n\nHost a Vanilla Minecraft Java 26.x world on your PS5 for players on the same network. Turn on **Server [BETA]** in Settings to show the Servers tab, now between Instances and Settings. Both Settings and Servers have larger text and controls for TV use.\n\n- Scan the Servers QR code or open the browser address shown on your PS5, then enter the pairing code. From the browser you can pick a version, accept the EULA, start the server, cancel setup, save and stop, or return to the launcher. Join using the Minecraft address shown on the Servers screen, with a copy button in the browser.\n- See live status, player names and count, and uptime. The browser also shows the last 50 console lines and supports a limited set of Minecraft admin commands.\n- Edit the server name, player limit, game mode, difficulty, view and simulation distance, PvP, and whitelist in the browser while the server is stopped. Changes apply on the next start.\n\n## Launcher and uploads\n\n- Hold **X** to save and stop a server, confirm instance deletion, or confirm an uninstall. The progress indicator shows when the action will confirm. Mouse clicks and Enter still confirm immediately.\n- A **HOSTING** badge and dimmed tabs show when the server has control. Success and error messages appear as notifications, and downloads show transfer speed and estimated time remaining.\n- Drag and drop files into browser uploads and track progress separately for each file.\n\n## Bug fixes\n\n- Fixed garbled server names containing accented letters and other non-ASCII characters."
+        "published_at": "2026-12-06T20:00:20Z",
+        "notes": "## Server hosting beta\n\n- Create named Vanilla server instances on PS5 or in the paired browser. Each instance has its own world and settings.\n- Choose a custom seed before creating a world. Leave it blank for a random seed.\n- Pick a server from the redesigned Servers menu. The selected server shows its status and main action, with the browser URL, pairing code and QR code together. The join address appears while hosting.\n- Change server settings on PS5 or in the browser, including game mode, difficulty, player limit, PvP, whitelist, and view and simulation distances. Edits apply on the next start.\n\nHosting supports Vanilla Minecraft Java 26.1 through 26.3 for players on the same local network. Turn on **Server [BETA]** in Settings to show the Servers tab.\n\n## Bug fixes\n\n- Restored the saved server list in the paired browser manager."
       },
       "pins": [
+        {
+          "tag": "01.000.308",
+          "asset": "PPSA99874.zip",
+          "size": 128697374,
+          "sha256": "e1b48dcb60428229df05b8ad740ffbdf2820e8c439e7d865f2f5540938366c69",
+          "content_version": "01.000.308",
+          "title_name": "ProsperoCraft"
+        },
         {
           "tag": "01.000.300",
           "asset": "PPSA99874.zip",
@@ -3975,14 +3991,6 @@
           "size": 128586172,
           "sha256": "6c7e019ec85cfc74085fe1de1e7213a589dc9e0ce3c8d8271feee0a88aa3c031",
           "content_version": "01.000.286",
-          "title_name": "ProsperoCraft"
-        },
-        {
-          "tag": "01.000.285",
-          "asset": "PPSA99874.zip",
-          "size": 128585796,
-          "sha256": "c46d07bb0ca56988e83cacc7f5b2b495f8ff70f36c4dbaca134d5ba15f505ae4",
-          "content_version": "01.000.285",
           "title_name": "ProsperoCraft"
         }
       ]
@@ -4730,7 +4738,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 71,
+      "stars": 72,
       "release": {
         "tag": "v0.13.7",
         "asset": "EVOPlayer-v0.13.7-PPSA99039.zip",
@@ -5121,16 +5129,24 @@
       ],
       "stars": 13,
       "release": {
-        "tag": "01.000.218",
+        "tag": "01.000.219",
         "asset": "SmartTube-PPSA98260.zip",
-        "size": 41667439,
-        "sha256": "b6911e5a05e14cefa57a081c2ba4a4613dfa0e277eb58db68fb519ea779961e4",
-        "content_version": "01.000.218",
+        "size": 41673113,
+        "sha256": "4f1120ebc4ffeeba04dff516b36de6afc75d4109adfdb5dba93e104411959376",
+        "content_version": "01.000.219",
         "title_name": "SmartTube",
-        "published_at": "2026-11-29T15:32:43Z",
-        "notes": "1.0.218: a Music tab from what you listen to\n\n- Every song you play for half a minute is remembered on the console (the\n  newest 100, with how often each was played). A video counts as a song\n  when YouTube marks it as music, when it comes from an artist's channel\n  (\"... - Topic\", VEVO), or when you opened it from the Music tab.\n- The Music tab now opens with your own rows above YouTube's Music channel:\n  - Listen again: the songs you played, newest first.\n  - Because you listened to <artist>: for the three artists you've played\n    most lately, the songs YouTube suggests next to their latest song you\n    played (asked as your account). They refresh every half hour, or as\n    soon as your top artists change.\n- Before you've played anything, the tab is the same as before."
+        "published_at": "2026-12-06T18:36:59Z",
+        "notes": "1.0.219: the Music tab starts from your account's listening\n\n1.0.218's rows only grew from songs played in the app, and only counted a\nsong YouTube itself marked as music, which its TV answers rarely do. So the\ntab looked unchanged. Now:\n\n- It starts from your account right away (when signed in):\n  - Listen again: songs from your YouTube watch history (anywhere you\n    watched), after the ones played here.\n  - Your mixes: the Mixes YouTube made for you on your Home.\n  - Picked for you: the songs on your Home.\n  - Because you listened to <artist>: suggestions for your top artists,\n    now counted from your watch history too.\n  - Then the Music channel's rows, as before.\n- A song is recognised by its card as well: an artist's channel (\"... -\n  Topic\", VEVO, \"Official\"), or a title like \"(Official Video)\", \"Official\n  Audio\", \"Lyrics\", \"Visualizer\", \"ft.\" / \"feat.\"."
       },
       "pins": [
+        {
+          "tag": "01.000.218",
+          "asset": "SmartTube-PPSA98260.zip",
+          "size": 41667439,
+          "sha256": "b6911e5a05e14cefa57a081c2ba4a4613dfa0e277eb58db68fb519ea779961e4",
+          "content_version": "01.000.218",
+          "title_name": "SmartTube"
+        },
         {
           "tag": "01.000.217",
           "asset": "SmartTube-PPSA98260.zip",
@@ -5161,14 +5177,6 @@
           "size": 41383498,
           "sha256": "5edfb990790a7ecb4d5e027754ecf242109670240ad1bd5802b2309572a284ce",
           "content_version": "01.000.214",
-          "title_name": "SmartTube"
-        },
-        {
-          "tag": "01.000.213",
-          "asset": "SmartTube-PPSA98260.zip",
-          "size": 41383304,
-          "sha256": "35cd7d4c34ad2128c53a8e11ab66da52ea2151a22499d7aafd53fc6042bc3a7b",
-          "content_version": "01.000.213",
           "title_name": "SmartTube"
         }
       ]
@@ -5388,7 +5396,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 54,
+      "stars": 57,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -5541,7 +5549,7 @@
         "dualsense",
         "controls"
       ],
-      "stars": 12,
+      "stars": 13,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA99510.zip",
@@ -5728,18 +5736,26 @@
         "library",
         "box-art"
       ],
-      "stars": 49,
+      "stars": 50,
       "release": {
-        "tag": "01.200.000",
+        "tag": "01.201.000",
         "asset": "PPSA99062.zip",
-        "size": 42642819,
-        "sha256": "7bfb2ef0ef072ff54e12de26a642381a6eb31df2b50d9c2a3135bf8b9b120290",
-        "content_version": "01.200.000",
+        "size": 42646598,
+        "sha256": "f8303cfe41a520daeffc7a190fdf68ad94a731665925253ed15b1b7acf79ced6",
+        "content_version": "01.201.000",
         "title_name": "ORION Media Center",
-        "published_at": "2026-12-05T03:59:46Z",
-        "notes": "Your library on a shelf: every game stands in its system's own case, at its real size, with real backs and spines. Turn a case round, open it to look inside, and watch the disc go into its console when you start a game. Plus a theme browser, more from Select several, a Christmas look, and fixes.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*); your settings, favourites and box art stay. A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n**3D cases**\n- **Cases view** stands each game in its system's own case at its real size: blue Blu-ray cases for PS5 and PS4, the red Switch case, the wide DS case, DVD cases, jewel cases and cardboard boxes, the Game Boys' square ones among them. The ones beside the focus turn toward the middle and show their spines. Settings, Library, *3D cases* off shows them flat.\n- **Backs and spines**: every case has a back, one laid out from its cover or the real one. GameCube, Wii, Wii U, Switch, DS and 3DS covers come whole with their box art, Xbox 360 sleeves whole, PS2 and PS1 backs and spines from the OPL Manager art collection. PSP and PS4 games, the few PS5 games anyone has scanned, and what those sources miss come from ORION's art server. A case with no scan has a plain spine in its cover's colour.\n- **Turn a case round**: the right stick turns the case in focus as far as you push it, to its spine and round to its back; Down turns it round and leaves it there.\n- **A game goes in**: starting a game opens its case, and the disc or the cartridge lifts out and goes into its console or handheld, whose light comes on. Settings, Library, *Launch animation* turns it off, and Reduce motion leaves it out.\n- **Look inside a case**: Options on a game, *Open case*: it opens and stays open with the disc or the cartridge in it, and nothing starts.\n- **Your own case scans**: a scan of a whole cover (back, spine and front side by side) in `/data/orion/case-scans`, named after the game or its title ID, wraps round its case.\n\n**Library**\n- **Select several does more**: Square ticks a whole tab, and Options shows the ticked titles on another tab, stars, hides, labels or deletes them together as well as moving them.\n- **Also show in**: Options, *Also show in*: a title on more of your tabs as well, launched from any of them.\n- **Square covers**: *Find other art* offers SteamGridDB's square covers too."
+        "published_at": "2026-12-06T08:39:29Z",
+        "notes": "A small update to 1.2: PS3 games on the shelf. ORION now knows PS5SX3, lists its PS3 games in PS3 cases with their real backs and spines, and brings a game's case back in the same go as its box art.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*); your settings, favourites and box art stay. A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n- **PS3 games**: Settings, Emulators, *Scan for emulators* finds PS5SX3 and its PS3 games: the ones on its shelf, in its `rpcs3/games` folder, in the game folders set in its settings and in `PS3/` on a drive. A game is a disc's folder (`PS3_GAME` in it, named by the game itself) or an `.iso`. They stand on a shelf of their own in PS3 cases.\n- **PS3 case backs**: PS3 games get their real backs and spines from ORION's art server.\n- **A back with the box art**: a game's case back comes in the same go as its box art, and Options, *Download box art again* on a game brings both.\n\n### Good to know\n- PS5SX3 cannot be handed a game yet: starting a PS3 game opens PS5SX3, and the game is chosen on its shelf.\n- PSN games installed from a package are not listed yet, only disc folders and `.iso` discs.\n- The other RPCS3 port, which uses the same title ID, is left as a plain app.\n\nEverything from 01.200.000 (3D cases, theme browser, Select several and the rest) is in this build: [its notes](https://github.com/XeN-Made/Orion-Media-Center/releases/tag/01.200.000).\n\n### Links\n- Site: https://xen-made.github.io/Orion-Media-Center/\n- Questions and bug reports: [ORION Discord](https://discord.gg/SS7N7ukzQv), #bug-reports"
       },
       "pins": [
+        {
+          "tag": "01.200.000",
+          "asset": "PPSA99062.zip",
+          "size": 42642819,
+          "sha256": "7bfb2ef0ef072ff54e12de26a642381a6eb31df2b50d9c2a3135bf8b9b120290",
+          "content_version": "01.200.000",
+          "title_name": "ORION Media Center"
+        },
         {
           "tag": "01.107.000",
           "asset": "PPSA99062.zip",
@@ -6007,7 +6023,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 526,
+      "stars": 527,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
