@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 77,
+      "stars": 78,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 59,
+      "stars": 60,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -1135,7 +1135,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 265,
+      "stars": 266,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1405,7 +1405,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 428,
+      "stars": 427,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1891,7 +1891,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 895,
+      "stars": 897,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2001,7 +2001,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 223,
+      "stars": 222,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2527,7 +2527,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 419,
+      "stars": 420,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2674,7 +2674,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1136,
+      "stars": 1137,
       "release": {
         "tag": "v0.12.0",
         "asset": "playden-ps5-0.12.0.zip",
@@ -2842,7 +2842,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 463,
+      "stars": 465,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -2899,16 +2899,24 @@
       ],
       "stars": 69,
       "release": {
-        "tag": "v2.11",
-        "asset": "Snes9xPS5-v2.11-PPSA99922.zip",
-        "size": 27734291,
-        "sha256": "821495ae35a19d9b522cd546e54dfa2d5d67c29bb249d36fb5b1a1250040a03f",
-        "content_version": "02.110.000",
+        "tag": "v2.12",
+        "asset": "Snes9xPS5-v2.12-PPSA99922.zip",
+        "size": 26644290,
+        "sha256": "45c99600a3988c54ef8b8ef42d0b81b347916655aad2793efc91245e10e6845c",
+        "content_version": "02.120.000",
         "title_name": "Snes9x PS5",
-        "published_at": "2026-10-31T13:38:26Z",
-        "notes": "## Snes9x PS5 2.11\n\n### New: RetroAchievements\n\nAchievements for SNES games from [retroachievements.org](https://retroachievements.org), with RetroAchievements' own client library (rcheevos 12.5.0).\n\n- **Logging in.** Settings > RetroAchievements > Log in, with your retroachievements.org user name and password.\n  - The password is hidden as you type and sent once. Only the token the server sends back is kept, in `/data/snes9x/retroachievements/login.txt`. Log out deletes it.\n  - The next time the app starts, it logs in again with that token on its own.\n- **In a game.**\n  - The game is recognised by its ROM, also inside `.zip`, `.7z` and `.gz` files and MSU-1 packs.\n  - Small boxes over the picture, which never pause the game, show:\n    - at the start, how many achievements are unlocked;\n    - each unlock, with its badge;\n    - leaderboards and mastery;\n    - when the connection is lost and comes back.\n  - The pause menu has an **Achievements** list: locked and unlocked, with progress.\n- **Hardcore mode**, on by default as RetroAchievements asks. While a game has achievements, it turns off:\n  - loading states;\n  - cheats;\n  - a Super FX clock under 100%;\n  - `snes9x.conf` overrides that change how a game looks or runs.\n\n  The menus show these greyed out, with the reason. Turning hardcore on during a game restarts the game; turning it off is allowed at any time.\n- **Patched games.** A game patched at load time (an IPS/BPS/UPS file) counts as the patched game, never as the original.\n- **No connection.** The game plays normally. The unlocks are sent when the connection comes back, as long as the app stays open.\n- **Without an account nothing changes**, and nothing is sent to RetroAchievements.\n- **Hardcore unlocks may show as softcore on the site.** RetroAchievements records an emulator's hardcore unlocks as hardcore only once it has approved that emulator. Snes9x PS5 hasn't been approved yet.\n\n### Updating\n\n- **Send `Snes9xPS5-v2.11.elf` to your payload loader (port 9021) once**, and put it in your autoload in place of the older ELF. RetroAchievements goes through the helper the ELF starts. With a 2.10 helper, the app says \"Update the helper: send the Snes9xPS5-v2.11.elf payload.\"\n- Settings > Updates also offers 2.11, but the payload is still needed once for the new helper.\n\n### Files\n\n- `Snes9xPS5-v2.11.elf`: send it to your payload loader (port 9021).\n- `Snes9xPS5-v2.11-PPSA99922.zip`: the app folder, used by Settings > Updates and the homebrew catalog. You don't need to download it yourself.\n- `snes9x-ps5-v2.11-src.zip`: the source, including rcheevos (MIT), libsmb2 and libnfs (LGPL-2.1).\n\n### Status"
+        "published_at": "2026-12-05T21:31:20Z",
+        "notes": "# Snes9x PS5 2.12: Netplay\n\nUp to four players on up to four PS5 consoles, as RetroArch's netplay does it. One console **hosts**, the others\n**join** it by IP address and TCP port. Every console runs the game itself and only the controllers' buttons travel\nover the network. A press that hasn't arrived yet is guessed, and when the guess was wrong the frames since are run\nagain from a saved state, unseen and unheard (rollback). So the game waits for the network only when a console falls\nmore than eight frames behind.\n\n## How to play\n\n1. Every console opens the **same game** (the same ROM, its patch included) with the same Snes9x PS5 version.\n2. On the host: **L3 + R3** (the pause menu), **Netplay**, **Host a game**, then **Back** and **Resume**. The game goes\n   on while the others join. The Netplay screen shows the address to give them, for example *Hosting: the others\n   join 192.168.0.10, TCP port 55435*.\n3. On each of the others: the pause menu, **Netplay**, **Host's address** (typed on the keyboard), **Join a game**.\n   Then **Resume** once the screen says *Player 2* (or 3, or 4).\n4. **Players on this console** (1 to 4) sets how many controllers each console brings. With a third player, the\n   multitap is plugged in on every console (Super Bomberman, Secret of Mana...).\n5. To stop, choose **Disconnect** on the Netplay screen, or close the game. When the host leaves, the session ends for\n   everyone.\n\n## During a session\n\n- **Joining and leaving:** the host's game goes to every console (a short pause) and play goes on.\n- **Pausing:** the pause menu on any console pauses the game on all of them until everyone has resumed.\n- **Staying in step:** about once a second the consoles compare a checksum of the game. If they ever disagree, the host\n  sends its game again.\n- **States and reset:** only the host loads a state or resets the game, and every console then gets it. Anyone can\n  save a state of the session's game in their own slots.\n- **Turned off:** cheats and fast forward. The host's Super FX clock applies to everyone.\n- **RetroAchievements:** hardcore mode must be off. Achievements are paused during the session.\n- **Battery saves:** the host's is written as usual. A console that joined writes none, and gets its own game back,\n  as it was, when it disconnects or the session ends.\n- **Refused:** another game or version, a different snes9x.conf setting that changes how a game runs (the first one\n  that differs is named), MSU-1 games without the `.msu` file, and games with a clock chip (S-RTC, SPC7110's clock).\n\n## Over the internet\n\nOn the same home network, the host's local address is enough. Across the internet, forward the TCP port (55435 by"
       },
       "pins": [
+        {
+          "tag": "v2.11",
+          "asset": "Snes9xPS5-v2.11-PPSA99922.zip",
+          "size": 27734291,
+          "sha256": "821495ae35a19d9b522cd546e54dfa2d5d67c29bb249d36fb5b1a1250040a03f",
+          "content_version": "02.110.000",
+          "title_name": "Snes9x PS5"
+        },
         {
           "tag": "v2.10",
           "asset": "Snes9xPS5-v2.10-PPSA99922.zip",
@@ -5350,7 +5358,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 39,
+      "stars": 40,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -6032,16 +6040,24 @@
       ],
       "stars": 17,
       "release": {
-        "tag": "v1.12.0",
+        "tag": "v1.12.1",
         "asset": "PPSA99576.zip",
-        "size": 53701961,
-        "sha256": "eb3c922e0b65a3138b9aff0fff7c4db073dc4eedc34618e97b88a0967ce18cf1",
-        "content_version": "02.012.000",
+        "size": 53702792,
+        "sha256": "6d0a16219ed98f29f3fadef63ef19b0265ca60ccb3b8ac1483c255dcbc3a48e3",
+        "content_version": "02.012.001",
         "title_name": "PS5SD",
-        "published_at": "2026-12-05T15:24:11Z",
-        "notes": "PS5SD 1.12.0 lets you choose what moves to another drive, and keeps a backup of the models, LoRAs and presets on a USB drive ([issue 30](https://github.com/Darkatek7/PS5SD/issues/30)).\n\n## Choose what moves\n\nIn Settings, under **Storage**, each drive has a box for **Models** and one for **LoRAs**. **Move here** moves what is ticked. So the LoRAs can go to a USB stick that is too small for the models, while the models stay where they are.\n\n- The models and the LoRAs each have their own drive now. **Models and LoRAs** at the top of the card says where each of them is.\n- A model's download goes to the models' drive, a LoRA's to the LoRAs' drive. A download waits while its drive is gone.\n- An update keeps everything where it is.\n\n## A backup on a USB drive\n\nA recovery of the console wipes `/data`, and with it what is there. A copy on a USB drive brings it back without downloading it again.\n\n- **Copy here** copies the models, LoRAs and presets to the drive. Nothing changes on the console, and images can be made meanwhile. Downloads and uploads cannot start until it is done.\n- Copy again after changes: large files that are on the drive already with the same size are skipped, so only new files and the small ones (info, pictures, presets) are copied.\n- A drive with a copy says **A copy on this drive** and has **Load from this drive**. It copies back only the files that are missing. A file that is on the console already is never overwritten, so a preset you changed keeps your change.\n- **Move here** on that drive uses the copy where it is instead: the large files are skipped, and the old copies are deleted afterwards. The drive then holds the only copy.\n- The drive must be exFAT for models of 4 GB or more. A drive the PS5 formatted as extended storage works too, but a PC cannot read it.\n\nThe API has it too: `POST /ps5sd/v1/app/storage/copy` and `POST /ps5sd/v1/app/storage/restore`, with `\"what\"` to pick some of the three. [API.md](https://github.com/Darkatek7/PS5SD/blob/v1.12.0/docs/API.md#copying-them-to-a-drive-and-loading-them-back) and [MODELS.md](https://github.com/Darkatek7/PS5SD/blob/v1.12.0/docs/MODELS.md#a-backup-on-a-usb-drive) have the details.\n\n## Fixed\n\n- During a move, the web UI took the unloaded model for a failed switch: it said \"Could not load ...\", went to Models and asked for a model. It now says that the model loads again when the move is done. This was so since 1.9.0.\n- The time a move or copy takes is now right for a USB drive the PS5 formatted as extended storage. It used the M.2's rate and said about a third of the real time.\n\n## Measured on the console\n\nOn a USB drive the PS5 formatted as extended storage (`ext0`), with 176 LoRA files (17.8 GB) and 30 presets:\n\n| Run | Time |\n|---|---|"
+        "published_at": "2026-12-06T02:48:53Z",
+        "notes": "PS5SD 1.12.1 fixes a move that could lose a file. Please update if you use **Move here**.\n\n## Fixed\n\n- **Move here** skipped a file of 16 MB or more when the drive had a file of the same name and size already, and then deleted the file on the old drive. When the two had other bytes, only the older file was left. This could happen after **Copy here**: a LoRA replaced by a new version of the same size, then a move onto that copy. It was so since 1.9.0.\n- A move now reads both files. With the same bytes it skips the file; with other bytes it copies the new one over the old one. Only then is the file on the old drive deleted.\n- **Copy here** keeps the size rule, since it deletes nothing. A large file that changed but kept its size is not copied again.\n\n## Measured on the console\n\nOn a USB drive the PS5 formatted as extended storage (`ext0`), with 177 LoRA files (17.8 GB) and a copy of them there. A test LoRA on the M.2 had the same name and size as the one in the copy, and other bytes:\n\n| Run | Time |\n|---|---|\n| Move of the LoRAs onto that copy | 244.5 s: 60 files were the same and skipped, the test LoRA was copied over the old one |\n| Move of the LoRAs back to the M.2 | 238.7 s |\n\nAfterwards the drive held the new test LoRA (the same SHA-256). A move onto a copy now takes about as long as a copy: 1.12.0 took 5.5 s, because it read nothing. [CONSOLE.md](https://github.com/Darkatek7/PS5SD/blob/v1.12.1/docs/CONSOLE.md#a-move-onto-a-copy-compares-the-files-2026-12-06) has the runs.\n\n## Install\n\nUpdate from the homebrew store, or unpack `PPSA99576.zip` into `/data/homebrew/` and let ShadowMountPlus scan.\n\n## Next\n\n[ROADMAP.md](https://github.com/Darkatek7/PS5SD/blob/v1.12.1/ROADMAP.md): a description of a picture with the text engine ([issue 14](https://github.com/Darkatek7/PS5SD/issues/14)), and a text encoder on another machine ([issue 29](https://github.com/Darkatek7/PS5SD/issues/29))."
       },
       "pins": [
+        {
+          "tag": "v1.12.0",
+          "asset": "PPSA99576.zip",
+          "size": 53701961,
+          "sha256": "eb3c922e0b65a3138b9aff0fff7c4db073dc4eedc34618e97b88a0967ce18cf1",
+          "content_version": "02.012.000",
+          "title_name": "PS5SD"
+        },
         {
           "tag": "v1.11.0",
           "asset": "PPSA99576.zip",
@@ -6072,14 +6088,6 @@
           "size": 53497375,
           "sha256": "90da12138142605f43c6685454ff1f7864ec6105ff16d4730421a425e86cc35a",
           "content_version": "02.008.005",
-          "title_name": "PS5SD"
-        },
-        {
-          "tag": "v1.8.2",
-          "asset": "PPSA99576.zip",
-          "size": 53461325,
-          "sha256": "16ae7fd89cf8b0606182aabc471c17b611b3732da4211bb82d7db07797913063",
-          "content_version": "02.008.002",
           "title_name": "PS5SD"
         }
       ]
@@ -6132,7 +6140,7 @@
         "saves",
         "sync"
       ],
-      "stars": 131,
+      "stars": 132,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
