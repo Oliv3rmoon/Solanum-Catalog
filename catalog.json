@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 22,
+      "stars": 23,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -1135,7 +1135,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 266,
+      "stars": 265,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1211,7 +1211,7 @@
         "n64",
         "mupen64plus"
       ],
-      "stars": 37,
+      "stars": 38,
       "release": {
         "tag": "0.7.5",
         "asset": "Mupen64PlusPS5.zip",
@@ -1405,7 +1405,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 428,
+      "stars": 427,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1465,7 +1465,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 557,
+      "stars": 556,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1891,7 +1891,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 900,
+      "stars": 902,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2001,7 +2001,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 222,
+      "stars": 221,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2395,7 +2395,7 @@
         "arcade",
         "fbneo"
       ],
-      "stars": 18,
+      "stars": 19,
       "release": {
         "tag": "v2.4",
         "asset": "FBNeoPS5-v2.4-PPSA99924.zip",
@@ -2486,16 +2486,24 @@
       ],
       "stars": 15,
       "release": {
-        "tag": "v2.2.2",
-        "asset": "GenesisPlusGXPS5-v2.2.2-PPSA99921.zip",
-        "size": 79798100,
-        "sha256": "8c2b7224a3bef5e6ba3756d5b8a6a088ae72fe51adeb316a311de9c4b88b4ed9",
-        "content_version": "02.022.000",
+        "tag": "v2.4.0",
+        "asset": "GenesisPlusGXPS5-v2.4.0-PPSA99921.zip",
+        "size": 80403860,
+        "sha256": "4116820711a118d011370b7194abcaac992672cf615d84b4e675e0e1375f3428",
+        "content_version": "02.040.000",
         "title_name": "Genesis Plus GX PS5",
-        "published_at": "2026-11-29T14:55:24Z",
-        "notes": "## Fixed\n\n**A pipeline cache that breaks the shaders is dropped, and no more \"Preparing the shader...\" note.**\nReported on a PS5 with 2.2.1: in every game \"Preparing the shader...\" stayed in the bottom-left corner and the shader\nnever came. Deleting `/data/genplus/cache/gpu-pipelines.bin` fixed it. So the saved cache made every shader build fail\nthere (most likely one saved by an earlier version), and 2.2.1 started the failed build again at the next frame, for\ngood. 2.2.2 does by itself what deleting the file did:\n\n- The cache file now carries the version of the app that wrote it. Another version's file, 2.2.1's included, is not\n  read, and the cache starts empty. If a build still fails with the saved cache (a shader's, or the app's own at\n  start), the cache starts over (the file is removed) and it is built again at once.\n- A shader that can't be set up even so is not built again frame after frame. The plain picture is shown and the\n  screen says so once, for a few seconds (\"... could not be set up: the picture without a shader (Settings,\n  Shader)\", in the five languages). It is tried again when it is picked again after another one, or when a game\n  starts. `boot.log` gives the reason (`[gpu]` lines, with Debug logs on).\n- While a shader is built (the first time only), the plain picture is shown with nothing written on the screen: the\n  \"Preparing the shader...\" note is gone.\n\n## Files\n\n- `GenesisPlusGXPS5-v2.2.2.elf`: send it to a payload loader on port 9021. The GPU renders by default; Settings,\n  SYSTEM, Renderer switches to the CPU.\n- `GenesisPlusGXPS5-v2.2.2-PPSA99921.zip`: the app folder, used by Settings, SYSTEM, Updates.\n- `genplus-ps5-v2.2.2-src.zip`: the source code.\n\n## Status\n\n- 695 host tests pass.\n- On the PS5 where 2.2.1's shaders had stopped (4K at 59.94 Hz, Streets of Rage 2, crt-easymode):\n  - 2.2.2 left 2.2.1's cache file unread, built crt-easymode in 0.01 s and saved a new cache. The game ran at\n    59.9 fps with no sound underruns, and the shader took 0.6 ms a frame.\n  - At the next start it read that cache back.\n  - 14 shaders were built when picked, each in 0.13 s or less, crt-guest-advanced-ntsc's 19 passes included.\n- Dropping a cache of 2.2.2's own that makes a build fail, and the failure message, have run only in the host tests.\n\n## Licences\n\nGenesis Plus GX (non-commercial licence); the port's own code is MIT. libsmb2 and libnfs are LGPL-2.1-or-later. The\nGPU build carries RADV/Mesa (MIT), the PS5 platform layer of PS5_PayloadSDK (GPL-3.0-or-later) and libretro's slang\nshaders (many of them GPL); see the README's License and credits.\n\n## Credits\n\nThe PS5 layer follows [PS5SX2](https://github.com/Swordpdf/PS5SX2) (Spyros). Port by\n[MisterTemaki](https://github.com/MisterTemaki)."
+        "published_at": "2026-12-06T21:38:54Z",
+        "notes": "2.4.0 brings RetroAchievements. It also carries what 2.3.0 and 2.2.3 added (netplay, and a cover fix), as those two\nwere not released on their own: everything new since 2.2.2 is below.\n\n## New: RetroAchievements\n\n[RetroAchievements](https://retroachievements.org) for Mega Drive / Genesis, Sega CD, Master System, Game Gear and\nSG-1000 games, as Snes9x PS5 2.11 has it, with RetroAchievements' own client library (rcheevos 12.5.0).\n\n- **Log in** from the shelf: Triangle (Settings) > **RetroAchievements** (the first row of SYSTEM) > Log in. The\n  password is typed on the on-screen keyboard, shown as `*****`, sent once and never stored: only the server's token is\n  kept (`/data/genplus/retroachievements/login.txt`, readable by its owner only). The next start logs in by itself.\n- **Games are recognised as RetroArch recognises them**: a cartridge by its ROM file (a ROM in a `.zip` or `.7z` is\n  the same game as the loose one), a Sega CD disc by its first sector (`.cue` and `.chd` alike). Their memory is read\n  the way RetroArch reads it from Genesis Plus GX, so the sets made with RetroArch's Genesis Plus GX work the same.\n- Small notifications over the game (bottom left of the picture): the game's progress when it starts, each unlock with\n  its badge, leaderboard attempts and scores, mastery; the live leaderboard value and challenge markers at the top\n  right. Rich presence is sent while you play.\n- **Pause menu**: an **Achievements** list (locked and unlocked, with progress) and a **Hardcore mode** row, with an\n  account only. Without an account nothing changes and nothing is sent.\n- **Hardcore mode, on by default**, as RetroAchievements asks: no loading of states (saving still works), no cheats, no\n  rewind, no netplay, and the region can't be Europe (PAL) (Auto is used instead). Pausing over and over is limited.\n  Turning hardcore on during a game resets the game; turning it off is allowed at any time. The rules apply only while\n  the game has achievements or leaderboards.\n- A save state keeps RetroAchievements' progress beside it (`<state>.ra`).\n- No network, or the server down: the game plays normally. Unlocks earned while the connection is lost are sent again\n  by themselves while the app stays open (one still waiting when it closes is lost). A game started without a\n  connection gets its achievements when the connection is back, and counts as softcore until it is closed (turning\n  hardcore on in the pause menu resets it into a hardcore session).\n- Hardcore unlocks need RetroAchievements' approval of the emulator: until Genesis Plus GX PS5 is approved, its server\n  counts them as softcore, and may show \"Warning: Unsupported Emulator\" at game start. It has not been submitted yet.\n\nSee the README's RetroAchievements section for the details."
       },
       "pins": [
+        {
+          "tag": "v2.2.2",
+          "asset": "GenesisPlusGXPS5-v2.2.2-PPSA99921.zip",
+          "size": 79798100,
+          "sha256": "8c2b7224a3bef5e6ba3756d5b8a6a088ae72fe51adeb316a311de9c4b88b4ed9",
+          "content_version": "02.022.000",
+          "title_name": "Genesis Plus GX PS5"
+        },
         {
           "tag": "v2.2.1",
           "asset": "GenesisPlusGXPS5-v2.2.1-PPSA99921.zip",
@@ -2570,7 +2578,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 180,
+      "stars": 186,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2905,7 +2913,7 @@
         "emulator",
         "snes"
       ],
-      "stars": 69,
+      "stars": 68,
       "release": {
         "tag": "v2.12",
         "asset": "Snes9xPS5-v2.12-PPSA99922.zip",
@@ -4228,7 +4236,7 @@
         "zelda",
         "libultraship"
       ],
-      "stars": 36,
+      "stars": 37,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99620.zip",
@@ -4292,7 +4300,7 @@
         "half-life-2",
         "source-engine"
       ],
-      "stars": 7,
+      "stars": 8,
       "release": {
         "tag": "v0.1.4-alpha",
         "asset": "PPSA20040.zip",
@@ -4708,7 +4716,7 @@
         "xash3d",
         "fps"
       ],
-      "stars": 7,
+      "stars": 8,
       "release": {
         "tag": "v1.3",
         "asset": "PPSA19111.zip",
@@ -5127,7 +5135,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "01.000.219",
         "asset": "SmartTube-PPSA98260.zip",
@@ -5280,16 +5288,24 @@
       ],
       "stars": 27,
       "release": {
-        "tag": "0.3.5",
-        "asset": "OpenNOW-PS5-0.3.5.zip",
-        "size": 28487131,
-        "sha256": "7c647f872c907157577216e017b75f46a03092514d992fba6728153251814187",
-        "content_version": "00.003.005",
+        "tag": "0.4.0",
+        "asset": "OpenNOW-PS5-0.4.0.zip",
+        "size": 28609903,
+        "sha256": "49e2a36f1b168cb93e2aa9f60e87b55ea59855ba6bc22b44b32e03923cdabebe",
+        "content_version": "00.004.000",
         "title_name": "OpenNOW PS5 - Prototype",
-        "published_at": "2026-12-04T17:26:30Z",
-        "notes": "OpenNOW PS5 0.3.5 is built from `61a82d1e1758d54d2f3efc96bda518c788bb1d75`. There is no 0.3.4.\n\nPublic version: **0.3.5** · PS5 content version: **00.003.005** · Title ID: **PPSA99082**.\n\n## Keyboard and mouse while streaming\n\n- A USB or Bluetooth keyboard and mouse connected to the PS5 now reach the game as a real keyboard and mouse during a stream. You can switch between them and the DualSense at any time, as on GeForce NOW on a PC (#41). The OpenNOW menus still use the controller.\n- Keys are sent by position, so the cloud PC's layout decides which character they type. When the PS5 system language is French, the session uses the French AZERTY layout (`fr-FR`). Otherwise it uses US QWERTY. OpenNOW reads the language when it starts, so restart it after changing the language.\n- Mouse movement, the left, right and middle buttons, and the vertical wheel are forwarded. A press and release read together still arrive as a click.\n- On a French session, the on-screen keyboard (Options) types the character shown on each key, including shifted characters, AltGr symbols and the ` and ~ dead keys. It still shows a QWERTY arrangement.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.3.5.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login and settings stay in `/download0/opennow`. Never attach `account.bin` or `session.bin` to an issue.\n\n## Validation and remaining limits\n\n- Host-validation CI passed for this exact source commit: https://github.com/OpenCloudGaming/OpenNOW-PS5/actions/runs/47386170401\n- The native GPU package was built on a Linux build host and passed import auditing. The tile installer ELF and all license files are identical to 0.3.3.\n- On a French PS5, a test build of #41 (`63c1715`) streamed a game with a Bluetooth keyboard and a mouse: keys, mouse movement, clicks and wheel worked, and the on-screen keyboard typed AZERTY characters as labelled. The last change before merging (sending queued mouse button states first) was host-tested only. **This exact package has not been run on a PS5 at publication time.**\n- Not yet seen on a console: horizontal wheel, extra mouse buttons, layouts other than French and US.\n- 120 FPS over long sessions and real HDR game content have not been validated. Audio is stereo only.\n\nWhen reporting a regression, give the build version, PS5 firmware, loader, and steps to reproduce. Do not attach credentials or saved-login files."
+        "published_at": "2026-12-07T00:22:35Z",
+        "notes": "OpenNOW PS5 0.4.0 is built from `30028cfa7930af3fe2e60db5f0a23cfb52da60c7`.\n\nPublic version: **0.4.0** · PS5 content version: **00.004.000** · Title ID: **PPSA99082**.\n\n## 4K120 and HDR with the classic streamer\n\n- A new native \"classic\" NVIDIA streamer runs next to WebRTC (#44). GeForce NOW caps the browser identity used by WebRTC at 1440p120; the classic identity is granted **3840×2160 at 120 FPS** on an Ultimate account.\n- **Settings → Streaming → Streaming engine**: Auto, Classic or WebRTC. Auto tries classic first; if it fails before the first frame, the seat is released and the game restarts on WebRTC.\n- HDR works on the classic stream: HEVC Main10, with the PS5 HDR output following the picture. If HDR fails early, the stream retries in SDR.\n- The 4K120 and 4K90 SDR presets now use HEVC Main10 instead of H.264.\n- Lost video packets are first asked again from the seat (NACK) before falling back to a full picture refresh, as the official client does (#46). The announced bitrate is capped at 100 Mbps.\n- Audio, gamepad, keyboard, mouse, wheel and rumble all work on the classic stream. Options + touchpad quits and releases the seat.\n- Options + R3 now shows a statistics line: resolution, codec, received/decoded/shown FPS, bitrate, losses, FEC repairs and HDR/SDR state.\n\n## DualSense\n\n- **Touchpad click = Select** (#47). The PS5 keeps the Create button for captures, so a touchpad click now sends the gamepad Back/View button that games show as Select. Sliding a finger still moves the mouse.\n  - **Options + L3** switches the click to the mouse for the current stream (left click, or right click with two fingers), with a short notice on screen. Press it again to switch back.\n  - The default is **Settings → Controller → Touchpad click sends Select** (on).\n  - In launcher mouse mode (Options + R3) the click stays a mouse click. Options + Square still sends Back.\n- **Rumble on the classic stream** (#45): the pad is put in a vibration mode that drives the motors when it opens.\n- **Settings → Controller → Test vibration** plays a short full-strength pulse.\n\n## Diagnostics\n\n- `media.log` records the requested and accepted stream profile at each stream start (#43), for example `STREAM requested=3840x2160@120 HDR … accepted=2560x1440@120 HDR …`.\n- The classic streamer writes `classic-stream.log`, with 5 s statistics and an end-of-session summary.\n\n## Settings migration\n\nSettings saved by 0.3.x load as before. The streaming engine starts on **Auto**, and the touchpad click starts on **Select**: turn it off in Settings → Controller to keep the old mouse click.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.0.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums."
       },
       "pins": [
+        {
+          "tag": "0.3.5",
+          "asset": "OpenNOW-PS5-0.3.5.zip",
+          "size": 28487131,
+          "sha256": "7c647f872c907157577216e017b75f46a03092514d992fba6728153251814187",
+          "content_version": "00.003.005",
+          "title_name": "OpenNOW PS5 - Prototype"
+        },
         {
           "tag": "0.3.3",
           "asset": "OpenNOW-PS5-0.3.3.zip",
@@ -5366,7 +5382,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 40,
+      "stars": 41,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -5396,7 +5412,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 57,
+      "stars": 58,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -6125,7 +6141,7 @@
         "discord",
         "chat"
       ],
-      "stars": 5,
+      "stars": 6,
       "release": {
         "tag": "v01.000.010",
         "asset": "PPSA99190.zip",
@@ -6156,7 +6172,7 @@
         "saves",
         "sync"
       ],
-      "stars": 132,
+      "stars": 136,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
