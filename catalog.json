@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 23,
+      "stars": 24,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 61,
+      "stars": 63,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -962,7 +962,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 104,
+      "stars": 105,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1716,7 +1716,7 @@
         "file-manager",
         "tool"
       ],
-      "stars": 16,
+      "stars": 17,
       "release": {
         "tag": "v1.3",
         "asset": "chiral-ftp-ps5-1.3.zip",
@@ -2543,7 +2543,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 421,
+      "stars": 423,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2586,7 +2586,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 193,
+      "stars": 197,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2690,7 +2690,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1140,
+      "stars": 1142,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2793,7 +2793,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1737,
+      "stars": 1740,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2866,7 +2866,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 466,
+      "stars": 469,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3569,7 +3569,7 @@
         "xbox",
         "fps"
       ],
-      "stars": 100,
+      "stars": 101,
       "release": {
         "tag": "build-144",
         "asset": "halo-ps5-release.zip",
@@ -3859,7 +3859,7 @@
         "need-for-speed",
         "racing"
       ],
-      "stars": 7,
+      "stars": 8,
       "release": {
         "tag": "01.000.010",
         "asset": "PPSA99403.zip",
@@ -5428,7 +5428,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 59,
+      "stars": 60,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -6055,7 +6055,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 529,
+      "stars": 530,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
@@ -6188,7 +6188,7 @@
         "saves",
         "sync"
       ],
-      "stars": 137,
+      "stars": 138,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
@@ -6300,7 +6300,7 @@
         "llm",
         "tailscale"
       ],
-      "stars": 9,
+      "stars": 10,
       "release": {
         "tag": "01.004.001",
         "asset": "PPSA99555.zip",
