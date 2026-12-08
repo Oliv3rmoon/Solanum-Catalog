@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 78,
+      "stars": 80,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -962,7 +962,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 103,
+      "stars": 104,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1135,7 +1135,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 265,
+      "stars": 266,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1211,7 +1211,7 @@
         "n64",
         "mupen64plus"
       ],
-      "stars": 38,
+      "stars": 39,
       "release": {
         "tag": "0.7.5",
         "asset": "Mupen64PlusPS5.zip",
@@ -1405,7 +1405,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 427,
+      "stars": 429,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1465,7 +1465,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 556,
+      "stars": 558,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1716,18 +1716,26 @@
         "file-manager",
         "tool"
       ],
-      "stars": 13,
+      "stars": 16,
       "release": {
-        "tag": "v1.2",
-        "asset": "chiral-ftp-ps5-1.2.zip",
-        "size": 5332956,
-        "sha256": "725603652736190688cbd37fa99759d023507d4442a93b1744821f210c6f69f2",
-        "content_version": "01.002.000",
+        "tag": "v1.3",
+        "asset": "chiral-ftp-ps5-1.3.zip",
+        "size": 5349500,
+        "sha256": "6771c08b0c7698235860b17377ef8aa0ba3bdc65801ab4207989fcaa05e37f51",
+        "content_version": "01.003.000",
         "title_name": "Chiral-FTP",
-        "published_at": "2026-11-03T16:08:39Z",
-        "notes": "# chiral-ftp 1.2\n\n[![Downloads](https://img.shields.io/github/downloads/Herbrax/chiral-ftp/v1.2/total?color=D9B65E&label=downloads)](https://github.com/Herbrax/chiral-ftp/releases/tag/v1.2) [![Stars](https://img.shields.io/github/stars/Herbrax/chiral-ftp?color=D9B65E&label=stars)](https://github.com/Herbrax/chiral-ftp/stargazers)\n\nchiral-ftp now runs on **Android**: phones, tablets, foldables and\n**Android TV**, from one APK. That makes six platforms: Windows, Mac, Linux,\nAndroid, Nintendo Switch and PS5. All of them find each other with Quick\nconnect, and from this version on, all of them **update themselves**.\n\n**Thank you**: chiral-ftp has already passed **1,500 downloads**. Every bug\nreport, idea and kind word since 1.0 has gone into making it better.\n\n### New: chiral-ftp.com\n\nchiral-ftp now has its own website, **[chiral-ftp.com](https://chiral-ftp.com)**,\nwith the downloads for every platform in one place\n([chiral-ftp.com/download](https://chiral-ftp.com/download)).\n\n### New: Android phones, tablets and foldables\n\n| Files | Client | Quick connect |\n|---|---|---|\n| ![The file manager on an Android device](https://raw.githubusercontent.com/Herbrax/chiral-ftp/main/docs/screenshots/android-files.png) | ![An Android device and a NAS, both in Movies](https://raw.githubusercontent.com/Herbrax/chiral-ftp/main/docs/screenshots/android-client.png) | ![A TV, a Switch and a PS5 nearby, and where to get chiral-ftp](https://raw.githubusercontent.com/Herbrax/chiral-ftp/main/docs/screenshots/android-quick-connect.png) |\n\n- **Everything the other versions do**: the **SFTP or FTP server**, the\n  **web app**, the **file manager** and the **FTP / SFTP client** with\n  saved sites, resume and up to 30 transfers at once.\n- **Made for a touch screen**: tabs for Files, Client, Server, Quick\n  connect, Transfers and Settings. Tap to open, long-press to mark, drag\n  to scroll.\n- **Fits any screen and follows it as it changes.** A phone shows one pane\n  at a time. An unfolded foldable or a tablet shows two side by side. A\n  cover screen gets a compact layout. Sideways, the tabs slide in from the\n  edge. Folding, unfolding or turning the phone keeps your folders, marks\n  and scroll positions.\n- **File manager**: cut, copy and paste, rename, delete, new folder,\n  mark all, and copy to the other side.\n- **Open files in other apps**: Open, Open with… and Share hand a file to\n  the app that opens it. An APK opens in the system installer.\n- **Sort by** name (A–Z or Z–A), date (newest or oldest first), size\n  (largest or smallest first) or type, in the file manager and the client.\n  The choice is remembered.\n- **SFTP server** (encrypted) or FTP, on the same screen, with the server's\n  key fingerprint so you can check it when you connect."
+        "published_at": "2026-12-07T13:22:52Z",
+        "notes": "# Chiral-FTP 1.3\n\n[![Downloads](https://img.shields.io/github/downloads/Herbrax/chiral-ftp/v1.3/total?color=D9B65E&label=downloads)](https://github.com/Herbrax/chiral-ftp/releases/tag/v1.3) [![Stars](https://img.shields.io/github/stars/Herbrax/chiral-ftp?color=D9B65E&label=stars)](https://github.com/Herbrax/chiral-ftp/stargazers)\n\nChiral-FTP now runs on the **Nintendo Switch 2**, as homebrew from hbmenu\nunder kaiHEN. That makes seven platforms: Windows, Mac, Linux, Android,\nNintendo Switch, Nintendo Switch 2 and PS5.\n\n### New: Nintendo Switch 2\n\n- **The whole app, as on the Switch:** the FTP server, the web app, the file\n  manager, the FTP / SFTP client and Quick connect.\n\n### New: when a file is already there\n\n- **chiral-ftp asks** when a file you upload, download, copy or move has the\n  same name as one already there: **Replace**, **Skip** or **Keep\n  duplicate**, with sizes and dates of both. When more files of the same\n  transfer have that problem, **Replace (all)**, **Skip (all)** and **Keep\n  duplicates (all)** answer for all of them. Everywhere: in the app on every\n  platform and in the web app, and either one can answer.\n- **Keep duplicate** saves the new one as `name (1).ext`, or the next free\n  number. Duplicates are now numbered from (1).\n- **Settings > When the file already exists** has **Ask me**, now the\n  default. The other choices stay, for transfers that should never stop.\n- **Copying or moving a folder onto one with the same name** now merges\n  them: the question comes only for files both have. A file you skip while\n  moving stays where it was.\n\n### Better in the file manager\n\n- **Pulling out a USB drive** (Switch and Switch 2) no longer leaves it\n  listed: a pane showing the drives updates by itself, and a pane open\n  inside the drive goes back to the drive list and says the drive was\n  removed. A drive plugged in appears in the list the same way.\n- **Long names are readable:** the name of the file or drive under the\n  cursor scrolls to show all of it, and drive names have more room. On the\n  consoles and Android TV.\n\n### New in the web app\n\n- **Upload whole folders**, with their subfolders: the new **Upload folder**\n  button, or drop folders on the page.\n- The \"Replace existing\" box is gone: the question above replaces it.\n\n### Install\n\n**PS5**\n\n1. Download `chiral-ftp-ps5-1.3.zip` below and unpack it: it contains\n   the folder `PPSA96024`.\n2. Copy that folder to `/data/homebrew/PPSA96024` on the PS5.\n3. Make sure the folder and every file in it are 777 (the zip stores them\n   that way, but some FTP clients don't keep it), then start Chiral-FTP from\n   the dashboard.\n\nUpdating: chiral-ftp 1.2 and later offer new versions themselves. From an\nolder one, close chiral-ftp first, then replace the folder. Your settings and"
       },
       "pins": [
+        {
+          "tag": "v1.2",
+          "asset": "chiral-ftp-ps5-1.2.zip",
+          "size": 5332956,
+          "sha256": "725603652736190688cbd37fa99759d023507d4442a93b1744821f210c6f69f2",
+          "content_version": "01.002.000",
+          "title_name": "Chiral-FTP"
+        },
         {
           "tag": "v1.1",
           "asset": "chiral-ftp-ps5-1.1.zip",
@@ -1891,7 +1899,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 902,
+      "stars": 907,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2001,7 +2009,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 221,
+      "stars": 222,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2127,7 +2135,7 @@
         "screenshots",
         "capture"
       ],
-      "stars": 32,
+      "stars": 33,
       "release": {
         "tag": "1.0",
         "asset": "PPSA99773.zip",
@@ -2535,7 +2543,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 420,
+      "stars": 421,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2578,7 +2586,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 186,
+      "stars": 193,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2682,7 +2690,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1139,
+      "stars": 1140,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2755,7 +2763,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 268,
+      "stars": 270,
       "release": {
         "tag": "v0.3.0",
         "asset": "prospero-win-v0.3.0.zip",
@@ -2785,7 +2793,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1732,
+      "stars": 1737,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -3138,7 +3146,7 @@
         "xbox",
         "racing"
       ],
-      "stars": 14,
+      "stars": 13,
       "release": {
         "tag": "v0.2.2",
         "asset": "Burnout3-PS5-0.2.2.zip",
@@ -3561,7 +3569,7 @@
         "xbox",
         "fps"
       ],
-      "stars": 99,
+      "stars": 100,
       "release": {
         "tag": "build-144",
         "asset": "halo-ps5-release.zip",
@@ -4462,7 +4470,7 @@
         "gamecube",
         "mario"
       ],
-      "stars": 15,
+      "stars": 14,
       "release": {
         "tag": "v0.10.0",
         "asset": "Sunshine-PS5-v0.10.0.zip",
@@ -4930,7 +4938,7 @@
         "lossless",
         "flac"
       ],
-      "stars": 4,
+      "stars": 5,
       "release": {
         "tag": "v2.2.0",
         "asset": "prospero-hifi.zip",
@@ -5135,7 +5143,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
         "tag": "01.000.219",
         "asset": "SmartTube-PPSA98260.zip",
@@ -5288,16 +5296,24 @@
       ],
       "stars": 27,
       "release": {
-        "tag": "0.4.0",
-        "asset": "OpenNOW-PS5-0.4.0.zip",
-        "size": 28609903,
-        "sha256": "49e2a36f1b168cb93e2aa9f60e87b55ea59855ba6bc22b44b32e03923cdabebe",
-        "content_version": "00.004.000",
-        "title_name": "OpenNOW PS5 - Prototype",
-        "published_at": "2026-12-07T00:22:35Z",
-        "notes": "OpenNOW PS5 0.4.0 is built from `30028cfa7930af3fe2e60db5f0a23cfb52da60c7`.\n\nPublic version: **0.4.0** · PS5 content version: **00.004.000** · Title ID: **PPSA99082**.\n\n## 4K120 and HDR with the classic streamer\n\n- A new native \"classic\" NVIDIA streamer runs next to WebRTC (#44). GeForce NOW caps the browser identity used by WebRTC at 1440p120; the classic identity is granted **3840×2160 at 120 FPS** on an Ultimate account.\n- **Settings → Streaming → Streaming engine**: Auto, Classic or WebRTC. Auto tries classic first; if it fails before the first frame, the seat is released and the game restarts on WebRTC.\n- HDR works on the classic stream: HEVC Main10, with the PS5 HDR output following the picture. If HDR fails early, the stream retries in SDR.\n- The 4K120 and 4K90 SDR presets now use HEVC Main10 instead of H.264.\n- Lost video packets are first asked again from the seat (NACK) before falling back to a full picture refresh, as the official client does (#46). The announced bitrate is capped at 100 Mbps.\n- Audio, gamepad, keyboard, mouse, wheel and rumble all work on the classic stream. Options + touchpad quits and releases the seat.\n- Options + R3 now shows a statistics line: resolution, codec, received/decoded/shown FPS, bitrate, losses, FEC repairs and HDR/SDR state.\n\n## DualSense\n\n- **Touchpad click = Select** (#47). The PS5 keeps the Create button for captures, so a touchpad click now sends the gamepad Back/View button that games show as Select. Sliding a finger still moves the mouse.\n  - **Options + L3** switches the click to the mouse for the current stream (left click, or right click with two fingers), with a short notice on screen. Press it again to switch back.\n  - The default is **Settings → Controller → Touchpad click sends Select** (on).\n  - In launcher mouse mode (Options + R3) the click stays a mouse click. Options + Square still sends Back.\n- **Rumble on the classic stream** (#45): the pad is put in a vibration mode that drives the motors when it opens.\n- **Settings → Controller → Test vibration** plays a short full-strength pulse.\n\n## Diagnostics\n\n- `media.log` records the requested and accepted stream profile at each stream start (#43), for example `STREAM requested=3840x2160@120 HDR … accepted=2560x1440@120 HDR …`.\n- The classic streamer writes `classic-stream.log`, with 5 s statistics and an end-of-session summary.\n\n## Settings migration\n\nSettings saved by 0.3.x load as before. The streaming engine starts on **Auto**, and the touchpad click starts on **Select**: turn it off in Settings → Controller to keep the old mouse click.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.0.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums."
+        "tag": "0.4.1",
+        "asset": "OpenNOW-PS5-0.4.1.zip",
+        "size": 28601160,
+        "sha256": "c41f9bba0cbe93626cc053e56c161e57b27de8fb746c9449fa3600a8a46e2267",
+        "content_version": "00.004.001",
+        "title_name": "OpenNOW PS5",
+        "published_at": "2026-12-07T14:55:09Z",
+        "notes": "OpenNOW PS5 0.4.1 is built from `6e729e44cf1aa0ad9810992b92c4bf991d8735a4`.\n\nPublic version: **0.4.1** · PS5 content version: **00.004.001** · Title ID: **PPSA99082**.\n\n## OpenNOW PS5 is now in beta\n\nOpenNOW PS5 leaves alpha: this is a fully functional beta (#52). The home screen title is now **OpenNOW PS5** (no more \"Prototype\"), the icon ribbon reads **BETA**, and the app header shows `PS5 · BETA`.\n\n## Classic session resume after closing the app\n\n- Closing OpenNOW with **PS → Close application** during a classic (4K120/HDR) stream no longer loses the seat: on relaunch, OpenNOW resumes the same classic session and streams again through the classic path (#50). OpenNOW's own quit still releases the seat.\n- On relaunch, the **Resuming your session** screen shows at once, before the catalog loads, instead of the library sitting idle for a few seconds and then switching to the launch screen (#51). If NVIDIA no longer has the session, the library comes back as before.\n- The launch screen of a classic session now shows the regional endpoint and the streaming server instead of staying on \"Waiting for NVIDIA\".\n\n## One poster per game across stores\n\n- In **Library** and **Store**, a game sold on several stores now shows a **single poster carrying the logos of its stores** (up to four), instead of one poster per store.\n- Stores where you already own the game come first, and the details page opens on an owned store.\n- A store you pick on the details page (← / →) is remembered for that game, in a new `stores.bin` file next to `settings.bin`, so the choice holds after OpenNOW restarts.\n- Library lists only the stores where you own the game, so only those logos appear there.\n\n## Ask before closing\n\n- Circle on a main screen now asks **Close OpenNOW?** to avoid closing the app by accident: ✕ closes, □ closes and stops asking, ○ cancels.\n- The question can be turned back on in **Settings → About → Ask before closing**.\n\n## Fixes\n\n- Settings: the \"Requested / Next stream\" card in the left sidebar no longer overlaps the Network entry.\n\n## Settings migration\n\nSettings saved by 0.4.0 load as before, with **Ask before closing** on. Files written by 0.4.1 (`settings.bin` version 9, `session.bin` version 2) are read as corrupt by older builds, so going back to 0.4.0 resets the settings to their defaults.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.1.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG."
       },
       "pins": [
+        {
+          "tag": "0.4.0",
+          "asset": "OpenNOW-PS5-0.4.0.zip",
+          "size": 28609903,
+          "sha256": "49e2a36f1b168cb93e2aa9f60e87b55ea59855ba6bc22b44b32e03923cdabebe",
+          "content_version": "00.004.000",
+          "title_name": "OpenNOW PS5 - Prototype"
+        },
         {
           "tag": "0.3.5",
           "asset": "OpenNOW-PS5-0.3.5.zip",
@@ -5412,7 +5428,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 58,
+      "stars": 59,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -6039,7 +6055,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 527,
+      "stars": 529,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
@@ -6070,7 +6086,7 @@
         "stable-diffusion",
         "images"
       ],
-      "stars": 17,
+      "stars": 18,
       "release": {
         "tag": "v1.12.1",
         "asset": "PPSA99576.zip",
@@ -6172,7 +6188,7 @@
         "saves",
         "sync"
       ],
-      "stars": 136,
+      "stars": 137,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
@@ -6312,7 +6328,7 @@
       "tags": [
         "trophies"
       ],
-      "stars": 12,
+      "stars": 14,
       "release": {
         "tag": "v0.1.1",
         "asset": "Trophy-Manager-v0.1.1-PPSA99842.zip",
