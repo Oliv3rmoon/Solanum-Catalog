@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 24,
+      "stars": 25,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 80,
+      "stars": 79,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 63,
+      "stars": 64,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -836,18 +836,26 @@
         "video",
         "streaming"
       ],
-      "stars": 12,
+      "stars": 15,
       "release": {
-        "tag": "v1.6.0.7",
-        "asset": "wiliwili-PS5-v1.6.0.7.zip",
-        "size": 63411733,
-        "sha256": "e9a9c2e69863b3f5c5fba207421aabcd32fa2f90f46bb7a3ae5efe68a6f278a4",
-        "content_version": "01.600.007",
+        "tag": "v1.6.0.8",
+        "asset": "wiliwili-PS5-v1.6.0.8.zip",
+        "size": 64162186,
+        "sha256": "d00eee1db2d1a5a855deb6ae6db9a701413e3cb7b927fc0719a2aee6c5ee306b",
+        "content_version": "01.600.008",
         "title_name": "wiliwili",
-        "published_at": "2026-11-14T03:20:21Z",
-        "notes": "### What's New / 更新日志\n\n#### English\n1. **Critical Crash Fix**: Fixed the immediate crash on startup (SIGSEGV at `0x0000000000000000` / `vkCreateInstance`) when launching wiliwili on PS5 consoles by statically embedding the complete Mesa RADV Vulkan driver (`libvulkan_radeon.ps5.a`) and PS5 platform runtime (`libps5platform.a`) into `eboot.bin`.\n2. **CI Pipeline Overhaul**: Integrated self-contained prebuilt RADV Vulkan driver archives into the automated GitHub Actions CI workflow, ensuring cloud-built releases match local production builds.\n\n#### 中文\n1. **紧急修复启动闪退**：彻底修复 1.6.0.6 版本在 PS5 主机上打开时瞬间崩溃/闪退（SIGSEGV 0x0 空指针调用）的严重问题。现已将完整的 Mesa RADV Vulkan 驱动与 `libps5platform.a` 运行时全部静态内嵌至 `eboot.bin`，无需任何外部未提供的动态库依赖。\n2. **CI 自动化构建流水线修复**：在 GitHub Actions 中引入完整的静态 RADV Vulkan 预编译归档，确保 Release 发布包与本地构建完全一致、稳定可用。\n\n--------\n\n### 发布文件说明 / Release Packages\n\n- **`PPSA99099.ffpfsc`（强烈推荐）**：高压缩比单文件镜像包。推荐搭配 **ShadowMountPlus**（1.7beta6 或更高版本）使用，免解压、免传输大量碎文件，安装与加载速度更快。\n- **`wiliwili-PS5-v1.6.0.7.zip`**：传统 ZIP 压缩包，解压后得到 `PPSA99099` 完整目录，适合通过 FTP 工具上传到主机的 `/data/homebrew/` 目录下。\n\n--------\n\n### 运行环境要求 / Requirements\n\n1. 已破解的 PlayStation 5 主机（支持 kstuff 环境）\n2. ShadowMountPlus 1.7beta6 或更高版本\n3. 最新版本的 kstuff payload\n\n--------\n\n### 安装方法 / Installation\n\n#### 方式一：使用 `.ffpfsc` 镜像包（推荐）\n1. 下载 `PPSA99099.ffpfsc`。\n2. 放入 U 盘插入 PS5，或通过 FTP 传入主机（如 `/data/` 目录）。\n3. 使用最新版 **ShadowMountPlus** 挂载安装，即可在系统主界面启动运行。\n\n#### 方式二：使用 ZIP 压缩包（FTP 上传）\n1. 下载 `wiliwili-PS5-v1.6.0.7.zip` 并解压，得到 `PPSA99099` 文件夹。\n2. 通过 FTP 将整个 `PPSA99099` 文件夹上传至主机的 `/data/homebrew/` 目录：\n   ```text\n   /data/homebrew/PPSA99099/\n   ├── eboot.bin\n   ├── imports.txt\n   ├── resources/\n   ├── sce_module/\n   └── sce_sys/\n   ```\n3. 刷新 ShadowMountPlus 列表或重启主机，即可在系统桌面启动 wiliwili。"
+        "published_at": "2026-12-09T10:22:15Z",
+        "notes": "### What's New / 更新日志\n\n#### English\n1. **Critical Playback Crash Fix (`CE-108255-1` / `SYSTEM_XO_VIOLATION`)**: Fixed a crash when playing live streams and scaled 8-bit videos on PS5 (see [#6](https://github.com/carlchina/wiliwili/issues/6)). Replaced `sws-scaler=fast-bilinear` with `bilinear` so FFmpeg `libswscale` no longer invokes `ff_init_hscaler_mmxext` to copy inline-assembly templates from PS5's execute-only `.text` (`xotext`) segment.\n2. **Build & Packaging Updates**:\n   - Updated `scripts/ps5/package_ffpfs.sh` to support `ps5-dump-forge` `v0.6.2` standalone CLI releases.\n   - Updated the pinned RADV SDK archive SHA-256 in `scripts/ps5/title/fetch_deps.sh`.\n   - Switched release publishing to verified local builds (`scripts/ps5/release_local.sh`), ensuring `eboot.bin` links against the patched FFmpeg and tested PS5 SDK.\n\n#### 中文\n1. **修复播放视频/直播时 `CE-108255-1` 闪退问题**（[#6](https://github.com/carlchina/wiliwili/issues/6)）：\n   - 将 PS5 平台的 `sws-scaler` 从 `fast-bilinear` 调整为 `bilinear`，避免 FFmpeg `libswscale` 在缩放 8-bit 视频（尤其是 720p 直播流及部分点播视频）时调用 `ff_init_hscaler_mmxext` 从 PS5 Execute-Only（`.text`/`xotext`）段拷贝机器码模板，从而彻底消除 `0xa0020328 (SYSTEM_XO_VIOLATION)` 闪退。\n2. **构建与打包流程优化**：\n   - 更新 `scripts/ps5/package_ffpfs.sh`，适配 `ps5-dump-forge v0.6.2` 新版 CLI 产物格式；\n   - 更新 `scripts/ps5/title/fetch_deps.sh` 中 RADV SDK 归档校验值；\n   - 改用本地验证环境编译并发布 Release（`scripts/ps5/release_local.sh`），确保发布包与本地实机测试环境（含完整 FFmpeg 补丁）完全一致。\n\n--------\n\n### 发布文件说明 / Release Packages\n\n- **`PPSA99099.ffpfsc`（强烈推荐）**：高压缩比单文件镜像包。推荐搭配 **ShadowMountPlus**（1.7beta6 或更高版本）使用，免解压、免传输大量碎文件，安装与加载速度更快。\n- **`wiliwili-PS5-v1.6.0.8.zip`**：传统 ZIP 压缩包，解压后得到 `PPSA99099` 完整目录，适合通过 FTP 工具上传到主机的 `/data/homebrew/` 目录下。\n\n--------\n\n### 运行环境要求 / Requirements\n\n1. 已破解的 PlayStation 5 主机（支持 kstuff 环境）\n2. ShadowMountPlus 1.7beta6 或更高版本\n3. 最新版本的 kstuff payload\n\n--------\n\n### 安装方法 / Installation\n\n#### 方式一：使用 `.ffpfsc` 镜像包（推荐）\n1. 下载 `PPSA99099.ffpfsc`。\n2. 放入 U 盘插入 PS5，或通过 FTP 传入主机（如 `/data/` 目录）。\n3. 使用最新版 **ShadowMountPlus** 挂载安装，即可在系统主界面启动运行。\n\n#### 方式二：使用 ZIP 压缩包（FTP 上传）"
       },
       "pins": [
+        {
+          "tag": "v1.6.0.7",
+          "asset": "wiliwili-PS5-v1.6.0.7.zip",
+          "size": 63411733,
+          "sha256": "e9a9c2e69863b3f5c5fba207421aabcd32fa2f90f46bb7a3ae5efe68a6f278a4",
+          "content_version": "01.600.007",
+          "title_name": "wiliwili"
+        },
         {
           "tag": "v1.6.0.6",
           "asset": "wiliwili-PS5-v1.6.0.6.zip",
@@ -1434,7 +1442,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 2,
+      "stars": 3,
       "release": {
         "tag": "v3.3.0",
         "asset": "PX360-v3.3.0-PPSA50360-ProsperoStore.zip",
@@ -1465,7 +1473,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 558,
+      "stars": 561,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1899,7 +1907,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 907,
+      "stars": 909,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2009,7 +2017,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 222,
+      "stars": 224,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2586,7 +2594,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 197,
+      "stars": 206,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2690,7 +2698,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1142,
+      "stars": 1143,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2793,7 +2801,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1740,
+      "stars": 1739,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2866,7 +2874,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 469,
+      "stars": 471,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -5294,7 +5302,7 @@
         "geforce-now",
         "cloud-gaming"
       ],
-      "stars": 27,
+      "stars": 29,
       "release": {
         "tag": "0.4.1",
         "asset": "OpenNOW-PS5-0.4.1.zip",
@@ -5428,7 +5436,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 60,
+      "stars": 62,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
@@ -5581,7 +5589,7 @@
         "dualsense",
         "controls"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA99510.zip",
@@ -5768,7 +5776,7 @@
         "library",
         "box-art"
       ],
-      "stars": 50,
+      "stars": 51,
       "release": {
         "tag": "01.201.000",
         "asset": "PPSA99062.zip",
@@ -6086,7 +6094,7 @@
         "stable-diffusion",
         "images"
       ],
-      "stars": 18,
+      "stars": 19,
       "release": {
         "tag": "v1.12.1",
         "asset": "PPSA99576.zip",
@@ -6188,7 +6196,7 @@
         "saves",
         "sync"
       ],
-      "stars": 138,
+      "stars": 139,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
@@ -6300,7 +6308,7 @@
         "llm",
         "tailscale"
       ],
-      "stars": 10,
+      "stars": 11,
       "release": {
         "tag": "01.004.001",
         "asset": "PPSA99555.zip",
