@@ -970,7 +970,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 105,
+      "stars": 106,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1190,7 +1190,7 @@
         "psp",
         "ppsspp"
       ],
-      "stars": 56,
+      "stars": 57,
       "release": {
         "tag": "v1.000.100",
         "asset": "PPSA99131.zip",
@@ -1473,7 +1473,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 561,
+      "stars": 562,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1907,7 +1907,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 909,
+      "stars": 910,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2594,7 +2594,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 206,
+      "stars": 210,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2698,7 +2698,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1143,
+      "stars": 1146,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -3577,7 +3577,7 @@
         "xbox",
         "fps"
       ],
-      "stars": 101,
+      "stars": 102,
       "release": {
         "tag": "build-144",
         "asset": "halo-ps5-release.zip",
@@ -5691,7 +5691,7 @@
         "images",
         "video"
       ],
-      "stars": 5,
+      "stars": 6,
       "release": {
         "tag": "v1.2.4",
         "asset": "PPSA99699.zip",
@@ -6063,7 +6063,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 530,
+      "stars": 532,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
@@ -6196,7 +6196,7 @@
         "saves",
         "sync"
       ],
-      "stars": 139,
+      "stars": 141,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
