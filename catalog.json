@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 80,
+      "stars": 81,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -970,7 +970,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 106,
+      "stars": 107,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1413,7 +1413,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 429,
+      "stars": 430,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1473,7 +1473,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 562,
+      "stars": 563,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1907,7 +1907,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 916,
+      "stars": 917,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2017,7 +2017,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 224,
+      "stars": 225,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2172,7 +2172,7 @@
         "capture",
         "usb"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "v1.0.0",
         "asset": "PPSA17035.zip",
@@ -2602,7 +2602,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 219,
+      "stars": 224,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2706,7 +2706,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1147,
+      "stars": 1148,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2809,7 +2809,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1740,
+      "stars": 1741,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2882,7 +2882,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 472,
+      "stars": 474,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3973,7 +3973,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 64,
+      "stars": 65,
       "release": {
         "tag": "01.000.313",
         "asset": "PPSA99874.zip",
@@ -6212,7 +6212,7 @@
         "saves",
         "sync"
       ],
-      "stars": 141,
+      "stars": 142,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
