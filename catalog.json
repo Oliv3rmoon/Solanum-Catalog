@@ -1907,7 +1907,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 917,
+      "stars": 920,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2143,7 +2143,7 @@
         "screenshots",
         "capture"
       ],
-      "stars": 34,
+      "stars": 35,
       "release": {
         "tag": "1.0",
         "asset": "PPSA99773.zip",
@@ -2411,7 +2411,7 @@
         "arcade",
         "fbneo"
       ],
-      "stars": 20,
+      "stars": 21,
       "release": {
         "tag": "v2.5",
         "asset": "FBNeoPS5-v2.5-PPSA99924.zip",
@@ -2602,7 +2602,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 224,
+      "stars": 230,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2706,7 +2706,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1148,
+      "stars": 1149,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2882,7 +2882,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 474,
+      "stars": 475,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3380,7 +3380,7 @@
         "battle-net",
         "world-of-warcraft"
       ],
-      "stars": 22,
+      "stars": 23,
       "release": {
         "tag": "01.000.024",
         "asset": "PPSA99030.zip",
@@ -3585,7 +3585,7 @@
         "xbox",
         "fps"
       ],
-      "stars": 102,
+      "stars": 103,
       "release": {
         "tag": "build-144",
         "asset": "halo-ps5-release.zip",
@@ -4770,7 +4770,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 72,
+      "stars": 73,
       "release": {
         "tag": "v0.14.0",
         "asset": "EVOPlayer-v0.14.0-PPSA99039.zip",
@@ -5792,7 +5792,7 @@
         "library",
         "box-art"
       ],
-      "stars": 51,
+      "stars": 50,
       "release": {
         "tag": "01.201.000",
         "asset": "PPSA99062.zip",
@@ -6079,7 +6079,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 532,
+      "stars": 533,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
@@ -6212,7 +6212,7 @@
         "saves",
         "sync"
       ],
-      "stars": 142,
+      "stars": 140,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
