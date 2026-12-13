@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 81,
+      "stars": 82,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -1473,7 +1473,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 563,
+      "stars": 565,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1868,7 +1868,7 @@
         "llm",
         "chat"
       ],
-      "stars": 72,
+      "stars": 73,
       "release": {
         "tag": "01.007.000",
         "asset": "PPSA99004.zip",
@@ -1907,7 +1907,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 920,
+      "stars": 923,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2143,7 +2143,7 @@
         "screenshots",
         "capture"
       ],
-      "stars": 35,
+      "stars": 36,
       "release": {
         "tag": "1.0",
         "asset": "PPSA99773.zip",
@@ -2559,7 +2559,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 423,
+      "stars": 424,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2602,7 +2602,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 230,
+      "stars": 235,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2706,7 +2706,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1149,
+      "stars": 1150,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2809,7 +2809,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1741,
+      "stars": 1742,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2882,7 +2882,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 475,
+      "stars": 476,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3973,7 +3973,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 65,
+      "stars": 66,
       "release": {
         "tag": "01.000.313",
         "asset": "PPSA99874.zip",
@@ -5279,7 +5279,7 @@
         "ps-plus",
         "chiaki"
       ],
-      "stars": 3,
+      "stars": 4,
       "release": {
         "tag": "v1.0.1",
         "asset": "CloudPlay-PS5.zip",
@@ -5792,7 +5792,7 @@
         "library",
         "box-art"
       ],
-      "stars": 50,
+      "stars": 51,
       "release": {
         "tag": "01.201.000",
         "asset": "PPSA99062.zip",
@@ -6079,7 +6079,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 533,
+      "stars": 534,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
@@ -6110,7 +6110,7 @@
         "stable-diffusion",
         "images"
       ],
-      "stars": 19,
+      "stars": 20,
       "release": {
         "tag": "v1.12.1",
         "asset": "PPSA99576.zip",
