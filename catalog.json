@@ -1001,16 +1001,24 @@
       ],
       "stars": 31,
       "release": {
-        "tag": "v1.0.26",
-        "asset": "Crux2-v1.0.26.zip",
-        "size": 39988206,
-        "sha256": "c7257da4a0743487ade019a51e1d25fcc2950db06e9425689d891f38ef048c5d",
-        "content_version": "01.026.000",
+        "tag": "v1.0.27",
+        "asset": "Crux2-v1.0.27.zip",
+        "size": 49289959,
+        "sha256": "33abb073435a345446156821fb75320b699ef2f083316935c6fb1c998a2d9150",
+        "content_version": "01.027.000",
         "title_name": "Crux2",
-        "published_at": "2026-12-01T19:34:20Z",
-        "notes": "# Crux2 v1.0.26\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board. Save states from v1.0.25 and older do not load!\n\nArcade games made for Namco's System 246, System 256 and Super System 256 boards now run, with PCSX2x6's code. Crux2 is also built on a newer PCSX2.\n\n## Added\n- **Arcade games** (Namco System 246, System 256 and Super System 256), with the code of [PCSX2x6](https://github.com/PS2Homebrew-arcade/pcsx2x6). Each game boots with its arcade BIOS, its dongle and its media (CD, DVD or hard disk image). Arcade games have their own **Arcade** shelf in the library.\n  - **Controls:** the cabinet's controls are mapped to the controllers' buttons the first time a game starts. A coin is the touch pad's left half, Service is R3 and the Test switch is L3.\n  - **Light gun games** aim with the controller's motion sensor or a PlayStation Move, as GunCon 2 games do.\n  - **Settings:** an arcade game has its own settings: the Settings tab on its game page, or the quick menu while it runs.\n  - **PlayStation 2 games run as before:** every change PCSX2x6 makes for the arcade is active only while an arcade game runs.\n\n## Changed\n- Built on PCSX2 master of 2026-11-30 (`8b37ff4`, v2.9.206, with a newer controller database). It brings fixes to:\n  - the EE and VU square root flags;\n  - an unaligned LWR in the EE recompiler;\n  - VU0 FBRST ordering;\n  - a VIF unpack mask;\n  - the ordered view (ROV) draws, which now have a pipeline layout of their own.\n- **Save states made by v1.0.25 and older do not load:** PCSX2 changed their format.\n\n## Setting up arcade games\nNothing for them is included. You need the board's BIOS, the game's dongle and its media, all dumped from hardware you own, and the game's boot program. All paths below are in the title folder, `/data/homebrew/PPSA99249/`, unless said otherwise.\n\n| File | Where it goes | Example |\n| --- | --- | --- |\n| The board's BIOS (COH-H) | `bios/`, next to your PlayStation 2 BIOS | `bios/r27v1602f.8g` |\n| The game's media (`.iso` or `.chd`) | any games folder (local, USB or network share) | `NM00026 TED1 DVD0 (DVD-ROM).iso` |\n| The boot program | `arcade/<gameid>/boot.elf`, or next to the media | `arcade/NM00026/boot.elf` |\n| The dongle (memory card dump) | `memcards/`, or next to the media | `memcards/NM00026 TED1, Ver.A13 ....bin` |\n| An `.acgame` file (optional) | next to the media's folder | `NM00026.acgame` |\n\n- **The BIOS:** an arcade game picks its BIOS by itself, and your PlayStation 2 games keep theirs."
+        "published_at": "2026-12-13T07:36:16Z",
+        "notes": "# Crux2 v1.0.27\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nTextures can be redrawn sharper on the GPU, save states from older versions load again, and two rounds of bug fixing went through the whole code. Crux2 is also built on a newer PCSX2.\n\n## Added\n- **Texture Upscaling** (Settings > Picture > Graphics; off by default): the game's textures are redrawn at 2x, 4x or 6x their size on the GPU by RTE (Runtime Texture Enhancement) and shown in their place, as a texture pack's are.\n  - Filters: Edge-Keeping (the default), FSR 1, FSR 1 + Sharpening, FSRCNN and Real-ESRGAN.\n  - Real-ESRGAN and FSRCNN show Edge-Keeping's image first and redraw each texture in the background.\n  - **Keep Improved Textures** (with Real-ESRGAN, off by default): redrawn textures are saved and loaded at the game's next start, so they are sharp from the start.\n- **Load Older Save States** (Settings > Games and saves > Save states, on): save states made by v1.0.8 to v1.0.25 are converted as they load instead of being refused.\n- **Graphics DMA Batching** (Settings > Emulation, 4096 cycles by default): the game's graphics data is sent in batches instead of one small packet at a time.\n- **Disc seek speed** and **Disc read speed** (Settings > Emulation; 1x by default): shorter loading from disc images.\n- **Depth Feedback Mode** (Settings > Picture > Graphics, More; Auto by default, as in PCSX2).\n- The boot log records every Picture setting you change.\n\n## Changed\n- Built on PCSX2 master of 2026-12-10 (`cf68d51`). Its fixes include:\n  - SPU2's key-on and key-off;\n  - the disc drive's rotation speeds;\n  - the Vulkan renderer's draw transfers.\n- The EE recompiler's code is shorter, with the same results (from LWTS-Dev's pcsx2-performance). Settings > Emulation > Advanced > Lean EE Code turns it off.\n- The profile-guided optimisation profile was made again on the new sources.\n- paraLLEl-GS is at its newest commit (`e687f14`); the payload SDK fork is at `88d6e41`.\n- Crux2's save states keep PCSX2's own layout. States made by v1.0.26 still load.\n\n## Fixed\n- Japanese, Chinese and Korean letters in game names and texts were drawn as boxes.\n- An automatic backup could keep a memory card half written, if the game wrote to it during the copy.\n- A backup being restored could replace memory cards while a game started.\n- A memory card or the share list is no longer deleted before its new copy is in place.\n- Exiting Crux2 left the console's sandbox two references short each time; after many exits this could bring the console down.\n- About 120 other bugs from two rounds of reading the whole code, among them:"
       },
       "pins": [
+        {
+          "tag": "v1.0.26",
+          "asset": "Crux2-v1.0.26.zip",
+          "size": 39988206,
+          "sha256": "c7257da4a0743487ade019a51e1d25fcc2950db06e9425689d891f38ef048c5d",
+          "content_version": "01.026.000",
+          "title_name": "Crux2"
+        },
         {
           "tag": "v1.0.25",
           "asset": "Crux2-v1.0.25.zip",
@@ -1041,14 +1049,6 @@
           "size": 38927589,
           "sha256": "501283ce83748daf42423417e78d3f806eea55176f24c0ff1611a895e93b1759",
           "content_version": "01.022.000",
-          "title_name": "Crux2"
-        },
-        {
-          "tag": "v1.0.21",
-          "asset": "Crux2-v1.0.21.zip",
-          "size": 38880815,
-          "sha256": "d3d1f0e27f8195fd6e3f8ba709c2bfc53c1340915ec3e220ed9d52f78f2f3f62",
-          "content_version": "01.021.000",
           "title_name": "Crux2"
         }
       ]
@@ -1143,7 +1143,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 266,
+      "stars": 265,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1219,7 +1219,7 @@
         "n64",
         "mupen64plus"
       ],
-      "stars": 39,
+      "stars": 38,
       "release": {
         "tag": "0.7.5",
         "asset": "Mupen64PlusPS5.zip",
@@ -1413,7 +1413,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 430,
+      "stars": 431,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1473,7 +1473,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 565,
+      "stars": 566,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1956,16 +1956,24 @@
       ],
       "stars": 42,
       "release": {
-        "tag": "build29",
-        "asset": "PSSwanStation-PS5-PPSA99248-build29.zip",
-        "size": 38179237,
-        "sha256": "14428f28443647ab74f7e784f11170a77565258148bee6ea8f935fcfad959f49",
-        "content_version": "01.029.000",
+        "tag": "build30",
+        "asset": "PSSwanStation-PS5-PPSA99248-build30.zip",
+        "size": 38250758,
+        "sha256": "ac7fc4213fc127a338992a2455be17269e43bd612a3aab3a0498aad972ad370c",
+        "content_version": "01.030.000",
         "title_name": "PSSwanStation",
-        "published_at": "2026-11-29T20:12:34Z",
-        "notes": "# PSSwanStation build 29\n\n## New in build 29\n\n### Added\n\n- **The M.2 storage and /mnt/ext0**: a `psx`, `ps1` or `playstation` folder at the top of the console's M.2 storage (`/mnt/ext1`) or `/mnt/ext0` is found as on a USB drive (its games under Internal), and both are places in the folder browser for game folders and for the BIOS, memory card, save state, cheat, cover and texture pack folders. `PSSwanStation/` there is searched for shaders, themes, mods and texture packs.\n- **LibCrypt games without an .sbi**: a protected disc with no `.sbi` beside it gets one made from its magic word (225 discs; the words from pop-fe's list, as DKWDRV uses them), so most of these games start from a plain `.bin`/`.cue` or `.chd`. An `.sbi` beside the game is still used first.\n- **A serial for early discs with only a PSX.EXE** and no SYSTEM.CNF (28 Japanese games, told by a file only each has, as the PS2's PS1DRV does): their own settings, cheats, covers and achievements now work.\n\n### Changed\n\n- **The graphics driver** is PS5_Mesa main of 17 November 2026 with Crux2's newer patches: memory of buffers the GPU is done with is given back before a new one is made.\n\n### Fixed\n\n- **Covers by serial did not reach every game**: a game remembered as having no libretro cover was never tried at psx-covers, and a game not named as Redump names it had no serial until it was played. Serials written in file names (`[SLUS-01334]`) are used, and GoodTools' and other names are tried as Redump would have them.\n- **A folder of your choice outside the title's folder** (Settings, Library, Folders) was read only when another setting had taken PSSwanStation out of its sandbox; it now does so itself.\n\nYour settings, saves, states and games are kept when this build is installed over an earlier one.\n\n## Install or update\n\n1. Copy the `PPSA99248` folder from the ZIP to `/data/homebrew/` on the console, over the old one, or update from the menu's Update.\n2. Your own games in `games/` (or on a USB drive, a network share, or a folder you add), your own BIOS in `bios/`. None included, none ever will be.\n3. Read `LEGAL.txt` and `README.txt` in the folder.\n\n## Reporting problems\n\nOpen an issue with `psswanstation-boot.log` from the title folder (and `.1.log`, `.2.log`), copied before PSSwanStation is started again. With Log Mode set to \"Only when something goes wrong\", choose \"Write Log Now\" (Settings, System, Logging) right after the problem. Never attach games, BIOS files, firmware or keys.\n\n## Source"
+        "published_at": "2026-12-13T13:59:47Z",
+        "notes": "# PSSwanStation build 30\n\n## New in build 30\n\n### Added\n\n- **Trophy notifications for RetroAchievements**: an unlock is the console's own trophy notification, with the achievement's badge and the trophy sound, and a mastered game the platinum trophy's (Settings, Network, RetroAchievements, Use System Trophy Notifications; on at first). Through libSceNotification, or a small payload sent to the payload loader when the title may not use it; without either, the title's own notice as before. Notifications still waiting when PSSwanStation closes are shown at once. From Crux2 (Crux2 by Press5elect).\n- **Go back to the build before**: an update keeps the build it replaces (unless the drive would be left with less than 256 MB free), and Triangle on the Update page (\"Go back to build N\") checks it and puts it back (after OGBox's, OGBox by Press5elect). A kept copy that is not whole, or does not belong to the build running, is not offered.\n- **Skip this build**: Square on the Update page stops a build being offered; a newer one is offered again.\n- **MDEC Deblocking** (Settings, Graphics, Movies; off at first): the faint grid of 8x8 squares in coarsely coded movies smoothed, with Strength (Low, Medium, High), Adaptive (follows the movie's own quantizer) and Chroma-Aware.\n- **Sinden Lightgun status** (Settings, Controllers, Lightgun): the gun's state, its camera's pictures and what it sees, the screen found, the aim and the buttons held, and Calibrate.\n\n### Changed\n\n- **The graphics driver** takes Mesa main of 20 November 2026 and 20 later upstream fixes, as OGBox carries them; the boot log gives the time the display's open and its 119.88 Hz mode took.\n- **Frame generation**: a still, dithered picture no longer shimmers (the still guard, from OGBox). Real movement is drawn as before.\n- **Secure downloads** use mbedTLS 3.6.8, its security release (among its fixes, a server can no longer have part of the TLS handshake skipped).\n- **FFmpeg 9.0.3** (themes' videos, the Sinden Lightgun's camera) and **glslang 16.7.0** (shader presets from a USB drive), their newest releases.\n- **NFS shares**: libnfs of 10 December 2026: an empty file handle from the server refused, an absolute link followed from the share's root, a path too long for one request walked in parts.\n- **Sinden Lightgun**: the pump is the GunCon's reload (a shot off the screen), and the keys a and c are the GunCon's A, b and d its B, as Sinden's setup sends them.\n- **The boot log** names every settings change, its value and whether it is the general value or the game's own, and every ten seconds of a game says where the display's images were waited for and why.\n- **Log Mode and Data Location** are named \"(Restart)\", as they take effect at the next start."
       },
       "pins": [
+        {
+          "tag": "build29",
+          "asset": "PSSwanStation-PS5-PPSA99248-build29.zip",
+          "size": 38179237,
+          "sha256": "14428f28443647ab74f7e784f11170a77565258148bee6ea8f935fcfad959f49",
+          "content_version": "01.029.000",
+          "title_name": "PSSwanStation"
+        },
         {
           "tag": "build28",
           "asset": "PSSwanStation-PS5-PPSA99248-build28.zip",
@@ -2602,7 +2610,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 235,
+      "stars": 242,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2706,7 +2714,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1150,
+      "stars": 1151,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2882,7 +2890,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 476,
+      "stars": 475,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3975,16 +3983,24 @@
       ],
       "stars": 66,
       "release": {
-        "tag": "01.000.313",
+        "tag": "01.000.316",
         "asset": "PPSA99874.zip",
-        "size": 128718660,
-        "sha256": "1668a93840396185790f339970733cc15eed889023c3f60f820ef596879e178f",
-        "content_version": "01.000.313",
+        "size": 128757448,
+        "sha256": "2d85a2fabd172f73efbf06e164cfe193f5778b13aa8eef3ac49d07c2e5f78af1",
+        "content_version": "01.000.316",
         "title_name": "ProsperoCraft",
-        "published_at": "2026-12-06T20:00:20Z",
-        "notes": "## Server hosting beta\n\n- Create named Vanilla server instances on PS5 or in the paired browser. Each instance has its own world and settings.\n- Choose a custom seed before creating a world. Leave it blank for a random seed.\n- Pick a server from the redesigned Servers menu. The selected server shows its status and main action, with the browser URL, pairing code and QR code together. The join address appears while hosting.\n- Change server settings on PS5 or in the browser, including game mode, difficulty, player limit, PvP, whitelist, and view and simulation distances. Edits apply on the next start.\n\nHosting supports Vanilla Minecraft Java 26.1 through 26.3 for players on the same local network. Turn on **Server [BETA]** in Settings to show the Servers tab.\n\n## Bug fixes\n\n- Restored the saved server list in the paired browser manager."
+        "published_at": "2026-12-13T18:50:15Z",
+        "notes": "### Mods, shaders and resource packs\n\n- Switch between an eight-row list and a twelve-tile grid in Modrinth search and Installed. Scroll with the controller or mouse wheel, or jump with L2 and R2.\n- Search installed files offline and filter mods by enabled or disabled status.\n- Browse search results while thumbnails load. Rounded icons and queue labels make it easier to see what you selected.\n\n### Storage and troubleshooting\n\n- Open Settings > Storage to see how much space your worlds, mods, packs, servers and downloads use. Preview unused Minecraft clients and partial downloads before confirming cleanup. Worlds, mods, packs and server files are kept.\n- After a crash, reopen the affected instance to see suggested fixes when the launcher can identify a problem in the report.\n\n### Bug fixes\n\n- Fixed controller navigation to Uninstall on every grid tile. Press Right to focus Uninstall or Triangle to open the confirmation directly.\n- You can also uninstall a matching installed file from search results.\n- Vanilla instances now hide the Mods button in both the launcher and the browser manager."
       },
       "pins": [
+        {
+          "tag": "01.000.313",
+          "asset": "PPSA99874.zip",
+          "size": 128718660,
+          "sha256": "1668a93840396185790f339970733cc15eed889023c3f60f820ef596879e178f",
+          "content_version": "01.000.313",
+          "title_name": "ProsperoCraft"
+        },
         {
           "tag": "01.000.308",
           "asset": "PPSA99874.zip",
@@ -4015,14 +4031,6 @@
           "size": 128588325,
           "sha256": "59200aa6d31807952093c9104aa675c27788970a477a01f0f9f3799ff0e7999d",
           "content_version": "01.000.287",
-          "title_name": "ProsperoCraft"
-        },
-        {
-          "tag": "01.000.286",
-          "asset": "PPSA99874.zip",
-          "size": 128586172,
-          "sha256": "6c7e019ec85cfc74085fe1de1e7213a589dc9e0ce3c8d8271feee0a88aa3c031",
-          "content_version": "01.000.286",
           "title_name": "ProsperoCraft"
         }
       ]
@@ -4962,7 +4970,7 @@
         "lossless",
         "flac"
       ],
-      "stars": 5,
+      "stars": 6,
       "release": {
         "tag": "v2.2.0",
         "asset": "prospero-hifi.zip",
@@ -5239,7 +5247,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 5,
+      "stars": 6,
       "release": {
         "tag": "v1.6.0",
         "asset": "PPSA99991.zip",
@@ -5320,16 +5328,24 @@
       ],
       "stars": 29,
       "release": {
-        "tag": "0.4.1",
-        "asset": "OpenNOW-PS5-0.4.1.zip",
-        "size": 28601160,
-        "sha256": "c41f9bba0cbe93626cc053e56c161e57b27de8fb746c9449fa3600a8a46e2267",
-        "content_version": "00.004.001",
+        "tag": "0.4.2",
+        "asset": "OpenNOW-PS5-0.4.2.zip",
+        "size": 28621918,
+        "sha256": "4f4e127c4e71bf814d48013c11db16e1d4d11ddef2e95b1569a681f487c5fda7",
+        "content_version": "00.004.002",
         "title_name": "OpenNOW PS5",
-        "published_at": "2026-12-07T14:55:09Z",
-        "notes": "OpenNOW PS5 0.4.1 is built from `6e729e44cf1aa0ad9810992b92c4bf991d8735a4`.\n\nPublic version: **0.4.1** · PS5 content version: **00.004.001** · Title ID: **PPSA99082**.\n\n## OpenNOW PS5 is now in beta\n\nOpenNOW PS5 leaves alpha: this is a fully functional beta (#52). The home screen title is now **OpenNOW PS5** (no more \"Prototype\"), the icon ribbon reads **BETA**, and the app header shows `PS5 · BETA`.\n\n## Classic session resume after closing the app\n\n- Closing OpenNOW with **PS → Close application** during a classic (4K120/HDR) stream no longer loses the seat: on relaunch, OpenNOW resumes the same classic session and streams again through the classic path (#50). OpenNOW's own quit still releases the seat.\n- On relaunch, the **Resuming your session** screen shows at once, before the catalog loads, instead of the library sitting idle for a few seconds and then switching to the launch screen (#51). If NVIDIA no longer has the session, the library comes back as before.\n- The launch screen of a classic session now shows the regional endpoint and the streaming server instead of staying on \"Waiting for NVIDIA\".\n\n## One poster per game across stores\n\n- In **Library** and **Store**, a game sold on several stores now shows a **single poster carrying the logos of its stores** (up to four), instead of one poster per store.\n- Stores where you already own the game come first, and the details page opens on an owned store.\n- A store you pick on the details page (← / →) is remembered for that game, in a new `stores.bin` file next to `settings.bin`, so the choice holds after OpenNOW restarts.\n- Library lists only the stores where you own the game, so only those logos appear there.\n\n## Ask before closing\n\n- Circle on a main screen now asks **Close OpenNOW?** to avoid closing the app by accident: ✕ closes, □ closes and stops asking, ○ cancels.\n- The question can be turned back on in **Settings → About → Ask before closing**.\n\n## Fixes\n\n- Settings: the \"Requested / Next stream\" card in the left sidebar no longer overlaps the Network entry.\n\n## Settings migration\n\nSettings saved by 0.4.0 load as before, with **Ask before closing** on. Files written by 0.4.1 (`settings.bin` version 9, `session.bin` version 2) are read as corrupt by older builds, so going back to 0.4.0 resets the settings to their defaults.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.1.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG."
+        "published_at": "2026-12-13T13:11:18Z",
+        "notes": "OpenNOW PS5 0.4.2 is built from `aa96f846e977ae9ed5d1765d316224016ace514c`.\n\nPublic version: **0.4.2** · PS5 content version: **00.004.002** · Title ID: **PPSA99082**.\n\n## Free-tier queue ads\n\nOn the GeForce NOW free tier, NVIDIA shows ads while you wait in line, and the queue only moves on while those ads are played. OpenNOW PS5 ignored them, so a free-tier queue counted down to position 1 and then started over, and the stream never connected (#34).\n\nOpenNOW PS5 now plays these ads (#53):\n\n- While you are in line, the launch screen shows the ad with its sound, the time left and your queue position.\n- OpenNOW tells NVIDIA when the ad starts and when it has played to the end. An ad is reported as watched only once it has really been shown; an ad that can't be downloaded or decoded is reported as failed.\n- Leaving the queue, signing out or closing OpenNOW stops the ad at once.\n- Sessions for which NVIDIA lists no ads behave exactly as before.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.2.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login and settings stay in `/download0/opennow` and load as they did in 0.4.1. Never attach `account.bin` or `session.bin` to an issue.\n\n## Logs for queue problems\n\nOver FTP, while OpenNOW is running, the log is at `/mnt/sandbox/PPSA99082_000/download0/opennow/media.log`. Lines starting with `AD` show whether an ad was downloaded, played to the end and accepted by NVIDIA.\n\n## Validation and remaining limits\n\n- Host-validation CI for this exact source commit: https://github.com/OpenCloudGaming/OpenNOW-PS5/actions/runs/49113187977\n- The native GPU package was built on a Linux build host from this exact commit and passed import auditing.\n- The MP4 reader and the decoders were checked on real H.264/AAC files (B-frames, 44.1 and 48 kHz, stereo and 5.1).\n- **Queue ads have not been tried on a PS5 with a free-tier account yet**, and this exact package has not been run on a PS5 at publication time. The ad fields come from the desktop and web clients; free-tier feedback with the `AD` lines of `media.log` is welcome on #34.\n- Ads need an MP4 (H.264/AAC) file; an ad offered only as HLS or WebM is reported as failed. The classic (native) streaming engine does not play queue ads.\n- Classic streamer limits from 0.4.1 are unchanged: HDR10 static metadata is not forwarded to the PS5 output, surround is played as stereo, and surround resume is untested."
       },
       "pins": [
+        {
+          "tag": "0.4.1",
+          "asset": "OpenNOW-PS5-0.4.1.zip",
+          "size": 28601160,
+          "sha256": "c41f9bba0cbe93626cc053e56c161e57b27de8fb746c9449fa3600a8a46e2267",
+          "content_version": "00.004.001",
+          "title_name": "OpenNOW PS5"
+        },
         {
           "tag": "0.4.0",
           "asset": "OpenNOW-PS5-0.4.0.zip",
@@ -5422,7 +5438,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 41,
+      "stars": 43,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
