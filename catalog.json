@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 82,
+      "stars": 83,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -1071,18 +1071,26 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 42,
+      "stars": 43,
       "release": {
-        "tag": "v1.4.3",
-        "asset": "PSFlyCast-v1.4.3.zip",
-        "size": 22278842,
-        "sha256": "6c276ff9210a251748960302d37cd42313dace21ec9e64607f1b3f7e858ea772",
-        "content_version": "01.003.117",
+        "tag": "v1.4.4",
+        "asset": "PSFlyCast-v1.4.4.zip",
+        "size": 22633216,
+        "sha256": "d137a610ab2cb7d7918563e4949ec1593febf0e5f829ee06bf5355427452fd10",
+        "content_version": "01.003.122",
         "title_name": "PSFlyCast",
-        "published_at": "2026-11-30T06:54:32Z",
-        "notes": "## New in v1.4.3\n\n**Added**\n\n- **Extended storage** (`/mnt/ext0`, `/mnt/ext1`: an M.2 drive, or a USB drive set as extended storage) is used as the USB drives are: its game folders at the top (flycast, dreamcast, dc, naomi, atomiswave, arcade) are in the library, and Folders and Look For My Files offer it for game folders, BIOS files, save states, covers, cheats and texture packs.\n- **What's new** (Settings > System > Updates): the last versions' notes, newest first, as Added, Changed and Fixed, scrolled with up and down (L1 and R1 a page at a time).\n- **The update screen shows every newer version's notes in full**, not only the newest's first lines, so what an update brings can be read before it is installed.\n\n**Changed**\n\n- **Flycast** is its `dev` branch at d025d7726 (29 November 2026): the full MMU emulated for the games that need it (on demand; the others are as fast as before), the SH4's multiply-and- accumulate saturation, the sound chip's DMA abort, games with a generic ID told apart by their disc's volume name, achievements and broadband adapter fixes, and Spanish.\n- **The graphics driver** frees the memory of destroyed buffers before taking more, and waits for the GPU and tries again when memory runs short (Crux2's fix): a high internal resolution, which remakes large render targets, no longer leaves memory held.\n- **The Library's focus is on the game played last** when PSFlyCast starts and when a game is left, in every view, until a button is pressed.\n- **Smaller:** the translations of Flycast's desktop screens (which the PS5 does not show) are no longer in the program, about 1 MB.\n\n**Fixed**\n\n- **A crash when a second game was started** after the first was quit: Flycast now makes the emulated machine at each game's start and ends it at its end, and the recompiler's code went to a new place for the second game while it still jumped into the first one's. The code stays in one place for the whole run, as on other systems.\n- **A crash when a game could not be loaded** after another had been played (its file gone, an archive's unpacking cancelled): the machine of the game before was ended a second time.\n- **Rewind only worked for the first game** of a run.\n- **Memory lost with each game** left while a frame waited to be drawn (8 MiB a game).\n- **An update stopped while its files were put in place** (the title closed, the power lost) left the title part old and part new, said it was up to date, and could keep it from starting: the next start now puts this version's files back.\n- **L2 could restart PSFlyCast** without being pressed again, when it was still held from a page or letter jump while a setting waited for a restart.\n- **Settings left at their defaults** for the run if reading the defaults at start failed."
+        "published_at": "2026-12-14T06:25:45Z",
+        "notes": "## New in v1.4.4\n\n**Added**\n\n- **Go back to the build before** (the update screen, Triangle): the build an update replaced is kept, checked file by file, and put back the same safe way an update is installed.\n- **Achievements as the console's trophy notifications**, with the badge, the points and the trophy sound (Settings > Achievements > Use System Trophy Notifications).\n- **The Sinden Lightgun** (from PSSwanStation; untested with a gun): read over USB by the console itself, aimed from its camera's picture with a white border round the game, in the Dreamcast, NAOMI and Atomiswave light gun games (Settings > Controls > Sinden Lightgun; off by default).\n\n**Changed**\n\n- **The graphics driver** is PSSwanStation's: PS5_Mesa main of 17 November with Crux2's driver patches, and Mesa main of 20 November with 20 later fixes (OGBox's); a failed allocation waits for the GPU without a time limit. The first games after the update compile their shaders again.\n- **mbedTLS 3.6.8** (a security release), **FFmpeg n9.0.3** and **libsmb2** of 8 December.\n- **Flycast** of 12 December: Native depth interpolation is now **Scale vertex position** (the same setting, still on by default; a game's own value kept), faster Atomiswave decryption, arcade sticks' triggers detected the same way every time.\n- **Frame generation** (PSFlyCast's own way) mixes what did not move in place, after PSGopher's still guard in OGBox: dither and fine texture that stand still no longer shimmer.\n- **The press that closes the menu** (Cross on Resume, OPTIONS, the touch pad) no longer reaches the game: a button held then counts only once it is pressed again.\n- **The boot log** has the display's waits every 10 s of a game, the memory given back after each game, and every change to a setting (general or the game's own; passwords not shown).\n\n**Fixed**\n\n- **An update stopped at the wrong moment** could leave the title without its program: each file is now replaced in one step, and the next start tells an interrupted update from a finished one by the build that installed it. A second update no longer deletes the files an earlier one could not put back.\n- **Changing the network share's user or password** while a game streamed from it could crash it.\n- **A share that did not answer in time** could have its memory card replaced by the console's; a card is now replaced through a copy put back if the share refuses.\n- **A disc chosen in the quick menu** for a game on a share is waited for, with the loading screen, and its errors are shown.\n- **The Cheats page** read past its list after another cheat file was chosen.\n- **Arranging the quick menu** moved the focus to another entry when hidden ones appeared.\n- **Leaving a cover's video** could freeze PSFlyCast; its sound took more memory the longer it played."
       },
       "pins": [
+        {
+          "tag": "v1.4.3",
+          "asset": "PSFlyCast-v1.4.3.zip",
+          "size": 22278842,
+          "sha256": "6c276ff9210a251748960302d37cd42313dace21ec9e64607f1b3f7e858ea772",
+          "content_version": "01.003.117",
+          "title_name": "PSFlyCast"
+        },
         {
           "tag": "v1.4.2",
           "asset": "PSFlyCast-v1.4.2.zip",
@@ -1114,13 +1122,6 @@
           "sha256": "70ab96b021731af85a948dcba71bc701c2883e11694c4a89dda8c3ecdf38e09c",
           "content_version": "01.003.094",
           "title_name": "PSFlyCast"
-        },
-        {
-          "tag": "v1.3.4",
-          "asset": "PSFlyCast-v1.3.4.zip",
-          "size": 21993843,
-          "sha256": "610c4f853eb1c9e8a47115acb5e653943baa2ec02cdc7f4186bd5ab5a8d4dcb0",
-          "content_version": "01.003.092"
         }
       ]
     },
@@ -1190,7 +1191,7 @@
         "psp",
         "ppsspp"
       ],
-      "stars": 57,
+      "stars": 58,
       "release": {
         "tag": "v1.000.100",
         "asset": "PPSA99131.zip",
@@ -1724,7 +1725,7 @@
         "file-manager",
         "tool"
       ],
-      "stars": 18,
+      "stars": 19,
       "release": {
         "tag": "v1.3",
         "asset": "chiral-ftp-ps5-1.3.zip",
@@ -1907,7 +1908,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 923,
+      "stars": 925,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2610,7 +2611,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 242,
+      "stars": 245,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2714,7 +2715,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1151,
+      "stars": 1154,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -4268,7 +4269,7 @@
         "zelda",
         "libultraship"
       ],
-      "stars": 37,
+      "stars": 38,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99620.zip",
@@ -5103,7 +5104,7 @@
         "addons",
         "torrent"
       ],
-      "stars": 11,
+      "stars": 12,
       "release": {
         "tag": "0.6.00",
         "asset": "PPSA74126.zip",
@@ -5177,16 +5178,24 @@
       ],
       "stars": 15,
       "release": {
-        "tag": "01.000.219",
+        "tag": "01.000.220",
         "asset": "SmartTube-PPSA98260.zip",
-        "size": 41673113,
-        "sha256": "4f1120ebc4ffeeba04dff516b36de6afc75d4109adfdb5dba93e104411959376",
-        "content_version": "01.000.219",
+        "size": 41673397,
+        "sha256": "589b3a93af657f73047974b0aff1fbf63bedc440c3b210646350dea1760c0fc1",
+        "content_version": "01.000.220",
         "title_name": "SmartTube",
-        "published_at": "2026-12-06T18:36:59Z",
-        "notes": "1.0.219: the Music tab starts from your account's listening\n\n1.0.218's rows only grew from songs played in the app, and only counted a\nsong YouTube itself marked as music, which its TV answers rarely do. So the\ntab looked unchanged. Now:\n\n- It starts from your account right away (when signed in):\n  - Listen again: songs from your YouTube watch history (anywhere you\n    watched), after the ones played here.\n  - Your mixes: the Mixes YouTube made for you on your Home.\n  - Picked for you: the songs on your Home.\n  - Because you listened to <artist>: suggestions for your top artists,\n    now counted from your watch history too.\n  - Then the Music channel's rows, as before.\n- A song is recognised by its card as well: an artist's channel (\"... -\n  Topic\", VEVO, \"Official\"), or a title like \"(Official Video)\", \"Official\n  Audio\", \"Lyrics\", \"Visualizer\", \"ft.\" / \"feat.\"."
+        "published_at": "2026-12-14T03:09:59Z",
+        "notes": "4K on the GPU path: stop running out of memory and dropping pictures\n\nbrunogm0's 4K log (kYLdMoHX8qQ, \"Conversion on GPU\" on): nearly every\npicture was dropped with \"no memory for a 3840x2160 slot (11 MB)\", only\n9-63 pictures a 10 s reached the screen, and the picture fell seconds\nbehind the sound. With the conversion on the CPU the same video played\nwith nothing missing.\n\n- A 2160p NV12 picture is 12 MB, and besides the pool the worker keeps\n  up to seven more (converted ahead and spares). The pool's 192 MB budget\n  plus those asked for ~260 MB, more than the heap had left. Hardware\n  NV12 pictures now get a 96 MB pool (5 queued at 2160p, ~80 ms ahead at\n  60 fps; 1080p and 1440p keep 12).\n- When the pool still can't grow, the queue is lowered to one less than\n  the slots in use, so the decoder holds instead of every picture past\n  it being dropped (it was lowered to exactly the slots in use, one too\n  many).\n- Software video: a decoder that refuses every packet (out of memory, as\n  the 4K 10-bit HDR format did after the heap was worn down) counted\n  \"failure 1/3\" forever because each read reset the count, and held a\n  blank picture. The count now clears only when the decoder takes a\n  packet, so the stream ends instead of hanging."
       },
       "pins": [
+        {
+          "tag": "01.000.219",
+          "asset": "SmartTube-PPSA98260.zip",
+          "size": 41673113,
+          "sha256": "4f1120ebc4ffeeba04dff516b36de6afc75d4109adfdb5dba93e104411959376",
+          "content_version": "01.000.219",
+          "title_name": "SmartTube"
+        },
         {
           "tag": "01.000.218",
           "asset": "SmartTube-PPSA98260.zip",
@@ -5217,14 +5226,6 @@
           "size": 41397964,
           "sha256": "32f5336b8d9bcf8c208e9e3800c47a440d8324632e99a73b763d9331f4352863",
           "content_version": "01.000.215",
-          "title_name": "SmartTube"
-        },
-        {
-          "tag": "01.000.214",
-          "asset": "SmartTube-PPSA98260.zip",
-          "size": 41383498,
-          "sha256": "5edfb990790a7ecb4d5e027754ecf242109670240ad1bd5802b2309572a284ce",
-          "content_version": "01.000.214",
           "title_name": "SmartTube"
         }
       ]
@@ -5328,16 +5329,24 @@
       ],
       "stars": 29,
       "release": {
-        "tag": "0.4.2",
-        "asset": "OpenNOW-PS5-0.4.2.zip",
-        "size": 28621918,
-        "sha256": "4f4e127c4e71bf814d48013c11db16e1d4d11ddef2e95b1569a681f487c5fda7",
-        "content_version": "00.004.002",
+        "tag": "0.4.5",
+        "asset": "OpenNOW-PS5-0.4.5.zip",
+        "size": 28686158,
+        "sha256": "e5e38cfc50797cd07b688a058c10c52595022cdf05803435a465abf9c1b8b5ad",
+        "content_version": "00.004.005",
         "title_name": "OpenNOW PS5",
-        "published_at": "2026-12-13T13:11:18Z",
-        "notes": "OpenNOW PS5 0.4.2 is built from `aa96f846e977ae9ed5d1765d316224016ace514c`.\n\nPublic version: **0.4.2** · PS5 content version: **00.004.002** · Title ID: **PPSA99082**.\n\n## Free-tier queue ads\n\nOn the GeForce NOW free tier, NVIDIA shows ads while you wait in line, and the queue only moves on while those ads are played. OpenNOW PS5 ignored them, so a free-tier queue counted down to position 1 and then started over, and the stream never connected (#34).\n\nOpenNOW PS5 now plays these ads (#53):\n\n- While you are in line, the launch screen shows the ad with its sound, the time left and your queue position.\n- OpenNOW tells NVIDIA when the ad starts and when it has played to the end. An ad is reported as watched only once it has really been shown; an ad that can't be downloaded or decoded is reported as failed.\n- Leaving the queue, signing out or closing OpenNOW stops the ad at once.\n- Sessions for which NVIDIA lists no ads behave exactly as before.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.2.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login and settings stay in `/download0/opennow` and load as they did in 0.4.1. Never attach `account.bin` or `session.bin` to an issue.\n\n## Logs for queue problems\n\nOver FTP, while OpenNOW is running, the log is at `/mnt/sandbox/PPSA99082_000/download0/opennow/media.log`. Lines starting with `AD` show whether an ad was downloaded, played to the end and accepted by NVIDIA.\n\n## Validation and remaining limits\n\n- Host-validation CI for this exact source commit: https://github.com/OpenCloudGaming/OpenNOW-PS5/actions/runs/49113187977\n- The native GPU package was built on a Linux build host from this exact commit and passed import auditing.\n- The MP4 reader and the decoders were checked on real H.264/AAC files (B-frames, 44.1 and 48 kHz, stereo and 5.1).\n- **Queue ads have not been tried on a PS5 with a free-tier account yet**, and this exact package has not been run on a PS5 at publication time. The ad fields come from the desktop and web clients; free-tier feedback with the `AD` lines of `media.log` is welcome on #34.\n- Ads need an MP4 (H.264/AAC) file; an ad offered only as HLS or WebM is reported as failed. The classic (native) streaming engine does not play queue ads.\n- Classic streamer limits from 0.4.1 are unchanged: HDR10 static metadata is not forwarded to the PS5 output, surround is played as stereo, and surround resume is untested."
+        "published_at": "2026-12-14T12:10:17Z",
+        "notes": "OpenNOW PS5 0.4.5 is built from `f155ad1d11ba6f558202548b4c2301ce1d9e4b18`.\n\nPublic version: **0.4.5** · PS5 content version: **00.004.005** · Title ID: **PPSA99082**.\n\n## 5.1 and 7.1 audio (experimental)\n\nSurround was turned off in 00.002.046. It is back, and it now also works in classic sessions:\n\n- **Settings > Display & audio > Audio channels** offers Auto, **Stereo** (still the default), 5.1 and 7.1. Auto picks the widest layout the PS5's audio port accepted at startup. Options saves, Square reverts.\n- **Classic sessions** now open the audio output with the requested channel count (before this they always opened in stereo), and ask GeForce NOW for that channel count too.\n- **Speaker test**, on the same page: Cross plays a burst on each channel in turn and shows which side it should come from. TV speakers mix the channels down, so left channels should come from the left and right channels from the right.\n- **Diagnostics:** during a classic stream, the launcher overlay shows a level line for each channel. `classic-stream.log` records what was asked of NVIDIA, the audio lines of the RTSP answer (credentials redacted) and the per-channel levels.\n- **Stereo fallback:** if the eight-channel audio port can't open, surround is now mixed down to stereo. Before, the session had no sound in that case.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.5.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login and settings stay in `/download0/opennow` and load as they did in 0.4.4. The audio setting stays on Stereo until you change it. Never attach `account.bin` or `session.bin` to an issue.\n\n## Validation and remaining limits\n\n- **What was checked:**\n  - Host tests cover surround decoding and channel routing, the stereo mix-down of 5.1 and 7.1, the speaker test settings UI, and the classic request.\n  - The package was built for PS5 from this exact commit and passed import auditing.\n- **On a PS5:** a build of this feature from before review played a classic 5.1 session on an LG TV, with no decoding errors. NVIDIA sent 6-channel Opus, and every channel, LFE included, carried its own level. This exact package has not been run on a PS5 at publication time.\n- **Not yet verified:**\n  - left/right placement by ear;\n  - 7.1, including the side/back channel order on the PS5 port (this needs a 7.1 receiver);\n  - surround in WebRTC sessions.\n- NVIDIA can still send stereo. The app then plays stereo and records that in the log."
       },
       "pins": [
+        {
+          "tag": "0.4.2",
+          "asset": "OpenNOW-PS5-0.4.2.zip",
+          "size": 28621918,
+          "sha256": "4f4e127c4e71bf814d48013c11db16e1d4d11ddef2e95b1569a681f487c5fda7",
+          "content_version": "00.004.002",
+          "title_name": "OpenNOW PS5"
+        },
         {
           "tag": "0.4.1",
           "asset": "OpenNOW-PS5-0.4.1.zip",
@@ -5368,14 +5377,6 @@
           "size": 28483663,
           "sha256": "9556c13f489e1cb30c931a9183863f874abc9b6696af38b4862daa1f0758ce80",
           "content_version": "00.003.003",
-          "title_name": "OpenNOW PS5 - Prototype"
-        },
-        {
-          "tag": "0.3.0",
-          "asset": "OpenNOW-PS5-0.3.0.zip",
-          "size": 28378998,
-          "sha256": "027ad6f1cf77fa605927b9523e755505d7a64b0b89b1c7b14b949ac0dc0040c2",
-          "content_version": "00.003.000",
           "title_name": "OpenNOW PS5 - Prototype"
         }
       ]
@@ -5808,7 +5809,7 @@
         "library",
         "box-art"
       ],
-      "stars": 51,
+      "stars": 52,
       "release": {
         "tag": "01.201.000",
         "asset": "PPSA99062.zip",
@@ -6022,7 +6023,7 @@
         "themes",
         "home-screen"
       ],
-      "stars": 22,
+      "stars": 23,
       "release": {
         "tag": "01.000.043",
         "asset": "PPSA90210.zip",
@@ -6228,7 +6229,7 @@
         "saves",
         "sync"
       ],
-      "stars": 140,
+      "stars": 141,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
@@ -6300,7 +6301,7 @@
         "startup-tune",
         "payloads"
       ],
-      "stars": 6,
+      "stars": 7,
       "release": {
         "tag": "v00.006.000",
         "asset": "PPSA69426.zip",
