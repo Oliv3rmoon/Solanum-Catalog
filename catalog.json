@@ -620,16 +620,24 @@
       ],
       "stars": 2,
       "release": {
-        "tag": "01.000.110",
-        "asset": "Mediathek-PPSA66120-01.000.110.zip",
-        "size": 32701558,
-        "sha256": "3816663d8dfe0d9c93ca636c468c765924cb40b297a731953bbf7ae4fc441c32",
-        "content_version": "01.000.110",
+        "tag": "01.000.120",
+        "asset": "Mediathek-PPSA66120-01.000.120.zip",
+        "size": 32856717,
+        "sha256": "61a25fd9e55b2a7dbad4a4534914fe21739ebf2cbaf3f806418e65b45b12aad4",
+        "content_version": "01.000.120",
         "title_name": "Mediathek",
-        "published_at": "2026-11-20T11:58:07Z",
-        "notes": "## Mediathek 1.1.0 (`01.000.110`)\n\nA Netflix-style library and player for your movies and series on the PS5. Put your films in a `movies` folder and your series in `tvshows` on the internal drive, a USB stick or extended storage; Mediathek finds them, shows a billboard and shelves with their posters, fetches covers and descriptions from TMDB, and plays them. English and German.\n\n### What's new in 1.1.0\n\n- **AV1 films play**, HDR10 and HLG included. They are decoded on the CPU by dav1d, as in VLC's PS5 port (the console's video decoder is not known to take AV1), and shown like every other film: tone-mapped on an SDR TV, sent as HDR10 to an HDR one. A 1080p HDR film plays and seeks smoothly; whether 4K keeps up on the console's CPU is not checked yet.\n- **A larger details page:** a bigger cover and a taller column of text, so a film's description has room for about nine lines instead of five. On a series' page the episode's and the season's descriptions share the room better.\n- **The year from TMDB:** a film or series whose file or folder name gives no year takes TMDB's (the release, or the first air date), and each season's heading shows the year it aired (\"SEASON 2 · 2016\"). A year in the name still wins.\n- **L1 in the player** starts the film or episode again from the beginning (L2 still jumps back a minute). Pressed twice within a second in a series, it plays the episode before.\n\n### Features\n\n- **Home:** a billboard for the focused title, tinted by its colours, and one shelf at a time: Continue Watching, Recently Added, collections, one per genre, decades, All Movies and All Series.\n- **Movies and Series:** an eight-column grid, sortable by title, newest or year (R3), with search (Triangle). Series with seasons and episodes, and the next episode in the player.\n- **Details:** length, formats, score, genres and languages (sound and subtitles, also guessed from file names and subtitle text); L1/R1 step between titles.\n- **Player:** scrubber, seeking (hold left/right to seek faster), pause, audio-track and subtitle switching (the film's own and `.srt` files), a stream info panel. It remembers where you stopped; 92% counts as watched. H.264 and HEVC on the hardware decoder, AV1 through dav1d, HDR10 output on an HDR TV, tone mapping on an SDR one, surround sound.\n- **Settings:** Appearance, Playback, General, Library and About, saved as you change them.\n- **Automatic covers:** with a free TMDB key, posters, wallpapers and descriptions are fetched for titles that lack them. Pictures you put beside a film always win.\n\n### Good to know\n\n- Needs a PS5 that runs homebrew, with a loader that starts apps from `/data/homebrew` and an ELF loader on `127.0.0.1:9021`. Without it the app starts but finds nothing."
+        "published_at": "2026-12-15T09:07:41Z",
+        "notes": "## Mediathek 1.2.0 (`01.000.120`)\n\nA Netflix-style library and player for your movies and series on the PS5. Put your films in a `movies` folder and your series in `tvshows` on the internal drive, a USB stick, extended storage or now a NAS; Mediathek finds them, shows a billboard and shelves with their posters, fetches covers and descriptions from TMDB, and plays them. English and German.\n\n### What's new in 1.2.0\n\n- **Network shares.** Films and series on a NAS or a computer play straight from it over SMB. *Add network share* in Settings > Library asks for the server (its IP address), the share and folder, the user and the password, tries the share before adding it, and says why when it cannot (nothing answers, the password is refused, no such share or folder). Each share has the Automatic, Movies or Series choice of a folder; posters and `.srt` files beside the films come along. A NAS that is off leaves its films out until it answers again. Up to four shares.\n- **Skip intro and recap** for series. While an episode's opening titles or its recap play, a *Skip intro* or *Skip recap* button shows at the bottom right and Cross jumps past them; the *Up next* card appears when the end credits start. The times come from [TheIntroDB](https://theintrodb.org). *Skip intros* in Settings > Playback: Button, Automatically or Off.\n- **A launch intro:** the *MEDIATHEK* wordmark assembles in the middle of a dark screen, the welcome chime lands as it locks, and the word flies up into the top bar while Home comes in beneath it, with one of five slogans under it. Any button skips it.\n- **A softer click** when moving between the shelves on Home and switching tabs with L1 and R1.\n\n### Features\n\n- **Home:** a billboard for the focused title, tinted by its colours, and one shelf at a time: Continue Watching, Recently Added, collections, one per genre, decades, All Movies and All Series.\n- **Movies and Series:** an eight-column grid, sortable by title, newest or year (R3), with search (Triangle). Series with seasons and episodes, the next episode in the player, and skip intro and recap.\n- **Details:** length, formats, score, genres and languages (sound and subtitles, also guessed from file names and subtitle text); L1/R1 step between titles.\n- **Player:** scrubber, seeking (hold left/right to seek faster), pause, audio-track and subtitle switching (the film's own and `.srt` files), a stream info panel. It remembers where you stopped; 92% counts as watched. H.264 and HEVC on the hardware decoder, AV1 through dav1d, HDR10 output on an HDR TV, tone mapping on an SDR one, surround sound.\n- **Library:** the internal drive, USB, extended storage, extra folders of your choice and SMB network shares."
       },
       "pins": [
+        {
+          "tag": "01.000.110",
+          "asset": "Mediathek-PPSA66120-01.000.110.zip",
+          "size": 32701558,
+          "sha256": "3816663d8dfe0d9c93ca636c468c765924cb40b297a731953bbf7ae4fc441c32",
+          "content_version": "01.000.110",
+          "title_name": "Mediathek"
+        },
         {
           "tag": "01.000.100",
           "asset": "Mediathek-PPSA66120-01.000.100.zip",
@@ -660,14 +668,6 @@
           "size": 31995579,
           "sha256": "d3d7de3a51a62bc2b73f7ec7dba5588f17e56b98d7062e86f95e685a58cd55d4",
           "content_version": "01.000.070",
-          "title_name": "Mediathek"
-        },
-        {
-          "tag": "01.000.064",
-          "asset": "Mediathek-PPSA66120-01.000.064.zip",
-          "size": 31964554,
-          "sha256": "175b4807acecee6f9113f6c0261ed39495f060a19693ba49342d17c29ce05770",
-          "content_version": "01.000.064",
           "title_name": "Mediathek"
         }
       ]
@@ -836,7 +836,7 @@
         "video",
         "streaming"
       ],
-      "stars": 15,
+      "stars": 16,
       "release": {
         "tag": "v1.6.0.8",
         "asset": "wiliwili-PS5-v1.6.0.8.zip",
@@ -1144,7 +1144,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 265,
+      "stars": 266,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1474,7 +1474,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 566,
+      "stars": 570,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1908,7 +1908,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 925,
+      "stars": 926,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2026,7 +2026,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 225,
+      "stars": 226,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2420,7 +2420,7 @@
         "arcade",
         "fbneo"
       ],
-      "stars": 21,
+      "stars": 22,
       "release": {
         "tag": "v2.5",
         "asset": "FBNeoPS5-v2.5-PPSA99924.zip",
@@ -2611,7 +2611,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 245,
+      "stars": 248,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2715,7 +2715,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1154,
+      "stars": 1155,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2818,7 +2818,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1742,
+      "stars": 1746,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2891,7 +2891,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 475,
+      "stars": 477,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -6229,7 +6229,7 @@
         "saves",
         "sync"
       ],
-      "stars": 141,
+      "stars": 142,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
