@@ -836,7 +836,7 @@
         "video",
         "streaming"
       ],
-      "stars": 15,
+      "stars": 16,
       "release": {
         "tag": "v1.6.0.8",
         "asset": "wiliwili-PS5-v1.6.0.8.zip",
@@ -1071,18 +1071,26 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 43,
+      "stars": 44,
       "release": {
-        "tag": "v1.4.4",
-        "asset": "PSFlyCast-v1.4.4.zip",
-        "size": 22633216,
-        "sha256": "d137a610ab2cb7d7918563e4949ec1593febf0e5f829ee06bf5355427452fd10",
-        "content_version": "01.003.122",
+        "tag": "v1.4.5",
+        "asset": "PSFlyCast-v1.4.5.zip",
+        "size": 22727543,
+        "sha256": "4f05d6535e110646fd947c7b4ecb9416543cff44f768f66bc9c5198a3602ebac",
+        "content_version": "01.003.131",
         "title_name": "PSFlyCast",
-        "published_at": "2026-12-14T06:25:45Z",
-        "notes": "## New in v1.4.4\n\n**Added**\n\n- **Go back to the build before** (the update screen, Triangle): the build an update replaced is kept, checked file by file, and put back the same safe way an update is installed.\n- **Achievements as the console's trophy notifications**, with the badge, the points and the trophy sound (Settings > Achievements > Use System Trophy Notifications).\n- **The Sinden Lightgun** (from PSSwanStation; untested with a gun): read over USB by the console itself, aimed from its camera's picture with a white border round the game, in the Dreamcast, NAOMI and Atomiswave light gun games (Settings > Controls > Sinden Lightgun; off by default).\n\n**Changed**\n\n- **The graphics driver** is PSSwanStation's: PS5_Mesa main of 17 November with Crux2's driver patches, and Mesa main of 20 November with 20 later fixes (OGBox's); a failed allocation waits for the GPU without a time limit. The first games after the update compile their shaders again.\n- **mbedTLS 3.6.8** (a security release), **FFmpeg n9.0.3** and **libsmb2** of 8 December.\n- **Flycast** of 12 December: Native depth interpolation is now **Scale vertex position** (the same setting, still on by default; a game's own value kept), faster Atomiswave decryption, arcade sticks' triggers detected the same way every time.\n- **Frame generation** (PSFlyCast's own way) mixes what did not move in place, after PSGopher's still guard in OGBox: dither and fine texture that stand still no longer shimmer.\n- **The press that closes the menu** (Cross on Resume, OPTIONS, the touch pad) no longer reaches the game: a button held then counts only once it is pressed again.\n- **The boot log** has the display's waits every 10 s of a game, the memory given back after each game, and every change to a setting (general or the game's own; passwords not shown).\n\n**Fixed**\n\n- **An update stopped at the wrong moment** could leave the title without its program: each file is now replaced in one step, and the next start tells an interrupted update from a finished one by the build that installed it. A second update no longer deletes the files an earlier one could not put back.\n- **Changing the network share's user or password** while a game streamed from it could crash it.\n- **A share that did not answer in time** could have its memory card replaced by the console's; a card is now replaced through a copy put back if the share refuses.\n- **A disc chosen in the quick menu** for a game on a share is waited for, with the loading screen, and its errors are shown.\n- **The Cheats page** read past its list after another cheat file was chosen.\n- **Arranging the quick menu** moved the focus to another entry when hidden ones appeared.\n- **Leaving a cover's video** could freeze PSFlyCast; its sound took more memory the longer it played."
+        "published_at": "2026-12-16T09:01:09Z",
+        "notes": "## New in v1.4.5\n\n**Added**\n\n- **Your own Action Replay and GameShark codes**: Add an Action Replay or GameShark code on the quick menu's Cheats page takes a code typed on the console's keyboard (encrypted ones too) and a name. The codes are kept for the game and come after whichever cheat file it uses, so choosing another file or updating from GameHacking.org keeps them; game details list them too.\n- **Cheats from GameHacking.org** (after Crux2's; Dreamcast discs): Download cheats from GameHacking.org on a game's Cheats page finds the game's page by its name, checks it against the disc's version, regions and product number (a choice when two fit), makes its Action Replay codes cheats and saves them as a cheat file chosen for the game; Update reads it again, and a file you changed is kept. The codes that are not cheats are counted on one row that lists them with why.\n\n**Changed**\n\n- **Cheats pages**: the cheats are in name order, a code of several parts is one switch, and game details and the quick menu have the same hints, rows and texts; game details list the codes that are not cheats and say how many cheats are on. Cheats can be downloaded from a game's details too, before the game has run once.\n- **Game options** is one name everywhere. On the game's page they also list the controller's options, show the focused one's description, page with L2 and R2, and **All back to the Settings** asks for Cross twice.\n- **Library**: faster when a game is chosen (its video closed without waiting, the cheat files ranked once, a picture that cannot be read tried again after 5 seconds, not every frame); Home names the game page Details.\n- **Achievements**: hardcore mode is always off (it is not offered); save states, cheats and rewind stay at hand.\n- **libsmb2** of 14 December: a receive buffer is no longer freed twice, and one skipped reply no longer drops the replies after it.\n- **Flycast** of 13 December: the sound processor's recompiler sets the carry of a reverse subtraction as the hardware does.\n- **Texture DMA** releases the pages of the textures it overwrites at once (after Deadcast); interface texts are cut to their width in one pass (after Crux2).\n\n**Fixed**\n\n- **Changing VSync** in the settings no longer closes the title.\n- **Cheats downloaded from GameHacking.org** are listed on the game's Cheats page in its details (they could only be turned on in game); an update of a game's chosen cheat file keeps the cheats that were on.\n- **Game details**: a disc with the generic product number T0000 asks to be started once before its own options and cheats are set.\n- **Update cheats from GameHacking.org** is offered for a game on a network share after a download.\n\nYour settings, saves and games are kept when this version is installed over an earlier one."
       },
       "pins": [
+        {
+          "tag": "v1.4.4",
+          "asset": "PSFlyCast-v1.4.4.zip",
+          "size": 22633216,
+          "sha256": "d137a610ab2cb7d7918563e4949ec1593febf0e5f829ee06bf5355427452fd10",
+          "content_version": "01.003.122",
+          "title_name": "PSFlyCast"
+        },
         {
           "tag": "v1.4.3",
           "asset": "PSFlyCast-v1.4.3.zip",
@@ -1113,14 +1121,6 @@
           "size": 22242232,
           "sha256": "4b5a65dca95bfc6636da49507734538e740f8e0357acb661b83b1b90a7a77323",
           "content_version": "01.003.103",
-          "title_name": "PSFlyCast"
-        },
-        {
-          "tag": "v1.3.5",
-          "asset": "PSFlyCast-v1.3.5.zip",
-          "size": 21969724,
-          "sha256": "70ab96b021731af85a948dcba71bc701c2883e11694c4a89dda8c3ecdf38e09c",
-          "content_version": "01.003.094",
           "title_name": "PSFlyCast"
         }
       ]
@@ -1474,7 +1474,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 570,
+      "stars": 571,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1696,7 +1696,7 @@
         "fps",
         "engine-port"
       ],
-      "stars": 5,
+      "stars": 6,
       "release": {
         "tag": "v1.4.0",
         "asset": "Quake3-PS5-v1.4.0.zip",
@@ -2716,7 +2716,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1159,
+      "stars": 1160,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2819,7 +2819,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1746,
+      "stars": 1747,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -3926,7 +3926,7 @@
         "pokemmo",
         "java"
       ],
-      "stars": 7,
+      "stars": 8,
       "release": {
         "tag": "v1.0.7",
         "asset": "PPSA98001.zip",
@@ -6230,7 +6230,7 @@
         "saves",
         "sync"
       ],
-      "stars": 143,
+      "stars": 145,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
