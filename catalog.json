@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 83,
+      "stars": 84,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -836,7 +836,7 @@
         "video",
         "streaming"
       ],
-      "stars": 16,
+      "stars": 15,
       "release": {
         "tag": "v1.6.0.8",
         "asset": "wiliwili-PS5-v1.6.0.8.zip",
@@ -970,7 +970,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 107,
+      "stars": 108,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1001,16 +1001,24 @@
       ],
       "stars": 31,
       "release": {
-        "tag": "v1.0.27",
-        "asset": "Crux2-v1.0.27.zip",
-        "size": 49289959,
-        "sha256": "33abb073435a345446156821fb75320b699ef2f083316935c6fb1c998a2d9150",
-        "content_version": "01.027.000",
+        "tag": "v1.0.28",
+        "asset": "Crux2-v1.0.28.zip",
+        "size": 49328370,
+        "sha256": "f12f4d246470b4d35ac3399dac3416fc5486a7d09813d196060ce8e71baa5f36",
+        "content_version": "01.028.000",
         "title_name": "Crux2",
-        "published_at": "2026-12-13T07:36:16Z",
-        "notes": "# Crux2 v1.0.27\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nTextures can be redrawn sharper on the GPU, save states from older versions load again, and two rounds of bug fixing went through the whole code. Crux2 is also built on a newer PCSX2.\n\n## Added\n- **Texture Upscaling** (Settings > Picture > Graphics; off by default): the game's textures are redrawn at 2x, 4x or 6x their size on the GPU by RTE (Runtime Texture Enhancement) and shown in their place, as a texture pack's are.\n  - Filters: Edge-Keeping (the default), FSR 1, FSR 1 + Sharpening, FSRCNN and Real-ESRGAN.\n  - Real-ESRGAN and FSRCNN show Edge-Keeping's image first and redraw each texture in the background.\n  - **Keep Improved Textures** (with Real-ESRGAN, off by default): redrawn textures are saved and loaded at the game's next start, so they are sharp from the start.\n- **Load Older Save States** (Settings > Games and saves > Save states, on): save states made by v1.0.8 to v1.0.25 are converted as they load instead of being refused.\n- **Graphics DMA Batching** (Settings > Emulation, 4096 cycles by default): the game's graphics data is sent in batches instead of one small packet at a time.\n- **Disc seek speed** and **Disc read speed** (Settings > Emulation; 1x by default): shorter loading from disc images.\n- **Depth Feedback Mode** (Settings > Picture > Graphics, More; Auto by default, as in PCSX2).\n- The boot log records every Picture setting you change.\n\n## Changed\n- Built on PCSX2 master of 2026-12-10 (`cf68d51`). Its fixes include:\n  - SPU2's key-on and key-off;\n  - the disc drive's rotation speeds;\n  - the Vulkan renderer's draw transfers.\n- The EE recompiler's code is shorter, with the same results (from LWTS-Dev's pcsx2-performance). Settings > Emulation > Advanced > Lean EE Code turns it off.\n- The profile-guided optimisation profile was made again on the new sources.\n- paraLLEl-GS is at its newest commit (`e687f14`); the payload SDK fork is at `88d6e41`.\n- Crux2's save states keep PCSX2's own layout. States made by v1.0.26 still load.\n\n## Fixed\n- Japanese, Chinese and Korean letters in game names and texts were drawn as boxes.\n- An automatic backup could keep a memory card half written, if the game wrote to it during the copy.\n- A backup being restored could replace memory cards while a game started.\n- A memory card or the share list is no longer deleted before its new copy is in place.\n- Exiting Crux2 left the console's sandbox two references short each time; after many exits this could bring the console down.\n- About 120 other bugs from two rounds of reading the whole code, among them:"
+        "published_at": "2026-12-15T20:34:28Z",
+        "notes": "# Crux2 v1.0.28\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nMany more texture packs can be downloaded on the console, cheats come from GameHacking.org too, and Crux2 is built on a newer PCSX2 with a round of fixes to its recompilers.\n\n## Added\n- **More Texture Packs** (Settings > Games and saves > Texture packs; on by default): the packs of the PS2 texture pack catalog that the Internet Archive collection does not have are offered too, with their creators.\n  - Free packs on the Internet Archive, MEGA, MediaFire and Google Drive are downloaded and unpacked like the collection's.\n  - Packs elsewhere, paid packs and packs with a password are not shown.\n- **Cheats from GameHacking.org** (Settings > Games and saves > Cheats; on by default): a game's \"Download cheats for this game\" also fetches that game's codes from GameHacking.org, matched by its serial, and says each step as it goes. One game at a time.\n- **Delete Cheats** (a game's Cheats page): take out one cheat, or delete a whole cheat file.\n- **Wait Loop Detection With Shifts** (Settings > Emulation > Advanced; on by default; Everything level): wait loops that shift a value are skipped to the next event too (from LWTS-Dev's pcsx2-performance).\n- **Complete Frames Without Deinterlacing** (Settings > Picture > Graphics, below Deinterlacing; on by default; Automatic deinterlacing only): a game that draws its whole picture every field but sends it interlaced is shown as drawn (from LWTS-Dev's pcsx2-performance).\n\n## Changed\n- Built on PCSX2 master of 2026-12-15 (`1c58e78`). Its fixes include:\n  - the EE, VU and IOP recompilers (register allocation, clamping, delay slots, DIV's quotient);\n  - the interpreters (FPU accumulator clamping, square roots in single precision, VU register masks);\n  - unknown opcodes are logged instead of stopping the game.\n- The profile-guided optimisation profile was made again on the new PCSX2 (four games played) and merged with the last one.\n- Save states are unchanged: states from v1.0.26 and v1.0.27 load as they are.\n- A texture pack whose DDS textures have no mipmaps is used as it is; the message about it goes to the log only.\n\n## Fixed\n- Texture packs compressed with LZMA or LZMA2 (most 7z packs, some ZIP), bzip2 or zstd are unpacked (\"LZMA codec missing\"). .tar, .tar.gz, .tar.xz, .tar.bz2 and .tar.zst packs are read too.\n- The texture pack manager no longer shows a game's packs as installed when only another pack of the game, or an empty dump folder, is there. Packs downloaded before this version read \"not installed: another pack of this game is\"."
       },
       "pins": [
+        {
+          "tag": "v1.0.27",
+          "asset": "Crux2-v1.0.27.zip",
+          "size": 49289959,
+          "sha256": "33abb073435a345446156821fb75320b699ef2f083316935c6fb1c998a2d9150",
+          "content_version": "01.027.000",
+          "title_name": "Crux2"
+        },
         {
           "tag": "v1.0.26",
           "asset": "Crux2-v1.0.26.zip",
@@ -1041,14 +1049,6 @@
           "size": 39113320,
           "sha256": "ef2bf8832624ddd45f5a0570f996f10188540307ca50edd1be08e65662a5310a",
           "content_version": "01.023.000",
-          "title_name": "Crux2"
-        },
-        {
-          "tag": "v1.0.22",
-          "asset": "Crux2-v1.0.22.zip",
-          "size": 38927589,
-          "sha256": "501283ce83748daf42423417e78d3f806eea55176f24c0ff1611a895e93b1759",
-          "content_version": "01.022.000",
           "title_name": "Crux2"
         }
       ]
@@ -1725,7 +1725,7 @@
         "file-manager",
         "tool"
       ],
-      "stars": 19,
+      "stars": 21,
       "release": {
         "tag": "v1.3",
         "asset": "chiral-ftp-ps5-1.3.zip",
@@ -1957,16 +1957,24 @@
       ],
       "stars": 42,
       "release": {
-        "tag": "build30",
-        "asset": "PSSwanStation-PS5-PPSA99248-build30.zip",
-        "size": 38250758,
-        "sha256": "ac7fc4213fc127a338992a2455be17269e43bd612a3aab3a0498aad972ad370c",
-        "content_version": "01.030.000",
+        "tag": "build31",
+        "asset": "PSSwanStation-PS5-PPSA99248-build31.zip",
+        "size": 38326265,
+        "sha256": "210798fbb6a496ba7b713e6c450581ff2e72d9acd43affe044333be8be4bcdb2",
+        "content_version": "01.031.000",
         "title_name": "PSSwanStation",
-        "published_at": "2026-12-13T13:59:47Z",
-        "notes": "# PSSwanStation build 30\n\n## New in build 30\n\n### Added\n\n- **Trophy notifications for RetroAchievements**: an unlock is the console's own trophy notification, with the achievement's badge and the trophy sound, and a mastered game the platinum trophy's (Settings, Network, RetroAchievements, Use System Trophy Notifications; on at first). Through libSceNotification, or a small payload sent to the payload loader when the title may not use it; without either, the title's own notice as before. Notifications still waiting when PSSwanStation closes are shown at once. From Crux2 (Crux2 by Press5elect).\n- **Go back to the build before**: an update keeps the build it replaces (unless the drive would be left with less than 256 MB free), and Triangle on the Update page (\"Go back to build N\") checks it and puts it back (after OGBox's, OGBox by Press5elect). A kept copy that is not whole, or does not belong to the build running, is not offered.\n- **Skip this build**: Square on the Update page stops a build being offered; a newer one is offered again.\n- **MDEC Deblocking** (Settings, Graphics, Movies; off at first): the faint grid of 8x8 squares in coarsely coded movies smoothed, with Strength (Low, Medium, High), Adaptive (follows the movie's own quantizer) and Chroma-Aware.\n- **Sinden Lightgun status** (Settings, Controllers, Lightgun): the gun's state, its camera's pictures and what it sees, the screen found, the aim and the buttons held, and Calibrate.\n\n### Changed\n\n- **The graphics driver** takes Mesa main of 20 November 2026 and 20 later upstream fixes, as OGBox carries them; the boot log gives the time the display's open and its 119.88 Hz mode took.\n- **Frame generation**: a still, dithered picture no longer shimmers (the still guard, from OGBox). Real movement is drawn as before.\n- **Secure downloads** use mbedTLS 3.6.8, its security release (among its fixes, a server can no longer have part of the TLS handshake skipped).\n- **FFmpeg 9.0.3** (themes' videos, the Sinden Lightgun's camera) and **glslang 16.7.0** (shader presets from a USB drive), their newest releases.\n- **NFS shares**: libnfs of 10 December 2026: an empty file handle from the server refused, an absolute link followed from the share's root, a path too long for one request walked in parts.\n- **Sinden Lightgun**: the pump is the GunCon's reload (a shot off the screen), and the keys a and c are the GunCon's A, b and d its B, as Sinden's setup sends them.\n- **The boot log** names every settings change, its value and whether it is the general value or the game's own, and every ten seconds of a game says where the display's images were waited for and why.\n- **Log Mode and Data Location** are named \"(Restart)\", as they take effect at the next start."
+        "published_at": "2026-12-15T19:06:56Z",
+        "notes": "# PSSwanStation build 31\n\n## New in build 31\n\n### Added\n\n- **Cheats from GameHacking.org** (from Crux2, Crux2 by Press5elect): \"Download cheats for this game\" at the end of a game's cheats finds the disc's release in the site's PlayStation list (by its serial, then its revision; by its exact title only where the list names no serial and the region has one release), sends the game page's own export form with the format it offers for RetroArch, and keeps the site's file as it is, in `cheats/<serial>.gamehacking.cht`. Its codes are listed with the rest: values to fill in are chosen with Left and Right, and codes this emulator does not run are listed greyed. Nothing is downloaded without the player's word; a game the site has nothing for is not asked again for a week (asked again, it says why it had nothing: no codes, or no release that is this disc's), and a Cloudflare check is said plainly. A few seconds go by between the site's pages (it is someone's server), and the line says each step. Where the codes came from (the game page, the release, its serials and CRC32, the format) is kept in `data/cache/gamehacking/<serial>.source` and shown with the line; the boot log's `cheats: gamehacking.org:` lines say each step and why one failed.\n- **Update and delete GameHacking.org's cheats**: \"Update cheats for this game\", and Settings, Network, \"Bring GameHacking.org's cheats up to date\" for every game downloaded before, replace a file only when the new download is whole and written; a file changed by hand is then kept beside it, each change under its own name (`.edited`, `.edited.2` ...), and a game brought up to date while it runs is listed with its new codes when its cheats are next shown. \"Delete GameHacking.org's cheats\" removes them.\n- **`tools/make-libretro-cheats.py`**: `--gamehacking` adds downloaded GameHacking.org files to the libretro database's zip (not done for a release), `--fetch-gamehacking` downloads them for the serials named; the zip is the same for the same files, and one serial's two releases' entries of the same name are told apart.\n\n### Changed\n\n- **The game database** (descriptions, and the serials of discs found by name) is made from the libretro database of 13 December 2026: six more discs, and the details of four corrected.\n- **The libretro cheats** come from the same database: one game's file has a new code.\n- **`PRIVACY.md`, `README.txt` and the manual** say what is sent to GameHacking.org and when: the game's title to find it in the site's list, then the game's page and its codes' export (the page's own form, with the disc's serial as the file's name) and the cookies the site sets, only when a download or an update is chosen.\n- **The repository's README** is rewritten (by Press5elect)."
       },
       "pins": [
+        {
+          "tag": "build30",
+          "asset": "PSSwanStation-PS5-PPSA99248-build30.zip",
+          "size": 38250758,
+          "sha256": "ac7fc4213fc127a338992a2455be17269e43bd612a3aab3a0498aad972ad370c",
+          "content_version": "01.030.000",
+          "title_name": "PSSwanStation"
+        },
         {
           "tag": "build29",
           "asset": "PSSwanStation-PS5-PPSA99248-build29.zip",
@@ -1998,13 +2006,6 @@
           "sha256": "f625f9af19abdbfb99e3135c81e7e6aa509cc8c9607b857e0e158fbe3ffba9bf",
           "content_version": "01.026.000",
           "title_name": "PSSwanStation"
-        },
-        {
-          "tag": "build25",
-          "asset": "PSSwanStation-PS5-PPSA99248-build25.zip",
-          "size": 37187277,
-          "sha256": "9d48802af24b29b956f919ebc2e9b684e2f1890ded11aa6ed32926442a59a99d",
-          "content_version": "01.025.000"
         }
       ]
     },
@@ -2568,7 +2569,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 424,
+      "stars": 426,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2611,7 +2612,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 248,
+      "stars": 251,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2715,7 +2716,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1155,
+      "stars": 1159,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2891,7 +2892,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 477,
+      "stars": 476,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3982,7 +3983,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 66,
+      "stars": 67,
       "release": {
         "tag": "01.000.316",
         "asset": "PPSA99874.zip",
@@ -5104,7 +5105,7 @@
         "addons",
         "torrent"
       ],
-      "stars": 12,
+      "stars": 13,
       "release": {
         "tag": "0.6.00",
         "asset": "PPSA74126.zip",
@@ -5327,7 +5328,7 @@
         "geforce-now",
         "cloud-gaming"
       ],
-      "stars": 29,
+      "stars": 31,
       "release": {
         "tag": "0.4.5",
         "asset": "OpenNOW-PS5-0.4.5.zip",
@@ -5439,7 +5440,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 43,
+      "stars": 45,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -5582,7 +5583,7 @@
         "home-screen",
         "emulators"
       ],
-      "stars": 29,
+      "stars": 30,
       "release": {
         "tag": "00.001.006",
         "asset": "PPSA99930.zip",
@@ -6127,7 +6128,7 @@
         "stable-diffusion",
         "images"
       ],
-      "stars": 20,
+      "stars": 22,
       "release": {
         "tag": "v1.12.1",
         "asset": "PPSA99576.zip",
@@ -6229,7 +6230,7 @@
         "saves",
         "sync"
       ],
-      "stars": 142,
+      "stars": 143,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
