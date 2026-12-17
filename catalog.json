@@ -1414,7 +1414,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 431,
+      "stars": 429,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1908,7 +1908,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 930,
+      "stars": 933,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2612,7 +2612,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 251,
+      "stars": 252,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2716,7 +2716,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1160,
+      "stars": 1161,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2819,7 +2819,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1747,
+      "stars": 1746,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -4270,7 +4270,7 @@
         "zelda",
         "libultraship"
       ],
-      "stars": 38,
+      "stars": 39,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99620.zip",
@@ -5440,7 +5440,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 45,
+      "stars": 46,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -5583,7 +5583,7 @@
         "home-screen",
         "emulators"
       ],
-      "stars": 30,
+      "stars": 31,
       "release": {
         "tag": "00.001.006",
         "asset": "PPSA99930.zip",
@@ -6230,7 +6230,7 @@
         "saves",
         "sync"
       ],
-      "stars": 145,
+      "stars": 146,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
