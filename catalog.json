@@ -1474,7 +1474,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 571,
+      "stars": 573,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1869,7 +1869,7 @@
         "llm",
         "chat"
       ],
-      "stars": 73,
+      "stars": 74,
       "release": {
         "tag": "01.007.000",
         "asset": "PPSA99004.zip",
@@ -1908,7 +1908,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 928,
+      "stars": 930,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2612,7 +2612,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 250,
+      "stars": 251,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2716,7 +2716,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1159,
+      "stars": 1160,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -4780,7 +4780,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 73,
+      "stars": 74,
       "release": {
         "tag": "v0.14.0",
         "asset": "EVOPlayer-v0.14.0-PPSA99039.zip",
