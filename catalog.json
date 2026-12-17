@@ -999,7 +999,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 31,
+      "stars": 32,
       "release": {
         "tag": "v1.0.28",
         "asset": "Crux2-v1.0.28.zip",
@@ -1071,7 +1071,7 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 44,
+      "stars": 45,
       "release": {
         "tag": "v1.4.5",
         "asset": "PSFlyCast-v1.4.5.zip",
@@ -1908,7 +1908,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 926,
+      "stars": 928,
       "release": {
         "tag": "v0.11.0",
         "asset": "ps5lm-app-v0.11.0.zip",
@@ -2612,7 +2612,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 251,
+      "stars": 250,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2716,7 +2716,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1160,
+      "stars": 1159,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -3983,7 +3983,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 67,
+      "stars": 68,
       "release": {
         "tag": "01.000.316",
         "asset": "PPSA99874.zip",
