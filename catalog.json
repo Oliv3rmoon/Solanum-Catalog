@@ -620,16 +620,24 @@
       ],
       "stars": 2,
       "release": {
-        "tag": "01.000.120",
-        "asset": "Mediathek-PPSA66120-01.000.120.zip",
-        "size": 32856717,
-        "sha256": "61a25fd9e55b2a7dbad4a4534914fe21739ebf2cbaf3f806418e65b45b12aad4",
-        "content_version": "01.000.120",
+        "tag": "01.000.130",
+        "asset": "Mediathek-PPSA66120-01.000.130.zip",
+        "size": 32911324,
+        "sha256": "27de3e441c3ced9d4795316e747a7f1f6d22a2bdca3b16d8cbb22fd18370c64c",
+        "content_version": "01.000.130",
         "title_name": "Mediathek",
-        "published_at": "2026-12-15T09:07:41Z",
-        "notes": "## Mediathek 1.2.0 (`01.000.120`)\n\nA Netflix-style library and player for your movies and series on the PS5. Put your films in a `movies` folder and your series in `tvshows` on the internal drive, a USB stick, extended storage or now a NAS; Mediathek finds them, shows a billboard and shelves with their posters, fetches covers and descriptions from TMDB, and plays them. English and German.\n\n### What's new in 1.2.0\n\n- **Network shares.** Films and series on a NAS or a computer play straight from it over SMB. *Add network share* in Settings > Library asks for the server (its IP address), the share and folder, the user and the password, tries the share before adding it, and says why when it cannot (nothing answers, the password is refused, no such share or folder). Each share has the Automatic, Movies or Series choice of a folder; posters and `.srt` files beside the films come along. A NAS that is off leaves its films out until it answers again. Up to four shares.\n- **Skip intro and recap** for series. While an episode's opening titles or its recap play, a *Skip intro* or *Skip recap* button shows at the bottom right and Cross jumps past them; the *Up next* card appears when the end credits start. The times come from [TheIntroDB](https://theintrodb.org). *Skip intros* in Settings > Playback: Button, Automatically or Off.\n- **A launch intro:** the *MEDIATHEK* wordmark assembles in the middle of a dark screen, the welcome chime lands as it locks, and the word flies up into the top bar while Home comes in beneath it, with one of five slogans under it. Any button skips it.\n- **A softer click** when moving between the shelves on Home and switching tabs with L1 and R1.\n\n### Features\n\n- **Home:** a billboard for the focused title, tinted by its colours, and one shelf at a time: Continue Watching, Recently Added, collections, one per genre, decades, All Movies and All Series.\n- **Movies and Series:** an eight-column grid, sortable by title, newest or year (R3), with search (Triangle). Series with seasons and episodes, the next episode in the player, and skip intro and recap.\n- **Details:** length, formats, score, genres and languages (sound and subtitles, also guessed from file names and subtitle text); L1/R1 step between titles.\n- **Player:** scrubber, seeking (hold left/right to seek faster), pause, audio-track and subtitle switching (the film's own and `.srt` files), a stream info panel. It remembers where you stopped; 92% counts as watched. H.264 and HEVC on the hardware decoder, AV1 through dav1d, HDR10 output on an HDR TV, tone mapping on an SDR one, surround sound.\n- **Library:** the internal drive, USB, extended storage, extra folders of your choice and SMB network shares."
+        "published_at": "2026-12-18T08:08:45Z",
+        "notes": "## Mediathek 1.3.0 (`01.000.130`)\n\nA Netflix-style library and player for your movies and series on the PS5. Put your films in a `movies` folder and your series in `tvshows` on the internal drive, a USB stick (now also one formatted as NTFS), extended storage or a NAS; Mediathek finds them, shows a billboard and shelves with their posters, fetches covers and descriptions from TMDB, and plays them. English and German.\n\n### What's new in 1.3.0\n\n- **NTFS drives.** A USB drive formatted as NTFS, which the PS5 does not mount, is read by the app itself: its `movies`, `TVShows` and other folders are found as on any drive, with their pictures and subtitles, and the films play and seek from it. Nothing is ever written to the drive. A film from it says *NTFS drive* on its details page. A second small helper (`mt-disk.elf`) passes the drive's bytes to the app, read-only; the NTFS reader follows EVO Player's.\n- **Fixed: TrueHD films** (5.1 or 7.1) no longer stay on the loading spinner.\n- **Fixed: a share or extra folder holding `Movies` and `TVShows`** now works as on a drive: the folders inside `Movies` are the collections, instead of one collection named \"Movies\".\n- **Leaving the player** with Circle makes the same soft, short click as the tabs, a little lower, instead of the second-long swell.\n\n### Features\n\n- **Home:** a billboard for the focused title, tinted by its colours, and one shelf at a time: Continue Watching, Recently Added, collections, one per genre, decades, All Movies and All Series.\n- **Movies and Series:** an eight-column grid, sortable by title, newest or year (R3), with search (Triangle). Series with seasons and episodes, the next episode in the player, and skip intro and recap.\n- **Details:** length, formats, score, genres and languages (sound and subtitles, also guessed from file names and subtitle text); L1/R1 step between titles.\n- **Player:** scrubber, seeking (hold left/right to seek faster), pause, audio-track and subtitle switching (the film's own and `.srt` files), a stream info panel. It remembers where you stopped; 92% counts as watched. H.264 and HEVC on the hardware decoder, AV1 through dav1d, HDR10 output on an HDR TV, tone mapping on an SDR one, surround sound.\n- **Library:** the internal drive, USB (exFAT, FAT32 and NTFS), extended storage, extra folders of your choice and SMB network shares.\n- **Settings:** Appearance, Playback, General, Library and About, saved as you change them.\n- **Automatic covers:** with a free TMDB key, posters, wallpapers and descriptions are fetched for titles that lack them. Pictures you put beside a film always win.\n\n### Good to know"
       },
       "pins": [
+        {
+          "tag": "01.000.120",
+          "asset": "Mediathek-PPSA66120-01.000.120.zip",
+          "size": 32856717,
+          "sha256": "61a25fd9e55b2a7dbad4a4534914fe21739ebf2cbaf3f806418e65b45b12aad4",
+          "content_version": "01.000.120",
+          "title_name": "Mediathek"
+        },
         {
           "tag": "01.000.110",
           "asset": "Mediathek-PPSA66120-01.000.110.zip",
@@ -660,14 +668,6 @@
           "size": 31999745,
           "sha256": "d0e9620a4c50b38cf9273a467bc8fe6dfe20643bc14da6d70f8bcd5979158c1a",
           "content_version": "01.000.080",
-          "title_name": "Mediathek"
-        },
-        {
-          "tag": "01.000.070",
-          "asset": "Mediathek-PPSA66120-01.000.070.zip",
-          "size": 31995579,
-          "sha256": "d3d7de3a51a62bc2b73f7ec7dba5588f17e56b98d7062e86f95e685a58cd55d4",
-          "content_version": "01.000.070",
           "title_name": "Mediathek"
         }
       ]
@@ -1725,7 +1725,7 @@
         "file-manager",
         "tool"
       ],
-      "stars": 21,
+      "stars": 22,
       "release": {
         "tag": "v1.3",
         "asset": "chiral-ftp-ps5-1.3.zip",
@@ -1910,16 +1910,24 @@
       ],
       "stars": 933,
       "release": {
-        "tag": "v0.11.0",
-        "asset": "ps5lm-app-v0.11.0.zip",
-        "size": 36461656,
-        "sha256": "5421748f70080d212dfe99cfedb6bee3bc465eaea7883588497574490df5b42b",
-        "content_version": "01.011.000",
+        "tag": "v0.12.0",
+        "asset": "ps5lm-app-v0.12.0.zip",
+        "size": 38399058,
+        "sha256": "c6e512fed9ae8a00dc89bef0e922d456f0f2b48a376720676890d155a12dd64b",
+        "content_version": "01.012.000",
         "title_name": "PS5LM",
-        "published_at": "2026-11-02T15:40:14Z",
-        "notes": "One zip again: every PS5LM can be a fleet worker, and a PC's GPU can join a fleet too. Models get more memory and, with sliding-window attention, far longer contexts; codex works with Qwen models; a console serving a model no longer falls into rest mode; and a debug report, the app's own storage and an OnionHEN fix for consoles where the app could not start.\n\n**Install:** unzip `ps5lm-app-v0.11.0.zip` and copy the `PPSA99575` folder to `/data/homebrew` over FTP; ShadowMountPlus puts PS5LM on the home screen. To update, copy it over the old folder; settings and models in `/data/PS5LM` stay. Needs a jailbroken PS5 on firmware 7.00 to 13.60 with kstuff-lite, etaHEN and ShadowMountPlus ([README](https://github.com/cobanov/PS5LM#try-it)). On OnionHEN, add `PPSA99575` to `app_jailbreak.exact_title_ids` in `/data/OnionHEN/config.ini`.\n\n### Added\n- **A PC's GPU as a fleet worker.** Build the host with `PS5LM_FLEET_GPU=metal`, `cuda` or `vulkan` and start `ggml-rpc-server -d MTL0` (`CUDA0`, `Vulkan0`) as one more node. Run with a console: a PS5 and a Mac's GPU, and a PS5 and an RTX 3090 over CUDA and over Vulkan (blocks 0–19 on the PS5, the rest and the output on the 3090). [docs/FLEET.md](https://github.com/cobanov/PS5LM/blob/main/docs/FLEET.md).\n- **Settings > Debug report**: one file to attach to an issue, with the app's version, system software, storage, models and their plans, downloads, settings and the end of both logs, with keys and tokens taken out.\n- **The app's own storage** when the HEN keeps `/data` closed: the app used to stop there with no log. It now keeps its files in `/download0/PS5LM`, asks on the screen, and says how to open full storage (#16, #23, #24).\n- **Bonsai 2 27B** in Suggested (PrismML's ternary Qwen 3.8, 7.1 GiB) with its own preset: a 64k context and about 17 tokens a second on a console.\n- **Longest context** goes to 192k and 256k.\n- The TV's request feed shows OpenAI Responses requests, what codex sends.\n\n### Changed\n- **The fleet worker is part of the app**: no separate fleet zip. PS5LM stays the normal app unless `/data/PS5LM/fleet-worker.txt` asks for a worker.\n- **More memory for models**: the app's pool is 12.0 GiB, up from 11.44, so the planner has 11.6 GiB for a model instead of 11.0.\n- llama.cpp moves to b11827, 219 commits on, with ggml-vulkan's fixes for GPU-visible host memory and concurrent first device init.\n- Every line in `app.log` starts with the console's time (#40), and llama.cpp's own messages reach `app.log`.\n\n### Fixed"
+        "published_at": "2026-12-18T13:03:53Z",
+        "notes": "PS5LM 0.12.0 adds USB keyboard, mouse and HDMI-CEC remote input on the console. It also expands Fleet support, changes how the app budgets memory, and reuses matching system and tool prompts across conversations.\n\n**Validation** — The [release build](https://github.com/cobanov/PS5LM/actions/runs/50295969057) passed cross-compilation, static package checks and build attestation verification. Installation, upgrades and model inference on a physical PS5 have not been tested for this build. Back up your settings before upgrading. The [previous release](https://github.com/cobanov/PS5LM/releases/tag/v0.11.0) remains available.\n\n### Install or update\n\nDownload `ps5lm-app-v0.12.0.zip` and its `.sha256` file. Run `sha256sum -c ps5lm-app-v0.12.0.zip.sha256` from the download folder. Extract the ZIP and copy the `PPSA99575` folder into `/data/homebrew`. To upgrade, replace the old application folder. Keep your models, settings and downloads in `/data/PS5LM`.\n\nSome FTP clients reset permissions. If the app stops at launch, check that `eboot.bin` and `sce_module/libc.prx` inside the title folder both have mode 755. See [the installation guide](https://github.com/cobanov/PS5LM/tree/v0.12.0#try-it) for console requirements and [#169](https://github.com/cobanov/PS5LM/issues/169) for the field report.\n\nThe title ID stays `PPSA99575`. The console version is `01.012.000`. [ProsperoStore](https://prosperostore.net/app/PPSA99575/) tracks the app separately. Check the version on its page before installing.\n\n### Highlights\n\n- Use a USB keyboard or mouse, or a supported TV remote, on the dashboard. On PS5 Pro the title requests a larger memory budget.\n- The model planner accounts for split files and model-specific memory, allows asymmetric q8_0/q4_0 KV cache types and recalculates Market plans. See [#163](https://github.com/cobanov/PS5LM/pull/163).\n- The server can reuse matching system and tool prefixes after a restart. The bundled FTP server groups writes into 4 MiB blocks. See [#159](https://github.com/cobanov/PS5LM/pull/159) and [#133](https://github.com/cobanov/PS5LM/pull/133).\n- Experimental Fleet now supports more single-file models, manual splits and worker controls. [Fleet setup and limitations](https://github.com/cobanov/PS5LM/blob/v0.12.0/docs/FLEET.md).\n- Fixes address File tools startup, projector selection, download verification and Qwen prompt reuse.\n\n[Full changelog](https://github.com/cobanov/PS5LM/blob/v0.12.0/CHANGELOG.md) · [Source](https://github.com/cobanov/PS5LM)\n\nSHA256 for the ZIP is `c6e512fed9ae8a00dc89bef0e922d456f0f2b48a376720676890d155a12dd64b`."
       },
       "pins": [
+        {
+          "tag": "v0.11.0",
+          "asset": "ps5lm-app-v0.11.0.zip",
+          "size": 36461656,
+          "sha256": "5421748f70080d212dfe99cfedb6bee3bc465eaea7883588497574490df5b42b",
+          "content_version": "01.011.000",
+          "title_name": "PS5LM"
+        },
         {
           "tag": "v0.10.0",
           "asset": "ps5lm-app-v0.10.0.zip",
@@ -2569,7 +2577,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 426,
+      "stars": 427,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2716,7 +2724,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1161,
+      "stars": 1163,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -5330,16 +5338,24 @@
       ],
       "stars": 31,
       "release": {
-        "tag": "0.4.5",
-        "asset": "OpenNOW-PS5-0.4.5.zip",
-        "size": 28686158,
-        "sha256": "e5e38cfc50797cd07b688a058c10c52595022cdf05803435a465abf9c1b8b5ad",
-        "content_version": "00.004.005",
+        "tag": "0.4.6",
+        "asset": "OpenNOW-PS5-0.4.6.zip",
+        "size": 28699374,
+        "sha256": "cbbbf3f64e3eb6c2d292c6d04014c250b12def2aa6e07b926ce12d1a8b65b44f",
+        "content_version": "00.004.006",
         "title_name": "OpenNOW PS5",
-        "published_at": "2026-12-14T12:10:17Z",
-        "notes": "OpenNOW PS5 0.4.5 is built from `f155ad1d11ba6f558202548b4c2301ce1d9e4b18`.\n\nPublic version: **0.4.5** · PS5 content version: **00.004.005** · Title ID: **PPSA99082**.\n\n## 5.1 and 7.1 audio (experimental)\n\nSurround was turned off in 00.002.046. It is back, and it now also works in classic sessions:\n\n- **Settings > Display & audio > Audio channels** offers Auto, **Stereo** (still the default), 5.1 and 7.1. Auto picks the widest layout the PS5's audio port accepted at startup. Options saves, Square reverts.\n- **Classic sessions** now open the audio output with the requested channel count (before this they always opened in stereo), and ask GeForce NOW for that channel count too.\n- **Speaker test**, on the same page: Cross plays a burst on each channel in turn and shows which side it should come from. TV speakers mix the channels down, so left channels should come from the left and right channels from the right.\n- **Diagnostics:** during a classic stream, the launcher overlay shows a level line for each channel. `classic-stream.log` records what was asked of NVIDIA, the audio lines of the RTSP answer (credentials redacted) and the per-channel levels.\n- **Stereo fallback:** if the eight-channel audio port can't open, surround is now mixed down to stereo. Before, the session had no sound in that case.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.5.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login and settings stay in `/download0/opennow` and load as they did in 0.4.4. The audio setting stays on Stereo until you change it. Never attach `account.bin` or `session.bin` to an issue.\n\n## Validation and remaining limits\n\n- **What was checked:**\n  - Host tests cover surround decoding and channel routing, the stereo mix-down of 5.1 and 7.1, the speaker test settings UI, and the classic request.\n  - The package was built for PS5 from this exact commit and passed import auditing.\n- **On a PS5:** a build of this feature from before review played a classic 5.1 session on an LG TV, with no decoding errors. NVIDIA sent 6-channel Opus, and every channel, LFE included, carried its own level. This exact package has not been run on a PS5 at publication time.\n- **Not yet verified:**\n  - left/right placement by ear;\n  - 7.1, including the side/back channel order on the PS5 port (this needs a 7.1 receiver);\n  - surround in WebRTC sessions.\n- NVIDIA can still send stereo. The app then plays stereo and records that in the log."
+        "published_at": "2026-12-18T12:24:46Z",
+        "notes": "OpenNOW PS5 0.4.6 is built from `ebaea1e867fdba121c8604fc1d0425cb6470d870`.\n\nPublic version: **0.4.6** · PS5 content version: **00.004.006** · Title ID: **PPSA99082**.\n\n## Send a report from the console\n\nWhen a launch fails, a stream ends, or a cloud session can't be stopped, the failure screen now offers **△ Send a report**. No GitHub or other account is needed.\n\n- **What is sent:** OpenNOW version, console firmware, GeForce NOW plan, the engine and stream settings, the message on screen, and the end of OpenNOW's logs. Tokens, cookies, credentials and long identifiers are removed on the console before sending, and again on the server. `account.bin` and `session.bin` are never sent.\n- **Follow-up:** the console shows a code (`OPN-XXXXXX`) and keeps a private key for each report. Once per run, after sign-in, it checks its reports, and the home screen shows once when one is fixed (for example \"fixed in OpenNOW 0.4.7\") or has a reply. Restart the app to check again.\n- **Retention:** reports are kept for 30 days on the OpenNOW report server (`reports.testvps.xyz`).\n\n## Other changes\n\n- The **End session** button on the \"session still running\" screen was white text on white. It is now readable.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.6.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login and settings stay in `/download0/opennow` and load as they did in 0.4.5. Sent reports are remembered in `reports.bin` next to them. Never attach `account.bin` or `session.bin` to an issue.\n\n## Validation and remaining limits\n\n- **What was checked:**\n  - Host tests cover log scrubbing, report bodies, status replies and the saved report list. Server tests cover the API, rate limits, scrubbing and admin access.\n  - A report sent from a host build to the live server was stored with its logs scrubbed.\n  - The package was built for PS5 from this exact commit and passed import auditing.\n- **Not yet verified:** this package has not been run on a PS5 at publication time, so sending a report from the console and the home-screen notice are untested on hardware.\n\nWhen reporting a regression, give the build version, PS5 firmware, loader, streaming engine and steps to reproduce, or use △ Send a report from the failure screen."
       },
       "pins": [
+        {
+          "tag": "0.4.5",
+          "asset": "OpenNOW-PS5-0.4.5.zip",
+          "size": 28686158,
+          "sha256": "e5e38cfc50797cd07b688a058c10c52595022cdf05803435a465abf9c1b8b5ad",
+          "content_version": "00.004.005",
+          "title_name": "OpenNOW PS5"
+        },
         {
           "tag": "0.4.2",
           "asset": "OpenNOW-PS5-0.4.2.zip",
@@ -5370,14 +5386,6 @@
           "size": 28487131,
           "sha256": "7c647f872c907157577216e017b75f46a03092514d992fba6728153251814187",
           "content_version": "00.003.005",
-          "title_name": "OpenNOW PS5 - Prototype"
-        },
-        {
-          "tag": "0.3.3",
-          "asset": "OpenNOW-PS5-0.3.3.zip",
-          "size": 28483663,
-          "sha256": "9556c13f489e1cb30c931a9183863f874abc9b6696af38b4862daa1f0758ce80",
-          "content_version": "00.003.003",
           "title_name": "OpenNOW PS5 - Prototype"
         }
       ]
