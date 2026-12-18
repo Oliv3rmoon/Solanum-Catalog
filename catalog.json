@@ -970,7 +970,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 108,
+      "stars": 109,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -2161,7 +2161,7 @@
         "screenshots",
         "capture"
       ],
-      "stars": 36,
+      "stars": 37,
       "release": {
         "tag": "1.0",
         "asset": "PPSA99773.zip",
@@ -3336,15 +3336,25 @@
       ],
       "stars": 8,
       "release": {
-        "tag": "v0.9.5",
-        "asset": "EternalDarkness-PS5-0.9.5.zip",
-        "size": 56127239,
-        "sha256": "b467dbd86b2a53223f5c4e209d4025371aa911bfaf37985a9a783310aafcb465",
-        "content_version": "01.004.000",
+        "tag": "v0.10.0",
+        "asset": "EternalDarkness-PS5-0.10.0.zip",
+        "size": 146274979,
+        "sha256": "cd8d1884fd415d61567dafe3c37bf590fdff72d154ab4acceceac926c46f5b4d",
+        "content_version": "01.005.000",
         "title_name": "Eternal Darkness",
-        "published_at": "2026-10-19T23:29:25Z",
-        "notes": "**Eternal Darkness: Sanity's Requiem** on the PlayStation 5 (homebrew, title `PPSA99314`) at 4K and up to 120 frames a second, built from [Eternal Darkness Recomp](https://github.com/griches/EternalDarknessRecomp) 0.9.5.\n\n> **European disc only** (`GEDP01`). The USA disc is not supported. You need your own disc image (`.iso` or `.gcm`): the game's program, graphics, sound and music come from it.\n\n### What's new in 0.9.5\n- **Fixed:** glow showed through the black bars in cutscenes (a glowing ghost could be seen through them) and lifted HUD text over bright spots; glow and HDR highlights now stay off the bars, the HUD and fades\n\n### New in 0.9.4\n- **HDR** (HDR10) on an HDR TV: lamps, flames, magick and the brightest highlights go past white while the rest keeps the game's own look. On by default (*Options > Display > HDR*)\n  - *Calibrate HDR*, just below it: three steps for your TV (the brightest it shows, how bright the picture is, how deep the blacks are)\n- **Photo mode**: in game, hold **Create** to pause and frame the shot with a free camera\n  - Left stick moves, right stick looks, L1/R1 go down and up, L2/R2 zoom, R3 resets (hold it and look to tilt), **Options** takes the photo\n  - The face buttons, L3 and the d-pad switch HDR, glow, HD textures, shadows, ambient occlusion, the resolution and the ratio for the shot only\n  - Photos are saved as PNGs in `/data/homebrew/PPSA99314/Eternal Darkness Photos/`\n- **Ambient occlusion** (Off / Soft / Strong, *Options > Graphics*): soft shading where walls, floors and furniture meet\n- **Glow** (Off / Soft / Strong, *Options > Graphics*) round lamps, flames, magick and glowing surfaces\n- **Options** is one spread now: Display, Sound, Graphics, Controls and Game side by side\n- The European disc starts in 60 Hz without asking\n- Movies and menus show at a comfortable white in HDR\n- In first person, the aiming arms no longer cut into the view\n- The shader cache is retaken for this version, so the first start builds fewer pipelines\n\n### Updating from 0.9.4 or earlier\nCopy the new `PPSA99314` folder over the old one. Your saves, settings, disc and textures stay as they are.\n\n### Install\n1. Download `EternalDarkness-PS5-0.9.5.zip` below and unzip it: a `PPSA99314` folder.\n2. Copy that folder to the console as `/data/homebrew/PPSA99314/` over FTP (include `sce_sys/icon0.png` in the first upload, or ShadowMountPlus won't register it).\n3. Put your European disc image in `/data/homebrew/PPSA99314/dump/` (any name).\n4. Start **Eternal Darkness** from the home screen (restart ShadowMountPlus if it doesn't appear). The first start reads the game from your disc.\n\nNeeds a PS5 that runs homebrew (etaHEN or similar) with ShadowMountPlus and an FTP server.\n\n### Also in this version"
-      }
+        "published_at": "2026-12-18T21:42:01Z",
+        "notes": "**Eternal Darkness: Sanity's Requiem** on the PlayStation 5 (homebrew, title `PPSA99314`) at 4K and up to 120 frames a second, built from [Eternal Darkness Recomp](https://github.com/griches/EternalDarknessRecomp) 0.10.0.\n\n> **All four discs**: European (`GEDP01`), USA (`GEDE01`), Japanese (`GEDJ01`) and Korean (`GEDW01`). You need your own disc image (`.iso` or `.gcm`): the game's program, graphics, sound and music come from it.\n\n### What's new in 0.10.0\n- **The USA, Japanese and Korean discs** now work alongside the European one. The title holds a game for each disc, with its own saves. Put more than one disc in `dump/`: the launcher lists them, and **Play** starts that disc's game.\n- **DualSense speaker:** door knocks, characters' muttering and the voice on the lobby phone come from the controller's speaker.\n- **The light bar** takes the colour of the spell being cast.\n- **Insanity effects made for the PS5** (no spoilers). They only stand in for effects the game had already rolled, below half sanity.\n- The game's \"controller not found\" banner names the DualSense.\n- **Debug menu** (L2+R2+L3+R3): Invincible, Sanity full or empty, Infinite magick and stamina, Unlimited ammo, One-hit kills, Spawn enemy, Light around you, the game's own debug views and its insanity effects on demand.\n- **Texture filtering** (Options > Graphics): Off, 2x, 4x, 8x or 16x.\n- Widescreen movies and scenes fill the screen.\n- **Invert first-person look** (Options > Controls).\n- The fast-forward prompt only appears when you press something, then fades.\n- No HDR highlights or glow where fast-forward is offered.\n- Japanese disc: the Tome's controls and map pages and the brightness screen show the DualSense's buttons.\n- **Fixed:** after loading a save, the Tome photo now lines up with the room as it fades.\n\n### Updating\nCopy the new `PPSA99314` folder over the old one on the console (`/data/homebrew/PPSA99314/`): your saves, settings, disc and textures stay."
+      },
+      "pins": [
+        {
+          "tag": "v0.9.5",
+          "asset": "EternalDarkness-PS5-0.9.5.zip",
+          "size": 56127239,
+          "sha256": "b467dbd86b2a53223f5c4e209d4025371aa911bfaf37985a9a783310aafcb465",
+          "content_version": "01.004.000",
+          "title_name": "Eternal Darkness"
+        }
+      ]
     },
     {
       "id": "fftarecomp",
@@ -3603,7 +3613,7 @@
         "xbox",
         "fps"
       ],
-      "stars": 103,
+      "stars": 104,
       "release": {
         "tag": "build-144",
         "asset": "halo-ps5-release.zip",
@@ -5448,7 +5458,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 46,
+      "stars": 47,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
