@@ -474,7 +474,7 @@
         "emby",
         "video"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
         "tag": "1.3.6",
         "asset": "Emby5-1.3.6.zip",
@@ -2612,7 +2612,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 252,
+      "stars": 253,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2892,7 +2892,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 476,
+      "stars": 477,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -5470,7 +5470,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 65,
+      "stars": 66,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
