@@ -2620,7 +2620,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 253,
+      "stars": 254,
       "release": {
         "tag": "v2.6.1",
         "asset": "PPSA11018.zip",
@@ -2827,7 +2827,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1746,
+      "stars": 1747,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -4001,7 +4001,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 68,
+      "stars": 69,
       "release": {
         "tag": "01.000.316",
         "asset": "PPSA99874.zip",
@@ -4800,16 +4800,24 @@
       ],
       "stars": 74,
       "release": {
-        "tag": "v0.14.0",
-        "asset": "EVOPlayer-v0.14.0-PPSA99039.zip",
-        "size": 29319618,
-        "sha256": "f826dddb0af6403d48f934758ffd250d871efae1a7efa3a84101a75eda41d478",
-        "content_version": "01.014.000",
+        "tag": "v0.14.5",
+        "asset": "EVOPlayer-v0.14.5-PPSA99039.zip",
+        "size": 29458371,
+        "sha256": "581ba3aab68582160b929f40ef8f1259d0893c0793bb98dc8fa8e5fb1a3aae80",
+        "content_version": "01.014.050",
         "title_name": "EVO Player",
-        "published_at": "2026-12-10T15:50:42Z",
-        "notes": "![](https://img.shields.io/badge/Release-v0.14.0-blueviolet?style=flat-square) ![](https://img.shields.io/badge/PS5%20Hardware-Verified-0070d1?style=flat-square&logo=playstation&logoColor=white) ![](https://img.shields.io/badge/Firmware-13.60%20and%20below-blue?style=flat-square)\n\n**Plex is back, subtitles from the web, Auto play next and a Live action upscaler.** Plex works again after sign-in and finds your server on your home network. Download subtitles for your own files from SubDL or OpenSubtitles in the subtitle picker. The next file in a folder can play by itself, a new AI upscaler is tuned for films and TV, and opening a file no longer freezes the screen.\n\nDownload **`PPSA99039.ffpfsc`** and deploy it with ShadowMountPlus, or the folder-title **`.zip`**, then launch EVO from the Games row. Or install it straight from the console with **[ProsperoStore](https://github.com/blackbearreloaded/ProsperoStore)**. Runs on any jailbroken PS5 on firmware 13.60 and below. PS5 Pro owners can use the `-pro` package for the larger memory mode.\n\nQuestions, bugs or ideas? Join the **[EVO Player Discord](https://discord.gg/RRnsMu8db)**.\n\n### ![](https://img.shields.io/badge/PLEX-e5a00d?style=flat-square) Plex\n\n- ![](https://img.shields.io/badge/FIXED-4caf50?style=flat-square) **Plex works after sign-in again (#222).** EVO tries every address Plex gives for your server (home network first, then plain `http://` on the home network, then remote, then relay) and keeps the first that answers. Home servers with Remote Access off, or a router that blocks `plex.direct`, now work. Posters, Direct Play and the stop position sent back to Plex all work over the home address.\n- ![](https://img.shields.io/badge/FIXED-4caf50?style=flat-square) **Quotes in Plex titles** show as quotes, not `&#34;`.\n- ![](https://img.shields.io/badge/IMPROVED-ff8c00?style=flat-square) **Plex is back in Providers.** Sign in with a code at plex.tv/link. Guide: [Set up a local Plex server](https://github.com/sainsaji/EVO-PLAYER-PS5/wiki/Local-Plex-Server).\n\n### ![](https://img.shields.io/badge/SUBTITLES-00897b?style=flat-square) Subtitles\n\n- ![](https://img.shields.io/badge/NEW-007acc?style=flat-square) **Download subtitles from the web (#290)** for your own files, from the subtitle picker: SubDL, and OpenSubtitles with your own key. They are saved next to the movie, load by themselves next time, and each language gets its own row. Holding R2 deletes only subtitles EVO downloaded.\n- ![](https://img.shields.io/badge/FIXED-4caf50?style=flat-square) **Down on a file with picture subtitles no longer freezes or closes EVO (#266).** Thanks @Andrea17982.\n\n### ![](https://img.shields.io/badge/PLAYBACK-e91e63?style=flat-square) Playback & upscaling"
+        "published_at": "2026-12-19T05:26:09Z",
+        "notes": "![](https://img.shields.io/badge/Release-v0.14.5-blueviolet?style=flat-square) ![](https://img.shields.io/badge/PS5%20Hardware-Verified-0070d1?style=flat-square&logo=playstation&logoColor=white) ![](https://img.shields.io/badge/Firmware-13.60%20and%20below-blue?style=flat-square)\n\n**One build for every PS5, an installable .pkg, the PS5 Media Remote and YouTube casting fixed.** The same package now runs on a base PS5 and a PS5 Pro. EVO also ships as a `.pkg` that Software Update keeps current. The PS5 Media Remote drives EVO without a controller, Recordings shows your own PS5 captures, and casting from the YouTube app on a phone works again.\n\nDownload **`PPSA99039.ffpfsc`** and deploy it with ShadowMountPlus, the **`.pkg`** for a package installer, or the folder-title **`.zip`**, then launch EVO from the Games row. Or install it straight from the console with **[ProsperoStore](https://github.com/blackbearreloaded/ProsperoStore)**. Runs on any jailbroken PS5 on firmware 13.60 and below.\n\nQuestions, bugs or ideas? Join the **[EVO Player Discord](https://discord.gg/RRnsMu8db)**.\n\n### ![](https://img.shields.io/badge/INSTALL-5c6bc0?style=flat-square) Install & update\n\n- ![](https://img.shields.io/badge/NEW-007acc?style=flat-square) **One build for PS5 and PS5 Pro (#143).** Every package asks for the Pro memory mode. A PS5 Pro gives EVO about 1.2 GiB more memory. A base PS5 on firmware 13.60 grants the same request too, so the old `-pro` package is no longer needed. It is still published under its old name so older EVO builds on a Pro find the update. Base PS5 test by @jet2230.\n- ![](https://img.shields.io/badge/NEW-007acc?style=flat-square) **EVO as an installable `.pkg`.** Releases now include a package for a package installer, beside the `.ffpfsc` image and the `.zip`.\n- ![](https://img.shields.io/badge/NEW-007acc?style=flat-square) **Software Update updates a `.pkg` install too.** EVO downloads and checks the release package, closes, and hands it to the console's installer, which swaps EVO in place and keeps your settings.\n\n### ![](https://img.shields.io/badge/CONTROL-00838f?style=flat-square) Remotes & casting\n\n- ![](https://img.shields.io/badge/NEW-007acc?style=flat-square) **PS5 Media Remote (#348):** move around EVO and control playback without a DualSense.\n- ![](https://img.shields.io/badge/IMPROVED-ff8c00?style=flat-square) **Phone remote Lite layout:** a swipe pad, buttons that repeat while held, what EVO is showing when nothing plays, a text box when EVO asks for text, and a clear reconnecting state.\n- ![](https://img.shields.io/badge/FIXED-4caf50?style=flat-square) **Casting from the YouTube app works again (#355).** YouTube changed how a TV pairs with a phone in December 2026, so phones could find EVO but not cast to it."
       },
       "pins": [
+        {
+          "tag": "v0.14.0",
+          "asset": "EVOPlayer-v0.14.0-PPSA99039.zip",
+          "size": 29319618,
+          "sha256": "f826dddb0af6403d48f934758ffd250d871efae1a7efa3a84101a75eda41d478",
+          "content_version": "01.014.000",
+          "title_name": "EVO Player"
+        },
         {
           "tag": "v0.13.7",
           "asset": "EVOPlayer-v0.13.7-PPSA99039.zip",
