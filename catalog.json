@@ -836,7 +836,7 @@
         "video",
         "streaming"
       ],
-      "stars": 16,
+      "stars": 17,
       "release": {
         "tag": "v1.6.0.8",
         "asset": "wiliwili-PS5-v1.6.0.8.zip",
@@ -2827,7 +2827,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1747,
+      "stars": 1748,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -3334,7 +3334,7 @@
         "gamecube",
         "horror"
       ],
-      "stars": 8,
+      "stars": 9,
       "release": {
         "tag": "v0.10.0",
         "asset": "EternalDarkness-PS5-0.10.0.zip",
@@ -5354,7 +5354,7 @@
         "geforce-now",
         "cloud-gaming"
       ],
-      "stars": 31,
+      "stars": 32,
       "release": {
         "tag": "0.4.6",
         "asset": "OpenNOW-PS5-0.4.6.zip",
