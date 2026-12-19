@@ -1908,7 +1908,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 933,
+      "stars": 935,
       "release": {
         "tag": "v0.12.0",
         "asset": "ps5lm-app-v0.12.0.zip",
@@ -2577,7 +2577,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 427,
+      "stars": 428,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2724,7 +2724,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1163,
+      "stars": 1164,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2827,7 +2827,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1748,
+      "stars": 1747,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2900,7 +2900,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 477,
+      "stars": 478,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -5356,16 +5356,24 @@
       ],
       "stars": 32,
       "release": {
-        "tag": "0.4.6",
-        "asset": "OpenNOW-PS5-0.4.6.zip",
-        "size": 28699374,
-        "sha256": "cbbbf3f64e3eb6c2d292c6d04014c250b12def2aa6e07b926ce12d1a8b65b44f",
-        "content_version": "00.004.006",
+        "tag": "0.4.7",
+        "asset": "OpenNOW-PS5-0.4.7.zip",
+        "size": 28700652,
+        "sha256": "743f0e27f0323001ecb75fb27aebafccb30de2df286c0e7bccb9dd2eb832061d",
+        "content_version": "00.004.007",
         "title_name": "OpenNOW PS5",
-        "published_at": "2026-12-18T12:24:46Z",
-        "notes": "OpenNOW PS5 0.4.6 is built from `ebaea1e867fdba121c8604fc1d0425cb6470d870`.\n\nPublic version: **0.4.6** · PS5 content version: **00.004.006** · Title ID: **PPSA99082**.\n\n## Send a report from the console\n\nWhen a launch fails, a stream ends, or a cloud session can't be stopped, the failure screen now offers **△ Send a report**. No GitHub or other account is needed.\n\n- **What is sent:** OpenNOW version, console firmware, GeForce NOW plan, the engine and stream settings, the message on screen, and the end of OpenNOW's logs. Tokens, cookies, credentials and long identifiers are removed on the console before sending, and again on the server. `account.bin` and `session.bin` are never sent.\n- **Follow-up:** the console shows a code (`OPN-XXXXXX`) and keeps a private key for each report. Once per run, after sign-in, it checks its reports, and the home screen shows once when one is fixed (for example \"fixed in OpenNOW 0.4.7\") or has a reply. Restart the app to check again.\n- **Retention:** reports are kept for 30 days on the OpenNOW report server (`reports.testvps.xyz`).\n\n## Other changes\n\n- The **End session** button on the \"session still running\" screen was white text on white. It is now readable.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.6.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login and settings stay in `/download0/opennow` and load as they did in 0.4.5. Sent reports are remembered in `reports.bin` next to them. Never attach `account.bin` or `session.bin` to an issue.\n\n## Validation and remaining limits\n\n- **What was checked:**\n  - Host tests cover log scrubbing, report bodies, status replies and the saved report list. Server tests cover the API, rate limits, scrubbing and admin access.\n  - A report sent from a host build to the live server was stored with its logs scrubbed.\n  - The package was built for PS5 from this exact commit and passed import auditing.\n- **Not yet verified:** this package has not been run on a PS5 at publication time, so sending a report from the console and the home-screen notice are untested on hardware.\n\nWhen reporting a regression, give the build version, PS5 firmware, loader, streaming engine and steps to reproduce, or use △ Send a report from the failure screen."
+        "published_at": "2026-12-19T17:53:36Z",
+        "notes": "OpenNOW PS5 0.4.7 is built from `fdf418f58acc142509e91d0eab009470f2be478e`.\n\nPublic version: **0.4.7** · PS5 content version: **00.004.007** · Title ID: **PPSA99082**.\n\n## GeForce NOW free plan: 4K HDR settings no longer fail\n\nOn the free plan, GeForce NOW grants 1080p60 in 8-bit SDR even when OpenNOW asks for 4K HDR. The PS5 decodes HEVC only in 10-bit, so 0.4.6 received the stream but never showed a picture (the classic engine waited 20 seconds), then failed with \"Cloud service accepted an unsupported video profile\" and left the cloud session running.\n\nOpenNOW now streams that grant in H.264 SDR, with both the classic and WebRTC engines. A seat that explicitly names 8-bit HEVC is still refused, since it could not be displayed. This came from reports sent with △ Send a report in 0.4.6.\n\n## More detail in problem reports\n\nWhen a WebRTC connection drops before the picture appears, `media.log` now records each connection state change (with candidate-pair counts and round-trip time), and a summary when the stream fails before the secure connection is set up. Candidates are logged by transport and type only (for example `udp/host`), never by address or port. These lines have their own space in the log, so a long earlier stream cannot push them out.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.7.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login, settings and sent reports stay in `/download0/opennow` and load as they did in 0.4.6. Never attach `account.bin` or `session.bin` to an issue.\n\n## Validation and remaining limits\n\n- **What was checked:**\n  - Host tests replay the reported session (a 4K HDR request granted 1080p60 at 8 bits): it is accepted as H.264 SDR on the first and later polls, and a seat naming 8-bit HEVC is refused. Classic stream tests check the H.264 ANNOUNCE and the refusal, and the stream lifecycle test checks the new ICE lines contain no address.\n  - CI host tests passed, and the package was built for PS5 from this exact commit and passed import auditing.\n- **Not yet verified:** this package has not been run on a PS5 at publication time, so the H.264 fallback on a free-plan account and the new log lines are untested on hardware.\n\nWhen reporting a regression, give the build version, PS5 firmware, loader, streaming engine and steps to reproduce, or use △ Send a report from the failure screen."
       },
       "pins": [
+        {
+          "tag": "0.4.6",
+          "asset": "OpenNOW-PS5-0.4.6.zip",
+          "size": 28699374,
+          "sha256": "cbbbf3f64e3eb6c2d292c6d04014c250b12def2aa6e07b926ce12d1a8b65b44f",
+          "content_version": "00.004.006",
+          "title_name": "OpenNOW PS5"
+        },
         {
           "tag": "0.4.5",
           "asset": "OpenNOW-PS5-0.4.5.zip",
@@ -5396,14 +5404,6 @@
           "size": 28609903,
           "sha256": "49e2a36f1b168cb93e2aa9f60e87b55ea59855ba6bc22b44b32e03923cdabebe",
           "content_version": "00.004.000",
-          "title_name": "OpenNOW PS5 - Prototype"
-        },
-        {
-          "tag": "0.3.5",
-          "asset": "OpenNOW-PS5-0.3.5.zip",
-          "size": 28487131,
-          "sha256": "7c647f872c907157577216e017b75f46a03092514d992fba6728153251814187",
-          "content_version": "00.003.005",
           "title_name": "OpenNOW PS5 - Prototype"
         }
       ]
@@ -6123,7 +6123,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 534,
+      "stars": 535,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
@@ -6154,7 +6154,7 @@
         "stable-diffusion",
         "images"
       ],
-      "stars": 22,
+      "stars": 23,
       "release": {
         "tag": "v1.12.1",
         "asset": "PPSA99576.zip",
@@ -6396,7 +6396,7 @@
       "tags": [
         "trophies"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
         "tag": "v0.1.1",
         "asset": "Trophy-Manager-v0.1.1-PPSA99842.zip",
