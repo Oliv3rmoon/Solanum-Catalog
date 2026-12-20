@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 64,
+      "stars": 65,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -1908,7 +1908,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 935,
+      "stars": 936,
       "release": {
         "tag": "v0.12.0",
         "asset": "ps5lm-app-v0.12.0.zip",
@@ -2620,18 +2620,26 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 254,
+      "stars": 253,
       "release": {
-        "tag": "v2.6.1",
+        "tag": "v2.7.0",
         "asset": "PPSA11018.zip",
-        "size": 328354917,
-        "sha256": "7a75d2a93f8e3f5c426652776c1f97f672b094918777609e8b36c759d269a2cf",
-        "content_version": "02.006.001",
+        "size": 321376965,
+        "sha256": "0e1839a5050003e3f196554244de6f2bd7e59b43c5dc17da5e2fa2fa3a06091e",
+        "content_version": "02.007.000",
         "title_name": "PC5",
-        "published_at": "2026-11-30T11:33:37Z",
-        "notes": "PC5 2.6.1 fixes Icewind Dale II's \"Not enough hard drive space\" for a game on a USB drive, and keeps PC5's log readable on a console without a network.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. It downloads only what changed when you have the version before, otherwise the whole app. PC5 restarts by itself when the update is installed.\n\n### Fixed\n\n- **\"Not enough hard drive space to continue\"** in Icewind Dale II (#746) and other Infinity Engine games, still there in 2.6.0 for a game on a USB drive: the game asked about the console's own drive, not the USB drive, and found next to no space there. PC5 now tells these games 2 GB free on any drive, as the Windows of their time did.\n- **PC5's log on a console without a network**: the search for covers and backgrounds wrote a \"no address\" line for every site and every game, about 160 lines at once. A site that can't be found is now left alone for a minute, with one line saying so.\n\n### Which games run\n\nSee the [game compatibility list](https://github.com/bornaradusin/PC5/wiki/Game-compatibility), made from players' reports and issues. Got a game running? Use **Report it works** (a game's **△ › Manage**, or PC5's web page), or [add it here](https://github.com/bornaradusin/PC5/discussions/new?category=game-compatibility): the form takes a minute.\n\n### Reporting a problem\n\nPlease report problems as an [issue on GitHub](https://github.com/bornaradusin/PC5/issues/new/choose), not in ProsperoStore's comments:\n- **A game doesn't run** for a game.\n- **A problem with PC5** for PC5 itself.\n\nAttach the game's zip from `/data/prospero-win/logs/`: an `issue-…zip`, or the game's newest `log-…zip` when nothing crashed. The form asks for it, as the cause can't be found without it. **△** on PC5's crash message, or a game's **△ › Manage › Report a problem**, opens the form for you, filled in.\n\nIf an update from PC5 fails, the message says why. Turn on **Settings › System › Keep all logs**, try again and attach PC5's own log. See [Logs and debugging](https://github.com/bornaradusin/PC5/wiki/Logs-and-debugging) for what an issue may ask for.\n\n### Not supported\n\n- Games that need a store's launcher or client running (Steam, EA app, Ubisoft Connect, Rockstar Games Launcher).\n- Anti-cheat, games that need kernel drivers, and DRM-protected games.\n- .NET programs that mix .NET and C++ (C++/CLI).\n- 16-bit Windows and DOS programs.\n- Recording or saving video from inside a game.\n- Frame generation for DirectDraw games and games drawn without 3D, and HDR output.\n\n<!-- pc5-update-from: 2.6.0 -->"
+        "published_at": "2026-12-20T02:32:53Z",
+        "notes": "PC5 2.7.0 brings **DualSense for every local player**, **sending a game as one .zip**, **reporting through your own GitHub account** with **My reports** on the console, a compatibility list that **keeps itself up to date** from anonymous game results, a **Read data files** switch and **PC5's own Steam emulator** for games that need them, and fixes for **Red Dead Redemption 2**, **DiRT 3**, **Path of Exile 2**, **Phantom Blade Zero**, **Max Payne 3**, **Attack on Titan 3**, **Witchfire**, **Slay the Spire 2**, **Dragon Ball Xenoverse 2**, **Bully**, **BioGun**, **Telltale games**, **Pinball FX** and more.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. It downloads only what changed when you have the version before, otherwise the whole app. PC5 restarts by itself when the update is installed.\n\n**For games that need Direct system calls**, you also need youss17x's kstuff-ng with SUD, until SUD is part of normal kstuff-ng:\n\n1. Download `kstuff-v1.04-sud-test.elf` from [kstuff-ng v1.04 + SUD (PR #9 Test Build)](https://github.com/youss17x/kstuff-ng/releases/tag/v1.04-sud-test).\n2. Load it in place of your usual kstuff, the same way you load kstuff now.\n3. Start PC5, and turn on **Direct system calls** in the game's options (**△ › Manage**).\n\nGames without the switch on run as usual with either kstuff.\n\n### New\n\n- **Local multiplayer with DualSenses** (#1013): with a game's **Controller** set to **DualSense**, players 2 to 4 are each a DualSense of their own, as player 1 is, instead of an Xbox controller: the same button layout and prompts, their own touchpad and motion sensors, and the game's rumble, light bar and adaptive triggers on their own controller. A player who signs in or turns their controller on while the game runs joins within a second or two.\n- **Send a game as one .zip** (idea from [discussion #1015](https://github.com/bornaradusin/PC5/discussions/1015)): copying one big file is much quicker than thousands of small ones, so a game can go to the INSTALL folder (over FTP, from the web page, or with the file manager) or onto a USB drive as a single .zip. PC5 lists it marked **Zip**, unpacks it on the console checking every file, installs the game as any other, and deletes the zip once the game is installed. Zips over 4 GB and with many files are fine, stored or packed with Deflate (what Windows and most zip apps make). Stopped part way, or if the install fails, the zip stays as it was. See [Sending a game as one .zip](https://github.com/bornaradusin/PC5/wiki/Installing-games#sending-a-game-as-one-zip)."
       },
       "pins": [
+        {
+          "tag": "v2.6.1",
+          "asset": "PPSA11018.zip",
+          "size": 328354917,
+          "sha256": "7a75d2a93f8e3f5c426652776c1f97f672b094918777609e8b36c759d269a2cf",
+          "content_version": "02.006.001",
+          "title_name": "PC5"
+        },
         {
           "tag": "v2.6.2",
           "asset": "PPSA11018.zip",
@@ -2662,14 +2670,6 @@
           "size": 328028703,
           "sha256": "539673b4d0d3d33825b43b343aa3f1ed6274b821f9b077d6302c007909308970",
           "content_version": "02.005.002",
-          "title_name": "PC5"
-        },
-        {
-          "tag": "v2.5.0",
-          "asset": "PPSA11018.zip",
-          "size": 328026293,
-          "sha256": "b61b754dcea643fae3fa3281d585119e6db3a8970ee2ae29015cc6eef9c3c14f",
-          "content_version": "02.005.000",
           "title_name": "PC5"
         }
       ]
