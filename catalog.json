@@ -999,7 +999,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 32,
+      "stars": 31,
       "release": {
         "tag": "v1.0.28",
         "asset": "Crux2-v1.0.28.zip",
@@ -1071,7 +1071,7 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 45,
+      "stars": 44,
       "release": {
         "tag": "v1.4.5",
         "asset": "PSFlyCast-v1.4.5.zip",
@@ -1144,7 +1144,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 267,
+      "stars": 268,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1414,7 +1414,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 430,
+      "stars": 431,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1963,7 +1963,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 42,
+      "stars": 41,
       "release": {
         "tag": "build31",
         "asset": "PSSwanStation-PS5-PPSA99248-build31.zip",
@@ -2161,7 +2161,7 @@
         "screenshots",
         "capture"
       ],
-      "stars": 37,
+      "stars": 38,
       "release": {
         "tag": "1.0",
         "asset": "PPSA99773.zip",
@@ -2526,7 +2526,7 @@
         "sega-cd",
         "master-system"
       ],
-      "stars": 15,
+      "stars": 14,
       "release": {
         "tag": "v2.4.0",
         "asset": "GenesisPlusGXPS5-v2.4.0-PPSA99921.zip",
@@ -2577,7 +2577,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 427,
+      "stars": 428,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2827,7 +2827,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1746,
+      "stars": 1747,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2900,7 +2900,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 478,
+      "stars": 480,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -6123,7 +6123,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 535,
+      "stars": 536,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
@@ -6256,7 +6256,7 @@
         "saves",
         "sync"
       ],
-      "stars": 146,
+      "stars": 147,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
