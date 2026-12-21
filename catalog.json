@@ -548,16 +548,24 @@
       ],
       "stars": 14,
       "release": {
-        "tag": "v1.7.1",
-        "asset": "MediaPlayerClassicPS5-v1.7.1-PPSA99015.zip",
-        "size": 73296303,
-        "sha256": "524f8eb7492aa1916384bbfe87f63e140e621ac7a6889080342f0e4733cb6f60",
-        "content_version": "01.071.000",
+        "tag": "v1.7.2",
+        "asset": "MediaPlayerClassicPS5-v1.7.2-PPSA99015.zip",
+        "size": 73298143,
+        "sha256": "481640cdaa6a112f06d662c3972ca62042cf53b2ca0ecb84f59fb3257a75e512",
+        "content_version": "01.072.000",
         "title_name": "Media Player Classic PS5",
-        "published_at": "2026-11-25T15:52:04Z",
-        "notes": "## Media Player Classic PS5 1.7.1\n\nFixes for **issue #11** (the app showing only its logo) and for what an audit of the whole app found. Application\nversion is **1.7.1**, content version is **01.071.000**, and the title ID remains **PPSA99015**.\n\n> **If you had ticked View > Options > Fullscreen > \"Launch files in fullscreen\", tick it again.** It has its own\n> line in `mpc-hc.ini` now (`LaunchFullScreen=`); 1.7.0's `FullScreen=` isn't read.\n\n### Fixed: the screen with the logo alone (#11)\n\n- **The app always starts in its window**, not in full screen, as MPC-HC does. Up to 1.7.0, full screen\n  (Triangle, View > Full Screen) was saved as \"Launch files in fullscreen\": after a film watched in full screen the\n  next start was in full screen too, with nothing open, so the screen showed only the logo.\n- **Launch files in fullscreen** works as in MPC-HC: a film opens in full screen; the app itself starts in its window.\n- In full screen, a file with no picture (music without a cover) keeps the bars at the bottom.\n- With the menu bar hidden (View > Presets > Minimal), the OSD says which button opens the menu (\"OPTIONS: the\n  menu\"), also when the app starts that way.\n- A start that doesn't reach the screen is noticed by the next one, which writes `boot.log` even with Debug logs off\n  and says why.\n- The GPU start is watched: if the video still hasn't come up after 20 s, a notification says to close the app and\n  open it again (the next start uses the software renderer).\n\n### Issue #12: Games or Media, and the fonts in the backup\n\n- **The fonts folder is in the settings backup** (View > Options > Miscellaneous > Backup): the fonts you added for\n  subtitles are copied to `<drive>/mpcps5/backup/fonts` with the settings, and **Import...** copies back the ones\n  missing from the fonts folder (a font of the same name already there is kept).\n- **Listing the app under Games again** is the option 1.7.0 added: **View > Options > Miscellaneous > \"On the PS5's\n  home screen, under: Games\"**. The page now says what it brings: under Games, the PS5 allows screenshots and video\n  clips and counts the play time, as for a game. The choice is written into the app's `param.json`, which\n  ShadowMount+ reads when it adds the app to the home screen: after changing it, delete the app from the home screen\n  (OPTIONS on its tile > Delete) and ShadowMount+ adds it again where you chose. The complete installer writes the\n  choice into the app it installs; after an in-app update the app writes it back when it starts (restart it before\n  you re-add the tile). The choice is in the settings backup too, so an import brings it back.\n- The play time itself is counted and kept by the PS5, not by the app: the app can't save it or bring it back after\n  a reinstall or a factory reset."
+        "published_at": "2026-12-21T13:13:48Z",
+        "notes": "## Media Player Classic PS5 1.7.2\n\nA fix for **issue #13**: in the file browser (File > Quick Open File's \"Open\" dialog), Cross opened the folder under\nthe pointer instead of the one the D-pad had highlighted. Application version is **1.7.2**, content version is\n**01.072.000**, and the title ID remains **PPSA99015**.\n\n### Fixed: Cross opened the folder under the pointer (#13)\n\nReported by Sulfurico-One64, who also found the cause: the pointer.\n\n- **In a dialog or a menu, the D-pad, L1 / R1, L2 / R2 and Triangle hide the pointer** (in the playlist, Up / Down),\n  so the next Cross is the key: it acts on what is highlighted (in the file browser, the folder or file the D-pad\n  chose). Up to 1.7.1, Cross was a click at the pointer while the pointer showed, and each click kept it on the\n  screen: once the pointer had been left over the file browser's list, a Cross opened the folder under it, whatever\n  the D-pad had highlighted.\n- **With the pointer outside the file browser** (File > Quick Open File, Browse..., the subtitles' and the folders'\n  browsers), **Cross opens what is highlighted in its list** when the list has the focus, instead of a click on\n  nothing. In the other dialogs, and on the browser's buttons, a click outside still does nothing.\n- The left stick brings the pointer back (the touch pad too, with \"The touchpad as the pointer\" on), and Cross clicks\n  with it as before. In the player's window the other buttons keep their actions (seek, volume...) and the pointer\n  stays.\n- In full screen, where the playlist isn't shown, it no longer takes Up / Down, Cross and Circle: up to 1.7.1, after\n  View > Playlist, Cross in full screen played the playlist's highlighted file instead of Play / Pause, and the first\n  Circle didn't leave full screen. They are the window's keys there now (volume, Play / Pause, leave full screen).\n- With Debug logs on, `boot.log` says which folder the file browser lists, for the console's folders and USB drives\n  as it already did for network shares.\n\n### Fixed: saved network passwords\n\n- An address kept with its password (Recent Files, Favorites...) opened without the password, and the server refused\n  it, when the app couldn't save its encrypted password file at the start (its key folder not private, for example).\n  The password taken out of the old address is now used either way; it is still never written to `mpc-hc.ini` or\n  the logs.\n\n### Updating\n\n- From 1.7.1 or an older version with the updater, choose **Help > Check for updates**, install the update and\n  restart the app.\n- For manual installation, use **MediaPlayerClassicPS5-v1.7.2.elf**, the complete installer, then open the app\n  from the home screen. If an older installer ELF is in your autoload, replace it with this one."
       },
       "pins": [
+        {
+          "tag": "v1.7.1",
+          "asset": "MediaPlayerClassicPS5-v1.7.1-PPSA99015.zip",
+          "size": 73296303,
+          "sha256": "524f8eb7492aa1916384bbfe87f63e140e621ac7a6889080342f0e4733cb6f60",
+          "content_version": "01.071.000",
+          "title_name": "Media Player Classic PS5"
+        },
         {
           "tag": "v1.7.0",
           "asset": "MediaPlayerClassicPS5-v1.7.0-PPSA99015.zip",
@@ -588,14 +596,6 @@
           "size": 72822123,
           "sha256": "e514211773255f4b49fe1cf2ec1386140a60e384e2b1ab00afaf9a5c31bdb0a4",
           "content_version": "01.061.000",
-          "title_name": "Media Player Classic PS5"
-        },
-        {
-          "tag": "v1.6.0",
-          "asset": "MediaPlayerClassicPS5-v1.6.0-PPSA99015.zip",
-          "size": 72813867,
-          "sha256": "f12d9daf3542290a55fcbdd1ebf2fe0809cb4e8cc7a65b035f438e71600adc74",
-          "content_version": "01.060.000",
           "title_name": "Media Player Classic PS5"
         }
       ]
@@ -899,7 +899,7 @@
         "xbox",
         "cloud-gaming"
       ],
-      "stars": 6,
+      "stars": 7,
       "release": {
         "tag": "v1.6.9",
         "asset": "PPSA99810.zip",
@@ -2431,16 +2431,24 @@
       ],
       "stars": 22,
       "release": {
-        "tag": "v2.5",
-        "asset": "FBNeoPS5-v2.5-PPSA99924.zip",
-        "size": 91947274,
-        "sha256": "c9943b1f2e586ea1ae542e528bb0d3d1bcb4e7c915c2c9724602bc1b902b2e4b",
-        "content_version": "02.050.000",
+        "tag": "v2.6",
+        "asset": "FBNeoPS5-v2.6-PPSA99924.zip",
+        "size": 92239546,
+        "sha256": "d5351da74efcf6976f4431b8d2fca297bfdfdca63c4e698828ec60fb033ca1c1",
+        "content_version": "02.060.000",
         "title_name": "FBNeo PS5",
-        "published_at": "2026-12-10T22:25:11Z",
-        "notes": "## FBNeo PS5 2.5\n\n### New: TATE mode (a screen on its side)\n\nRequested by chanksworld in [#7](https://github.com/MisterTemaki/fbneo-ps5/issues/7).\n\n- **Settings > VIDEO > TATE mode (screen on its side)**, below Aspect ratio, turns the picture a quarter turn so you can play with the TV or monitor standing up.\n- **Off:** as before.\n- **Vertical games, screen turned right / left:** only vertical games turn; horizontal games stay as they are.\n- **Every game, screen turned right / left:** all games turn, including horizontal ones.\n- \"Right\" means the screen is turned clockwise; \"left\" means anticlockwise. A line under the option explains it.\n- With the screen standing up and Screen size on Fit to screen (the default), a vertical game fills the full width of the screen, a third larger in each direction (1080x1440 instead of 810x1080).\n- Changing the option in the pause menu turns the picture behind the menu straight away.\n- The menus stay as they are (sideways on a turned screen).\n\n### Updating\n\n- **From 2.4 or earlier:** Settings > SYSTEM > Updates offers 2.5 from the app. Or send `FBNeoPS5-v2.5.elf` to your payload loader. It updates the existing app under the same title ID (PPSA99924).\n\n### Files\n\n- `FBNeoPS5-v2.5.elf`: the installer (send this to your payload loader). It embeds the app.\n- `FBNeoPS5-v2.5-PPSA99924.zip`: the app package the in-app update downloads. The GPU build.\n- `FBNeoPS5-v2.5-arcade.dat`: the arcade DAT for ROM checks.\n- `fbneo-ps5-v2.5-src.zip`: the source at this release (`git archive`).\n- `fbneo-ps5-v2.5.bundle`: the git branch `fb25` on top of 2.4 (`git fetch <file> fb25:fb25`).\n- `sha-fbneo-v2.5.txt`: SHA-256 for every file.\n\nCredits: PS5SX2 (the PCSX2 port) for the installer layout; [github.com/MisterTemaki](https://github.com/MisterTemaki). Thanks to chanksworld for the TATE request.\n\nThe README at [github.com/MisterTemaki/fbneo-ps5](https://github.com/MisterTemaki/fbneo-ps5) has the full notes."
+        "published_at": "2026-12-21T10:33:41Z",
+        "notes": "## FBNeo PS5 2.6\n\n### New: borders around the picture\n\nRequested by Retroid84 in [#8](https://github.com/MisterTemaki/fbneo-ps5/issues/8), as in Snes9x PS5 and Genesis Plus GX PS5.\n\n- **Settings > VIDEO > Border**, below TATE mode: **Off** (the default, black bars as before), **Auto** or **Default frame**.\n- **Auto** shows the game's own border from `/data/fbneo/borders/FBNeo/` (named after its ROM set: `sf2.png`), else its parent's (a clone uses the original game's), else the game's arcade bezel from [The Bezel Project](https://github.com/thebezelproject/bezelproject-MAME), which the helper downloads the first time you play it. Until it lands, or for a game the project has no bezel for, the default frame is shown.\n- **Default frame** shows `borders/FBNeo/default.png` or `borders/default.png` if you put one there, else the frame built into the app, for every game.\n- Vertical games get their upright bezels; the window follows the picture's shape (aspect ratio, Stretch to 16:9, Integer scale).\n- It works with the CPU and the GPU output and every shader. Changing it in the pause menu shows it at once behind the menu.\n- **Settings > LIBRARY > Download all borders** fetches the bezels of every game in the library in the background.\n- No border while TATE mode turns the picture.\n- The app includes only the list of The Bezel Project's names (11,205 arcade bezels), never the pictures: they are downloaded on the console, only with Border on Auto or when you choose Download all borders. `border_download=0` in `fbneo-ps5.ini` turns the downloads off.\n\n### New: the list view\n\nRequested by chanksworld in [#9](https://github.com/MisterTemaki/fbneo-ps5/issues/9).\n\n- **The touch pad** on the shelf switches between the 3D shelf and a list. **Settings > LIBRARY > Library view** sets it too; it is kept.\n- The list shows fourteen games at a time (a clone a little to the right, a favorite with its star, the year at the end of the line), with the selected game's cover and its details on the right: title, version, board, maker, year, set name and parent, and what keeps it from starting.\n- **Up / Down:** a game (hold to speed up). **L2 / R2:** a page. **Left / Right:** the previous / next letter. The other buttons work as on the shelf.\n\n### New: other pictures for a card\n\nAlso from [#9](https://github.com/MisterTemaki/fbneo-ps5/issues/9).\n\n- **Square** on a game switches its card between its **flyer**, its **title screen** and a **screenshot**, from libretro-thumbnails' FBNeo collection; a short message says which.\n- The picture chosen is downloaded the first time (`covers/FBNeo-Titles/`, `covers/FBNeo-Snaps/`); the card shows the flyer meanwhile, and a game the server has none for says so on its line.\n- The choice is kept per set in `/data/fbneo/covers/art.txt`."
       },
       "pins": [
+        {
+          "tag": "v2.5",
+          "asset": "FBNeoPS5-v2.5-PPSA99924.zip",
+          "size": 91947274,
+          "sha256": "c9943b1f2e586ea1ae542e528bb0d3d1bcb4e7c915c2c9724602bc1b902b2e4b",
+          "content_version": "02.050.000",
+          "title_name": "FBNeo PS5"
+        },
         {
           "tag": "v2.4",
           "asset": "FBNeoPS5-v2.4-PPSA99924.zip",
@@ -2827,7 +2835,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1747,
+      "stars": 1750,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -4001,7 +4009,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 69,
+      "stars": 68,
       "release": {
         "tag": "01.000.316",
         "asset": "PPSA99874.zip",
@@ -4395,7 +4403,7 @@
         "racing",
         "need-for-speed"
       ],
-      "stars": 10,
+      "stars": 11,
       "release": {
         "tag": "01.000.004",
         "asset": "PPSA90505.zip",
@@ -4894,7 +4902,7 @@
         "addons",
         "hdr"
       ],
-      "stars": 16,
+      "stars": 17,
       "release": {
         "tag": "v1.0.1.0-native",
         "asset": "PPSA99288.zip",
@@ -5466,7 +5474,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 48,
+      "stars": 49,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -5496,7 +5504,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 66,
+      "stars": 67,
       "release": {
         "tag": "v1.9.1",
         "asset": "PPSA92878.zip",
