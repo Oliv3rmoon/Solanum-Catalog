@@ -1144,7 +1144,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 268,
+      "stars": 269,
       "release": {
         "tag": "v5.0",
         "asset": "Porpoise-5.0.zip",
@@ -1908,7 +1908,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 936,
+      "stars": 937,
       "release": {
         "tag": "v0.12.0",
         "asset": "ps5lm-app-v0.12.0.zip",
@@ -2577,7 +2577,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 428,
+      "stars": 429,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -4514,7 +4514,7 @@
         "gamecube",
         "mario"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
         "tag": "v0.10.0",
         "asset": "Sunshine-PS5-v0.10.0.zip",
@@ -5356,16 +5356,24 @@
       ],
       "stars": 32,
       "release": {
-        "tag": "0.4.8",
-        "asset": "OpenNOW-PS5-0.4.8.zip",
-        "size": 28701673,
-        "sha256": "d8362786572f1df5e5b8316a2295f9d9ba4aedcd6a9394d1024999e177d4e130",
-        "content_version": "00.004.008",
+        "tag": "0.4.9",
+        "asset": "OpenNOW-PS5-0.4.9.zip",
+        "size": 28701806,
+        "sha256": "2dba3dbc97d017acc407ebb967d183ff0303796a72ef321bb8b5b3a557ebf492",
+        "content_version": "00.004.009",
         "title_name": "OpenNOW PS5",
-        "published_at": "2026-12-20T11:02:34Z",
-        "notes": "OpenNOW PS5 0.4.8 is built from `9d2103f7ba83c62aa9108d6cbcacee59bdcd1dec`.\n\nPublic version: **0.4.8** · PS5 content version: **00.004.008** · Title ID: **PPSA99082**.\n\n## Clear message when NVIDIA refuses a store version you don't own\n\nWhen GeForce NOW refuses a launch because your NVIDIA account isn't entitled to the chosen store version (`ENTITLEMENT_FAILURE_STATUS`, code 18), the failure screen used to show only that raw code and suggest trying again, which always fails the same way.\n\nIt now says **\"This store version isn't on your account\"** and what to change:\n\n- **Xbox / Microsoft Store:** link your Xbox account in GeForce NOW, or pick the store where you bought the game.\n- **Other stores:** pick the store where you bought the game, or check that the store is connected in GeForce NOW.\n\nOn that screen **Back** is now the default (✕). **Try again** moves to □ and is shown only when a retry is possible. A launch started from a forwarder tile goes back to the normal launcher. The raw error line stays on screen so problem reports keep the code. This works with the WebRTC, Automatic and Classic-only streaming engines. This came from a report sent with △ Send a report in 0.4.7.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.8.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login, settings and sent reports stay in `/download0/opennow` and load as they did in 0.4.7. Never attach `account.bin` or `session.bin` to an issue.\n\n## Validation and remaining limits\n\n- **What was checked:**\n  - Host tests replay the reported refusal (HTTP 403, code 18): the WebRTC path flags it and keeps the raw code, and the flag clears on dismiss and on other errors. The Classic probe flags it too, including when NVIDIA's 403 still names a session, and keeps that reason instead of \"the cloud seat did not become ready\" (these Classic cases were run locally; CI does not run the Classic probe suite).\n  - The new screen was rendered in the host preview for Xbox and Steam, with and without a retry.\n  - CI host tests passed, and the package was built for PS5 from this exact commit and passed import auditing.\n- **Not yet verified:** this package has not been run on a PS5 at publication time, so the new screen and its buttons are untested on hardware.\n\nWhen reporting a regression, give the build version, PS5 firmware, loader, streaming engine and steps to reproduce, or use △ Send a report from the failure screen."
+        "published_at": "2026-12-20T23:44:06Z",
+        "notes": "OpenNOW PS5 0.4.9 is built from `953c512b44ac23b23e507e1bfe2f537405913964`.\n\nPublic version: **0.4.9** · PS5 content version: **00.004.009** · Title ID: **PPSA99082**.\n\n## No problem report for a store version you don't own\n\nWhen NVIDIA refuses a launch because your account isn't entitled to the chosen store version (`ENTITLEMENT_FAILURE_STATUS`, code 18), the failure screen already says what to change (since 0.4.8). That refusal is not an OpenNOW bug, so this screen no longer offers **△ Send a report**. Every other failure screen keeps it.\n\nOnly true ownership refusals count: code 18 or `ENTITLEMENT_FAILURE`. Other entitlement-service errors stay reportable.\n\nThe report server now refuses these reports from older versions too. On 0.4.8 and earlier, pressing △ on that screen shows \"Report not sent: the report server answered 422\", and nothing is stored.\n\n## Installation\n\n1. Download `OpenNOW-PS5-0.4.9.zip`, the manifest and `SHA256SUMS`, then check the downloads against the checksums.\n2. Close OpenNOW. Back up the previous `PPSA99082` folder somewhere the loader does not scan.\n3. With a compatible native homebrew directory loader such as ShadowMountPlus, replace the entire `PPSA99082` folder. This is a directory package, not a retail PKG.\n\nSaved login, settings and sent reports stay in `/download0/opennow` and load as they did in 0.4.8. Never attach `account.bin` or `session.bin` to an issue.\n\n## Validation and remaining limits\n\n- **What was checked:**\n  - Host tests: an `ENTITLEMENT_SERVICE_UNAVAILABLE` error (code 180) is not flagged as a refusal, and the reported refusal still is.\n  - Report server tests: both refusal messages are answered 422 and not stored, while `code 180` and other failures are still accepted. The live server was checked the same way after deployment.\n  - CI host tests passed, and the package was built for PS5 from this exact commit and passed import auditing.\n- **Not yet verified:** this package has not been run on a PS5 at publication time.\n\nWhen reporting a regression, give the build version, PS5 firmware, loader, streaming engine and steps to reproduce, or use △ Send a report from the failure screen."
       },
       "pins": [
+        {
+          "tag": "0.4.8",
+          "asset": "OpenNOW-PS5-0.4.8.zip",
+          "size": 28701673,
+          "sha256": "d8362786572f1df5e5b8316a2295f9d9ba4aedcd6a9394d1024999e177d4e130",
+          "content_version": "00.004.008",
+          "title_name": "OpenNOW PS5"
+        },
         {
           "tag": "0.4.7",
           "asset": "OpenNOW-PS5-0.4.7.zip",
@@ -5396,14 +5404,6 @@
           "size": 28621918,
           "sha256": "4f4e127c4e71bf814d48013c11db16e1d4d11ddef2e95b1569a681f487c5fda7",
           "content_version": "00.004.002",
-          "title_name": "OpenNOW PS5"
-        },
-        {
-          "tag": "0.4.1",
-          "asset": "OpenNOW-PS5-0.4.1.zip",
-          "size": 28601160,
-          "sha256": "c41f9bba0cbe93626cc053e56c161e57b27de8fb746c9449fa3600a8a46e2267",
-          "content_version": "00.004.001",
           "title_name": "OpenNOW PS5"
         }
       ]
@@ -5466,7 +5466,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 47,
+      "stars": 48,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
