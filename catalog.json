@@ -1474,7 +1474,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 572,
+      "stars": 573,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1908,7 +1908,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 937,
+      "stars": 938,
       "release": {
         "tag": "v0.12.0",
         "asset": "ps5lm-app-v0.12.0.zip",
@@ -2585,7 +2585,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 429,
+      "stars": 430,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2628,18 +2628,26 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 254,
+      "stars": 255,
       "release": {
-        "tag": "v2.7.0",
+        "tag": "v2.7.1",
         "asset": "PPSA11018.zip",
-        "size": 321376965,
-        "sha256": "0e1839a5050003e3f196554244de6f2bd7e59b43c5dc17da5e2fa2fa3a06091e",
-        "content_version": "02.007.000",
+        "size": 321382117,
+        "sha256": "ea9215ef423c4fe6208d7b0249cec150cb2544d5617f20c6b76da38a2e015a14",
+        "content_version": "02.007.001",
         "title_name": "PC5",
-        "published_at": "2026-12-20T02:32:53Z",
-        "notes": "PC5 2.7.0 brings **DualSense for every local player**, **sending a game as one .zip**, **reporting through your own GitHub account** with **My reports** on the console, a compatibility list that **keeps itself up to date** from anonymous game results, a **Read data files** switch and **PC5's own Steam emulator** for games that need them, and fixes for **Red Dead Redemption 2**, **DiRT 3**, **Path of Exile 2**, **Phantom Blade Zero**, **Max Payne 3**, **Attack on Titan 3**, **Witchfire**, **Slay the Spire 2**, **Dragon Ball Xenoverse 2**, **Bully**, **BioGun**, **Telltale games**, **Pinball FX** and more.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. It downloads only what changed when you have the version before, otherwise the whole app. PC5 restarts by itself when the update is installed.\n\n**For games that need Direct system calls**, you also need youss17x's kstuff-ng with SUD, until SUD is part of normal kstuff-ng:\n\n1. Download `kstuff-v1.04-sud-test.elf` from [kstuff-ng v1.04 + SUD (PR #9 Test Build)](https://github.com/youss17x/kstuff-ng/releases/tag/v1.04-sud-test).\n2. Load it in place of your usual kstuff, the same way you load kstuff now.\n3. Start PC5, and turn on **Direct system calls** in the game's options (**△ › Manage**).\n\nGames without the switch on run as usual with either kstuff.\n\n### New\n\n- **Local multiplayer with DualSenses** (#1013): with a game's **Controller** set to **DualSense**, players 2 to 4 are each a DualSense of their own, as player 1 is, instead of an Xbox controller: the same button layout and prompts, their own touchpad and motion sensors, and the game's rumble, light bar and adaptive triggers on their own controller. A player who signs in or turns their controller on while the game runs joins within a second or two.\n- **Send a game as one .zip** (idea from [discussion #1015](https://github.com/bornaradusin/PC5/discussions/1015)): copying one big file is much quicker than thousands of small ones, so a game can go to the INSTALL folder (over FTP, from the web page, or with the file manager) or onto a USB drive as a single .zip. PC5 lists it marked **Zip**, unpacks it on the console checking every file, installs the game as any other, and deletes the zip once the game is installed. Zips over 4 GB and with many files are fine, stored or packed with Deflate (what Windows and most zip apps make). Stopped part way, or if the install fails, the zip stays as it was. See [Sending a game as one .zip](https://github.com/bornaradusin/PC5/wiki/Installing-games#sending-a-game-as-one-zip)."
+        "published_at": "2026-12-21T20:12:49Z",
+        "notes": "PC5 2.7.1 makes **reporting through your GitHub account** count straight away, adds **where each report stands** to **My reports**, and makes sure that **only consoles linked to GitHub** move a game's place in the compatibility list.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\n### New\n\n- **Linking counts straight away** (**Settings › Network › GitHub account**): once you link your account, issues you open on GitHub's site are accepted, even before you've reported anything from PC5. GitHub confirms the link; PC5's results server keeps only a fingerprint of your account name, never the name or your sign-in. Unlinking removes it.\n- **My reports shows where each report stands**: \"Being looked at\", \"Fix out in 2.7.2 — please test\", \"Fixed\" or \"Closed\". PC5 tells you as it opens when a fix for one of your games is out, and reports you made from another console are listed too.\n\n### Changed\n\n- **Only linked consoles change the compatibility list**: anonymous results still add a game that starts to **Needs testing** and move it up after about 10 minutes of play, but only consoles linked to GitHub can mark a game as not working or under investigation, or close its issue as fixed.\n- **Issues need a linked account**: issues opened on GitHub by an account that isn't linked to PC5 are closed with the steps to link it, and open again once it is. The Report screen and the GitHub account screen now say so.\n- **Fewer duplicate issues**: a report about a game that already has an open issue is added to that issue instead of opening a new one.\n- **Asking for what's missing**: an issue without a log is asked for one and closed after 2 days without a reply; when a fix is out, its reporters are asked to test it, and the issue closes once their console plays the game well on that version.\n- **Regressions are marked**: an issue for a game that played well on an earlier PC5 is labelled **regression** with the version it last worked on.\n- **Mainly housekeeping update.**\n<!-- pc5-update-from: 2.7.0 -->"
       },
       "pins": [
+        {
+          "tag": "v2.7.0",
+          "asset": "PPSA11018.zip",
+          "size": 321376965,
+          "sha256": "0e1839a5050003e3f196554244de6f2bd7e59b43c5dc17da5e2fa2fa3a06091e",
+          "content_version": "02.007.000",
+          "title_name": "PC5"
+        },
         {
           "tag": "v2.6.1",
           "asset": "PPSA11018.zip",
@@ -2670,14 +2678,6 @@
           "size": 328048027,
           "sha256": "4004ce27d7969a22b3cb5bf23d279db448b4c44a52d87f2aa0424fbaf9df1179",
           "content_version": "02.005.005",
-          "title_name": "PC5"
-        },
-        {
-          "tag": "v2.5.2",
-          "asset": "PPSA11018.zip",
-          "size": 328028703,
-          "sha256": "539673b4d0d3d33825b43b343aa3f1ed6274b821f9b077d6302c007909308970",
-          "content_version": "02.005.002",
           "title_name": "PC5"
         }
       ]
@@ -2835,7 +2835,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1750,
+      "stars": 1751,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -4011,16 +4011,24 @@
       ],
       "stars": 68,
       "release": {
-        "tag": "01.000.316",
+        "tag": "01.000.330",
         "asset": "PPSA99874.zip",
-        "size": 128757448,
-        "sha256": "2d85a2fabd172f73efbf06e164cfe193f5778b13aa8eef3ac49d07c2e5f78af1",
-        "content_version": "01.000.316",
+        "size": 197229996,
+        "sha256": "3d075484a0f536e0f4eaf02574593202582c969cc4c29a122798335b8c390e4f",
+        "content_version": "01.000.330",
         "title_name": "ProsperoCraft",
-        "published_at": "2026-12-13T18:50:15Z",
-        "notes": "### Mods, shaders and resource packs\n\n- Switch between an eight-row list and a twelve-tile grid in Modrinth search and Installed. Scroll with the controller or mouse wheel, or jump with L2 and R2.\n- Search installed files offline and filter mods by enabled or disabled status.\n- Browse search results while thumbnails load. Rounded icons and queue labels make it easier to see what you selected.\n\n### Storage and troubleshooting\n\n- Open Settings > Storage to see how much space your worlds, mods, packs, servers and downloads use. Preview unused Minecraft clients and partial downloads before confirming cleanup. Worlds, mods, packs and server files are kept.\n- After a crash, reopen the affected instance to see suggested fixes when the launcher can identify a problem in the report.\n\n### Bug fixes\n\n- Fixed controller navigation to Uninstall on every grid tile. Press Right to focus Uninstall or Triangle to open the confirmation directly.\n- You can also uninstall a matching installed file from search results.\n- Vanilla instances now hide the Mods button in both the launcher and the browser manager."
+        "published_at": "2026-12-21T16:38:45Z",
+        "notes": "### Vanilla 1.20.1\n\n- Play Minecraft Java Edition 1.20.1 on PS5 with the new native Java 17 runtime. Choose **1.20.1 → Vanilla** when creating an instance.\n- Other listed Java 17 versions and mod loaders for 1.20.1 are marked **Coming soon**. Existing 1.21.x and 26.x support is unchanged.\n\n### Bring your PC worlds to PS5\n\n- Close the world on your PC and zip its Java Edition save folder, including `level.dat`.\n- Pair the browser manager, open an instance with the same Minecraft version and mods, then choose **Worlds** and upload the ZIP. Open **Singleplayer** to find the imported world.\n- Keep the original as a backup. Imports create a separate save and won’t overwrite an existing world.\n\n### Bug fixes\n\n- Improved recovery from interrupted Minecraft downloads and reuse of verified version metadata.\n- Fixed flickering text and controller startup on the Java 17 client.\n\n### Installation\n\nBack up your worlds before updating. Download **PPSA99874.zip** below and install the complete extracted **PPSA99874** folder. The other attachments are for verification and development."
       },
       "pins": [
+        {
+          "tag": "01.000.316",
+          "asset": "PPSA99874.zip",
+          "size": 128757448,
+          "sha256": "2d85a2fabd172f73efbf06e164cfe193f5778b13aa8eef3ac49d07c2e5f78af1",
+          "content_version": "01.000.316",
+          "title_name": "ProsperoCraft"
+        },
         {
           "tag": "01.000.313",
           "asset": "PPSA99874.zip",
@@ -4051,14 +4059,6 @@
           "size": 128592118,
           "sha256": "e2e931fcabe01d9b8a4dd95bb03a55c4db1f611a074decbba5787b71b08b7766",
           "content_version": "01.000.288",
-          "title_name": "ProsperoCraft"
-        },
-        {
-          "tag": "01.000.287",
-          "asset": "PPSA99874.zip",
-          "size": 128588325,
-          "sha256": "59200aa6d31807952093c9104aa675c27788970a477a01f0f9f3799ff0e7999d",
-          "content_version": "01.000.287",
           "title_name": "ProsperoCraft"
         }
       ]
@@ -4806,7 +4806,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 74,
+      "stars": 75,
       "release": {
         "tag": "v0.14.5",
         "asset": "EVOPlayer-v0.14.5-PPSA99039.zip",
@@ -4902,7 +4902,7 @@
         "addons",
         "hdr"
       ],
-      "stars": 17,
+      "stars": 19,
       "release": {
         "tag": "v1.0.1.0-native",
         "asset": "PPSA99288.zip",
@@ -5844,18 +5844,26 @@
         "library",
         "box-art"
       ],
-      "stars": 52,
+      "stars": 53,
       "release": {
-        "tag": "01.201.000",
+        "tag": "01.202.000",
         "asset": "PPSA99062.zip",
-        "size": 42646598,
-        "sha256": "f8303cfe41a520daeffc7a190fdf68ad94a731665925253ed15b1b7acf79ced6",
-        "content_version": "01.201.000",
+        "size": 42648317,
+        "sha256": "e039606cce6f16f80def0e60129ed5683e5cfe7e14e492cadad4084c6a89465b",
+        "content_version": "01.202.000",
         "title_name": "ORION Media Center",
-        "published_at": "2026-12-06T08:39:29Z",
-        "notes": "A small update to 1.2: PS3 games on the shelf. ORION now knows PS5SX3, lists its PS3 games in PS3 cases with their real backs and spines, and brings a game's case back in the same go as its box art.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*); your settings, favourites and box art stay. A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n- **PS3 games**: Settings, Emulators, *Scan for emulators* finds PS5SX3 and its PS3 games: the ones on its shelf, in its `rpcs3/games` folder, in the game folders set in its settings and in `PS3/` on a drive. A game is a disc's folder (`PS3_GAME` in it, named by the game itself) or an `.iso`. They stand on a shelf of their own in PS3 cases.\n- **PS3 case backs**: PS3 games get their real backs and spines from ORION's art server.\n- **A back with the box art**: a game's case back comes in the same go as its box art, and Options, *Download box art again* on a game brings both.\n\n### Good to know\n- PS5SX3 cannot be handed a game yet: starting a PS3 game opens PS5SX3, and the game is chosen on its shelf.\n- PSN games installed from a package are not listed yet, only disc folders and `.iso` discs.\n- The other RPCS3 port, which uses the same title ID, is left as a plain app.\n\nEverything from 01.200.000 (3D cases, theme browser, Select several and the rest) is in this build: [its notes](https://github.com/XeN-Made/Orion-Media-Center/releases/tag/01.200.000).\n\n### Links\n- Site: https://xen-made.github.io/Orion-Media-Center/\n- Questions and bug reports: [ORION Discord](https://discord.gg/SS7N7ukzQv), #bug-reports"
+        "published_at": "2026-12-21T19:07:07Z",
+        "notes": "A fix for covers that vanished. In a big library, PS5 and PS4 covers showed when ORION opened and some disappeared a few seconds later, every time. They stay now.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*); your settings, favourites and box art stay. A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### Fixed\n- **Vanishing covers**: with roughly a hundred or more PS5 and PS4 games, some covers disappeared a few seconds after ORION opened, and *Download HD picture* brought one back only until the next start. The pictures were on the console all along, so nothing needs downloading again.\n- **Your own pictures stay**: a picture you chose for a game is no longer replaced by the home screen's after ORION opens.\n- **Box art after quick scrolling**: covers passed at speed on a long shelf no longer stay empty.\n\nEverything from 01.201.000 (PS5SX3's PS3 games, PS3 case backs) and 01.200.000 (3D cases, theme browser and the rest) is in this build: [01.201.000's notes](https://github.com/XeN-Made/Orion-Media-Center/releases/tag/01.201.000), [01.200.000's notes](https://github.com/XeN-Made/Orion-Media-Center/releases/tag/01.200.000).\n\n### Links\n- Site: https://xen-made.github.io/Orion-Media-Center/\n- Questions and bug reports: [ORION Discord](https://discord.gg/SS7N7ukzQv), #bug-reports"
       },
       "pins": [
+        {
+          "tag": "01.201.000",
+          "asset": "PPSA99062.zip",
+          "size": 42646598,
+          "sha256": "f8303cfe41a520daeffc7a190fdf68ad94a731665925253ed15b1b7acf79ced6",
+          "content_version": "01.201.000",
+          "title_name": "ORION Media Center"
+        },
         {
           "tag": "01.200.000",
           "asset": "PPSA99062.zip",
@@ -6264,7 +6272,7 @@
         "saves",
         "sync"
       ],
-      "stars": 147,
+      "stars": 148,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
