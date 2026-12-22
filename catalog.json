@@ -620,16 +620,24 @@
       ],
       "stars": 2,
       "release": {
-        "tag": "01.000.130",
-        "asset": "Mediathek-PPSA66120-01.000.130.zip",
-        "size": 32911324,
-        "sha256": "27de3e441c3ced9d4795316e747a7f1f6d22a2bdca3b16d8cbb22fd18370c64c",
-        "content_version": "01.000.130",
+        "tag": "01.000.131",
+        "asset": "Mediathek-PPSA66120-01.000.131.zip",
+        "size": 32917440,
+        "sha256": "417eb931a56bfd4ce5d3672d71759abe2d10f5ddc55d67fb74cd9d20a73ee60d",
+        "content_version": "01.000.131",
         "title_name": "Mediathek",
-        "published_at": "2026-12-18T08:08:45Z",
-        "notes": "## Mediathek 1.3.0 (`01.000.130`)\n\nA Netflix-style library and player for your movies and series on the PS5. Put your films in a `movies` folder and your series in `tvshows` on the internal drive, a USB stick (now also one formatted as NTFS), extended storage or a NAS; Mediathek finds them, shows a billboard and shelves with their posters, fetches covers and descriptions from TMDB, and plays them. English and German.\n\n### What's new in 1.3.0\n\n- **NTFS drives.** A USB drive formatted as NTFS, which the PS5 does not mount, is read by the app itself: its `movies`, `TVShows` and other folders are found as on any drive, with their pictures and subtitles, and the films play and seek from it. Nothing is ever written to the drive. A film from it says *NTFS drive* on its details page. A second small helper (`mt-disk.elf`) passes the drive's bytes to the app, read-only; the NTFS reader follows EVO Player's.\n- **Fixed: TrueHD films** (5.1 or 7.1) no longer stay on the loading spinner.\n- **Fixed: a share or extra folder holding `Movies` and `TVShows`** now works as on a drive: the folders inside `Movies` are the collections, instead of one collection named \"Movies\".\n- **Leaving the player** with Circle makes the same soft, short click as the tabs, a little lower, instead of the second-long swell.\n\n### Features\n\n- **Home:** a billboard for the focused title, tinted by its colours, and one shelf at a time: Continue Watching, Recently Added, collections, one per genre, decades, All Movies and All Series.\n- **Movies and Series:** an eight-column grid, sortable by title, newest or year (R3), with search (Triangle). Series with seasons and episodes, the next episode in the player, and skip intro and recap.\n- **Details:** length, formats, score, genres and languages (sound and subtitles, also guessed from file names and subtitle text); L1/R1 step between titles.\n- **Player:** scrubber, seeking (hold left/right to seek faster), pause, audio-track and subtitle switching (the film's own and `.srt` files), a stream info panel. It remembers where you stopped; 92% counts as watched. H.264 and HEVC on the hardware decoder, AV1 through dav1d, HDR10 output on an HDR TV, tone mapping on an SDR one, surround sound.\n- **Library:** the internal drive, USB (exFAT, FAT32 and NTFS), extended storage, extra folders of your choice and SMB network shares.\n- **Settings:** Appearance, Playback, General, Library and About, saved as you change them.\n- **Automatic covers:** with a free TMDB key, posters, wallpapers and descriptions are fetched for titles that lack them. Pictures you put beside a film always win.\n\n### Good to know"
+        "published_at": "2026-12-22T21:32:18Z",
+        "notes": "## Mediathek 1.3.1 (`01.000.131`)\n\nA Netflix-style library and player for your movies and series on the PS5. Put your films in a `movies` folder and your series in `tvshows` on the internal drive, a USB stick (exFAT, FAT32 or NTFS), extended storage or a NAS; Mediathek finds them, shows a billboard and shelves with their posters, fetches covers and descriptions from TMDB, and plays them. English and German.\n\n### What's new in 1.3.1\n\n- **Firmware 14.xx.** The two helpers (`mt-scan.elf`, which lists the folders, and `mt-disk.elf`, which reads NTFS drives) are built with PS5 Payload SDK v0.50 instead of v0.42, so they can start on firmware 14.00, 14.10, 14.20 and 14.22. With v0.42 they stopped before doing anything on 14.xx, and the app found no films. Firmware 14.23 is not in v0.50 yet. Thanks to ZigZagBoi1 (#2).\n- Nothing else changed: the app behaves as in 1.3.0.\n\n### Good to know\n\n- Checked on the author's console, firmware **12.70**: everything works as before. **Not yet checked on 14.xx**, the firmware this release is for. Reports from 14.00 to 14.22 are welcome: does a scan find your films, and do NTFS drives show up?\n- Needs a PS5 that runs homebrew, with a loader that starts apps from `/data/homebrew` and an ELF loader on `127.0.0.1:9021`. Without it the app starts but finds nothing on the console's drives, NTFS drives included.\n- Your settings, resume points and covers carry over.\n- **Install:** download `Mediathek-PPSA66120-01.000.131.zip` below (check it against the `.sha256` file), unpack it and copy the `PPSA66120` folder to `/data/homebrew/` on the console. To update, copy the new folder over the old one. The README's Install section has the details.\n- **Building it yourself:** the setup script replaces a cached SDK from an older pin. Delete `assets/helper/mt-scan.elf` and `assets/helper/mt-disk.elf` once before running `make`, as make does not rebuild them for a new SDK.\n\nFull details in the [README](https://github.com/M0S4YSH3LL0/mediathek-ps5#readme) and the [CHANGELOG](https://github.com/M0S4YSH3LL0/mediathek-ps5/blob/01.000.131/CHANGELOG.md); what 1.3.0 brought (NTFS drives, the TrueHD fix and more) is in its [release](https://github.com/M0S4YSH3LL0/mediathek-ps5/releases/tag/01.000.130). Licensed GPL-3.0-or-later; see THIRD_PARTY_NOTICES.md."
       },
       "pins": [
+        {
+          "tag": "01.000.130",
+          "asset": "Mediathek-PPSA66120-01.000.130.zip",
+          "size": 32911324,
+          "sha256": "27de3e441c3ced9d4795316e747a7f1f6d22a2bdca3b16d8cbb22fd18370c64c",
+          "content_version": "01.000.130",
+          "title_name": "Mediathek"
+        },
         {
           "tag": "01.000.120",
           "asset": "Mediathek-PPSA66120-01.000.120.zip",
@@ -660,14 +668,6 @@
           "size": 32050036,
           "sha256": "6a6599db02f474163504464182dfbd8debd411b5c54cbd6da95c75651bb1001e",
           "content_version": "01.000.090",
-          "title_name": "Mediathek"
-        },
-        {
-          "tag": "01.000.080",
-          "asset": "Mediathek-PPSA66120-01.000.080.zip",
-          "size": 31999745,
-          "sha256": "d0e9620a4c50b38cf9273a467bc8fe6dfe20643bc14da6d70f8bcd5979158c1a",
-          "content_version": "01.000.080",
           "title_name": "Mediathek"
         }
       ]
@@ -999,7 +999,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 31,
+      "stars": 32,
       "release": {
         "tag": "v1.0.28",
         "asset": "Crux2-v1.0.28.zip",
@@ -1071,7 +1071,7 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 44,
+      "stars": 45,
       "release": {
         "tag": "v1.4.5",
         "asset": "PSFlyCast-v1.4.5.zip",
@@ -2035,7 +2035,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 226,
+      "stars": 225,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2628,18 +2628,26 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 255,
+      "stars": 254,
       "release": {
-        "tag": "v2.7.1",
+        "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
-        "size": 321382117,
-        "sha256": "ea9215ef423c4fe6208d7b0249cec150cb2544d5617f20c6b76da38a2e015a14",
-        "content_version": "02.007.001",
+        "size": 321381571,
+        "sha256": "66620100e2711f5da24fe4bb1acafc8b2a9dc530a147d1924051656830668f16",
+        "content_version": "02.007.002",
         "title_name": "PC5",
-        "published_at": "2026-12-21T20:12:49Z",
-        "notes": "PC5 2.7.1 makes **reporting through your GitHub account** count straight away, adds **where each report stands** to **My reports**, and makes sure that **only consoles linked to GitHub** move a game's place in the compatibility list.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\n### New\n\n- **Linking counts straight away** (**Settings › Network › GitHub account**): once you link your account, issues you open on GitHub's site are accepted, even before you've reported anything from PC5. GitHub confirms the link; PC5's results server keeps only a fingerprint of your account name, never the name or your sign-in. Unlinking removes it.\n- **My reports shows where each report stands**: \"Being looked at\", \"Fix out in 2.7.2 — please test\", \"Fixed\" or \"Closed\". PC5 tells you as it opens when a fix for one of your games is out, and reports you made from another console are listed too.\n\n### Changed\n\n- **Only linked consoles change the compatibility list**: anonymous results still add a game that starts to **Needs testing** and move it up after about 10 minutes of play, but only consoles linked to GitHub can mark a game as not working or under investigation, or close its issue as fixed.\n- **Issues need a linked account**: issues opened on GitHub by an account that isn't linked to PC5 are closed with the steps to link it, and open again once it is. The Report screen and the GitHub account screen now say so.\n- **Fewer duplicate issues**: a report about a game that already has an open issue is added to that issue instead of opening a new one.\n- **Asking for what's missing**: an issue without a log is asked for one and closed after 2 days without a reply; when a fix is out, its reporters are asked to test it, and the issue closes once their console plays the game well on that version.\n- **Regressions are marked**: an issue for a game that played well on an earlier PC5 is labelled **regression** with the version it last worked on.\n- **Mainly housekeeping update.**\n<!-- pc5-update-from: 2.7.0 -->"
+        "published_at": "2026-12-22T16:26:29Z",
+        "notes": "PC5 2.7.2 fixes **PC5 crashing as it opens once a GitHub account is linked**. If you linked your account in 2.7.0 or 2.7.1, please update.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\nIf PC5 closes before you can update: turn off the console's internet, open PC5, unlink the account in **Settings › Network › GitHub account**, turn the internet on again and update. Then link your account again.\n\n### Fixed\n\n- **PC5 crashed soon after opening, or after leaving a game, on a console linked to GitHub** (#1040): it read the results server's answer after its memory had been freed. Offline or unlinked consoles weren't affected. Your link is kept: there's nothing to delete.\n- **Report a problem** could crash PC5 the same way.\n- **Confirmed problems of 4 or more of your games** were left out when PC5 asked the results server about them.\n\n<!-- pc5-update-from: 2.7.0 -->"
       },
       "pins": [
+        {
+          "tag": "v2.7.1",
+          "asset": "PPSA11018.zip",
+          "size": 321382117,
+          "sha256": "ea9215ef423c4fe6208d7b0249cec150cb2544d5617f20c6b76da38a2e015a14",
+          "content_version": "02.007.001",
+          "title_name": "PC5"
+        },
         {
           "tag": "v2.7.0",
           "asset": "PPSA11018.zip",
@@ -2670,14 +2678,6 @@
           "size": 328354255,
           "sha256": "5af9d221c26af8807c35efe63a679aec98f9458570770477266fceb5ad6a387a",
           "content_version": "02.006.000",
-          "title_name": "PC5"
-        },
-        {
-          "tag": "v2.5.5",
-          "asset": "PPSA11018.zip",
-          "size": 328048027,
-          "sha256": "4004ce27d7969a22b3cb5bf23d279db448b4c44a52d87f2aa0424fbaf9df1179",
-          "content_version": "02.005.005",
           "title_name": "PC5"
         }
       ]
@@ -2732,7 +2732,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1165,
+      "stars": 1166,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2835,7 +2835,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1751,
+      "stars": 1752,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -4009,7 +4009,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 68,
+      "stars": 69,
       "release": {
         "tag": "01.000.330",
         "asset": "PPSA99874.zip",
@@ -5844,7 +5844,7 @@
         "library",
         "box-art"
       ],
-      "stars": 53,
+      "stars": 54,
       "release": {
         "tag": "01.202.000",
         "asset": "PPSA99062.zip",
