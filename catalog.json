@@ -1422,7 +1422,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 432,
+      "stars": 433,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1733,7 +1733,7 @@
         "file-manager",
         "tool"
       ],
-      "stars": 22,
+      "stars": 23,
       "release": {
         "tag": "v1.3",
         "asset": "chiral-ftp-ps5-1.3.zip",
@@ -2740,7 +2740,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1168,
+      "stars": 1170,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2813,7 +2813,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 271,
+      "stars": 272,
       "release": {
         "tag": "v0.3.0",
         "asset": "prospero-win-v0.3.0.zip",
@@ -2843,7 +2843,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1752,
+      "stars": 1754,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -5219,7 +5219,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 15,
+      "stars": 16,
       "release": {
         "tag": "01.000.220",
         "asset": "SmartTube-PPSA98260.zip",
@@ -6280,7 +6280,7 @@
         "saves",
         "sync"
       ],
-      "stars": 150,
+      "stars": 151,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
