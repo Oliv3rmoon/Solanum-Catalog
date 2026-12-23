@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 66,
+      "stars": 67,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -1144,18 +1144,26 @@
         "wii",
         "dolphin"
       ],
-      "stars": 269,
+      "stars": 268,
       "release": {
-        "tag": "v5.0",
-        "asset": "Porpoise-5.0.zip",
-        "size": 27874171,
-        "sha256": "e373d6f7e83d4a892141928b9f1c25ab7918cd320db262c9fdcd1767345d5b3a",
-        "content_version": "05.000.000",
+        "tag": "v5.1",
+        "asset": "Porpoise-5.1.zip",
+        "size": 28678981,
+        "sha256": "ecf63bc341286e43438ff0e2bd18fa12548da15b1c6959f0cd4dd734d8c0895f",
+        "content_version": "05.100.000",
         "title_name": "Porpoise",
-        "published_at": "2026-11-30T16:01:11Z",
-        "notes": "<p align=\"center\"><img src=\"https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/raw/Main/docs/images/banner.png\" alt=\"Porpoise\" width=\"100%\"></p>\n\n**Porpoise 5.0**\n\nReal Wii Remotes, GameCube controllers, up to four PlayStation Moves, SMAA, Lossless Scaling frame generation, Dynamic Resolution, and less stutter the first time you play.\n\n### Controllers\n- **Real Wii Remotes** through a **Mayflash DolphinBar** (mode 4): up to four, with their Nunchuk, Classic Controller, MotionPlus, pointer, motion, rumble and speaker\n- **Controllers & Accessories**, a new page with a live test of every controller and accessory, and what to do when something doesn't work\n- **GameCube controllers:** Nintendo's **GameCube adapter** (or a Mayflash in Wii U mode) for four real controllers with rumble, and the **Switch 2's GameCube controller** by USB or Bluetooth\n- **Up to four PlayStation Moves straight from the PS5**, no Move Management needed (it still works as a fallback). Each player's ball gets its own color\n- **Trigger Press Point** for L2 and R2: how far they go down before they count as a press\n\n### Picture and speed\n- **SMAA** and **SMAA Ultra** in Settings → Video and the in-game menu: far cleaner edges than Smooth Edges, much cheaper than MSAA or SSAA\n- **Lossless Scaling frame generation** (Settings → Video → Frame Generation Method), ported by swordpdf. Use your own `Lossless.dll` with **Import Lossless.dll from USB**. Nothing of Lossless Scaling ships with Porpoise\n- **Frame Generation Quality:** Auto, Best or Fast. Fast is much cheaper at 4K\n- **Dynamic Resolution:** when the graphics slow a game down, the internal resolution steps down a notch, and back up once there's room. Each game starts where it settled last time\n- **Shared shader lists:** each game's list downloads with the covers and joins yours when the game starts, so effects don't stutter the first time. **Settings → About → Share Shader Lists** copies yours to a USB drive to send in\n- **PS5 Pro found on its own:** Auto Boost uses a game's Pro picks\n- **Auto Boost picks** for Punch-Out!! and WWE Day of Reckoning 2: 720p with Dynamic Resolution (1080p on a Pro)\n\n### Sound\n- **5.1 surround sound** (Dolby Pro Logic II) in Settings → Audio, from **DaniTG**\n\n### Everything else\n- **What's New in 5.0** at the first start\n- **Compatibility notes:** how a game runs on PS5, at the top of its Auto Boost. The full list is on [the compatibility page](https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/blob/Main/docs/compatibility.md)\n- **Report This Game:** scan the code to open a GitHub issue with the game, the problem and your version filled in\n- **Swedish**, from **yeager**, and **every language complete**: all 16 have every text"
+        "published_at": "2026-12-23T05:51:01Z",
+        "notes": "<p align=\"center\"><img src=\"https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/raw/Main/docs/images/banner.png\" alt=\"Porpoise\" width=\"100%\"></p>\n\n**Porpoise 5.1**\n\nYour phone as a Wii Remote, Switch controllers, a new in-game menu, and an easier way to set up every controller.\n\n### Your phone as a Wii Remote\n- **Scan a code and play.** A phone on the same Wi-Fi becomes a Wii Remote that fills its screen. Nothing to install\n- **It points, tilts and swings:** aim with the phone or with a finger, and the game feels the phone's own motion\n- **Sideways too:** turn the phone on its side for games that hold the Remote that way\n- **Up to four phones**, iPhone and Android, in the phone's own language\n- The guide: [docs/phone-remote.md](https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/blob/Main/docs/phone-remote.md)\n\n### More controllers\n- **Switch Pro Controller** by USB cable, and the **8BitDo USB Wireless Adapter 2** set to Switch\n- **Switch 2 Pro Controller and Joy-Con 2**, by cable or over a USB Bluetooth adapter. One Joy-Con held sideways, or a pair\n- **Add a Controller** in Settings → Controls: every way to play on one screen, what's connected now, and the steps for each\n- **Real Wii Remotes, step by step:** the Wii Remote page shows what Porpoise sees at each step, from the DolphinBar to the sensor bar's two dots\n- **Phone** in the Controller Hub, next to the DualSense, the Move and the Wii Remote\n\n### In a game\n- **A new in-game menu:** a wide panel with your save states large beside it, and each setting explained as you move through them\n- **Or a dock:** a row of buttons along the bottom. Pick either in Settings → Interface → In-Game Menu\n- **FPS Counter** in each theme's look, with an **Advanced** view: frame time, a chart, the lowest rate, resolution and frame generation. **FPS Counter Position** puts it in any corner, or the top or bottom center\n\n### Performance and stability\n- **Games run faster on PS5 and PS5 Pro:** the emulator is built to do more with the same console. Demanding games gain the most\n- **Wii games are lighter on the processor:** less work goes on in the background while you play\n- **Steadier frame pacing** that rests the processor between frames\n- Wii games that stopped at a black screen on their second start now start every time\n- A quicker start, and menus that move instead of jump\n- **Enhancements** is its own tab in Settings and in each game's settings, with the picture options first, then Riptide Boost and the CPU clock\n- Cleaner pop-ups in every theme, and a new What's New screen"
       },
       "pins": [
+        {
+          "tag": "v5.0",
+          "asset": "Porpoise-5.0.zip",
+          "size": 27874171,
+          "sha256": "e373d6f7e83d4a892141928b9f1c25ab7918cd320db262c9fdcd1767345d5b3a",
+          "content_version": "05.000.000",
+          "title_name": "Porpoise"
+        },
         {
           "tag": "v4.5",
           "asset": "Porpoise-4.5.zip",
@@ -1414,7 +1422,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 431,
+      "stars": 432,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1908,7 +1916,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 939,
+      "stars": 942,
       "release": {
         "tag": "v0.12.0",
         "asset": "ps5lm-app-v0.12.0.zip",
@@ -2585,7 +2593,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 430,
+      "stars": 431,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2805,7 +2813,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 270,
+      "stars": 271,
       "release": {
         "tag": "v0.3.0",
         "asset": "prospero-win-v0.3.0.zip",
@@ -2835,7 +2843,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1752,
+      "stars": 1751,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
