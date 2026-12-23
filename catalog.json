@@ -618,7 +618,7 @@
         "video",
         "library"
       ],
-      "stars": 2,
+      "stars": 3,
       "release": {
         "tag": "01.000.131",
         "asset": "Mediathek-PPSA66120-01.000.131.zip",
@@ -1971,18 +1971,26 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 41,
+      "stars": 42,
       "release": {
-        "tag": "build32",
-        "asset": "PSSwanStation-PS5-PPSA99248-build32.zip",
-        "size": 38670703,
-        "sha256": "6ef563f64c47202886316ae0283cf61099a9522c5b669062387a7b6353c13d33",
-        "content_version": "01.032.000",
+        "tag": "build33",
+        "asset": "PSSwanStation-PS5-PPSA99248-build33.zip",
+        "size": 38714304,
+        "sha256": "1f7fa07ca78808962f6c92f7d419f2c9bb85f5d96dd99785b26c0f3821706305",
+        "content_version": "01.033.000",
         "title_name": "PSSwanStation",
-        "published_at": "2026-12-22T13:57:08Z",
-        "notes": "# PSSwanStation build 32\n\n## New in build 32\n\n### Added\n\n- **Texture packs of `texpage-….png` pictures** (made for newer DuckStation releases, issue 9), with the Vulkan renderer and \"HD Texture Packs\" on. How the names' hashes are made was learned on the console with a hash finder. A shape is given its picture when its texels and palette match a name; when only the neighbours of a texture differ from what the pack's maker saw (portraits, for one), it is still found by the texels it matched before, or by its palette when the pack agrees on one picture for it. Packs of texture blocks and of whole uploads work as before. The hash finder stays as a diagnosis: with \"Write Out Texture Blocks\" on too, the boot log says which of a pack's names the game's textures give, and why a picture is not shown.\n- **Texture packs keep all of their detail** with every texture filter: with Bilinear, JINC2 (the Beautiful preset's) and xBR their pictures came out blurred or hatched. Drawn smaller than they are, they are averaged and no longer speckle, and their right and bottom edges are drawn whole.\n- **Texture block packs (`block-….png`) on large shapes**: a shape reading more than 2 x 2 blocks of a texture, up to a whole page, shows the pack's pictures too, and \"Write Out Texture Blocks\" writes its blocks out. It kept the game's own texture before (issue 12, proposed by Anostraca).\n- **Green Edge Removal** (Settings, Graphics, Textures; off at first): for a game whose 2D backgrounds get thin green lines with a texture filter (Bilinear, JINC2, xBR). Switch it on for that game only: one that draws in pure green would lose it.\n- **Data Location, \"A folder of my choice\"** (Settings, Saving, Storage; issue 10; after OGBox's Data folder, OGBox by Press5elect): any folder on the console's storage, a USB drive, `/mnt/ext0` or the M.2 storage (`/mnt/ext1`), picked in a folder browser that can also make a `PSSwanStation` folder there. Your files are copied into it once, at the next start. When its drive is not plugged in, the title's folder is used, and that is said.\n\n### Changed\n\n- **Settings, Library, Sources, Data Folders** says where to move all of the files: Settings, Saving, Storage, Data Location.\n- **The folder browser** can make a folder in the one it shows (\"Make a Folder Named PSSwanStation Here\").\n\n### Fixed\n\nPicture:\n\n- **The internal resolution changed while a game runs** is drawn at. It went on at the old one until the next start, and Adaptive Resolution Scale had no effect for the same reason.\n- **Downsampling \"Adaptive\"** ended the emulator, or gave a wrong picture.\n- **Shaded and lit surfaces** were a little too dark with the Vulkan renderer, at every resolution: colours were cut off where the console rounds them."
+        "published_at": "2026-12-23T08:31:26Z",
+        "notes": "# PSSwanStation build 33\n\n## New in build 33\n\nMost of this build comes from reading the whole code for faults, and from comparing the emulator with recordings of a console.\n\n### Added\n\n- **More of the texture packs made for newer DuckStation releases** (issue 9; Vulkan, \"HD Texture Packs\" on): pictures named `texupload-…`, and those with `STP4` or `STP8` in their names, for textures drawn semi-transparent. Both were passed over without a word, so a title screen's picture or a menu's cursor stayed as the game has it. The boot log says when a pack has names of a kind that is not read.\n- **Settings, Library, Sources, Data Folder** opens the folder browser; it was only text (issue 10). It chooses the same folder as Data Location's \"A folder of my choice\". Both say that games are not copied.\n- **A `.chd` made from another** (a \"parent\") opens when the other is in the same folder, and the sub-channel some `.chd` files keep is used.\n- **A BIOS file that no PlayStation is known to have** is named on the screen when a game starts; OpenBIOS took its place without a word.\n\n### Changed\n\n- **Less work for the processor**: the recompiler reads and writes the game's main memory by itself. About 20 percent less in the scenes measured on a PC, with the same result to the byte. It leaves more for overclocking, run-ahead and fast forward.\n- **The graphics driver (RADV)** takes Mesa main of 2026-12-22 and PS5_Mesa's newest fixes, by Mihawk, for this GPU's geometry stages. The payload SDK is at its newest.\n- **Newer libraries**: FFmpeg 9.1, libsmb2 and libnfs of 2026-12-22, and the game and cheat database of 2026-12-21. A share's sign-in takes its random numbers from the console's own source.\n- **Films are decoded with the console's own arithmetic.** \"Use Old MDEC Routines\" is now only for texture packs that replace pictures in video memory, and used only with one.\n- **\"Preload Texture Replacements\"** also reads the pictures of blocks and pages, up to 256 MB (off by default). Later discs of a game use the first disc's pack when they have none, a folder `dumps` is left out as `dump` is, and a picture that cannot be read is tried once.\n- **Only what the PS5 needs is left in the source**: SwanStation's OpenGL and Direct3D renderers, its ARM recompilers and its other platforms are gone. What the title does is the same.\n\n### Fixed\n\nSaves, memory cards and your files:\n\n- **A save state loaded while the game was saving** put half of the new save into the memory card's file. The file keeps the whole save it had. Rewinding could do the same.\n- **Loading a save state keeps the memory card you have now.** The old card came back with the state, and the game's next save wrote it over the file."
       },
       "pins": [
+        {
+          "tag": "build32",
+          "asset": "PSSwanStation-PS5-PPSA99248-build32.zip",
+          "size": 38670703,
+          "sha256": "6ef563f64c47202886316ae0283cf61099a9522c5b669062387a7b6353c13d33",
+          "content_version": "01.032.000",
+          "title_name": "PSSwanStation"
+        },
         {
           "tag": "build31",
           "asset": "PSSwanStation-PS5-PPSA99248-build31.zip",
@@ -2013,14 +2021,6 @@
           "size": 38158910,
           "sha256": "190c48f5bd8583d92c5989644a9ad39ee1b5c5cb903f3e09102b3e17f3292d22",
           "content_version": "01.028.000",
-          "title_name": "PSSwanStation"
-        },
-        {
-          "tag": "build27",
-          "asset": "PSSwanStation-PS5-PPSA99248-build27.zip",
-          "size": 38127723,
-          "sha256": "adcfe285f1f015402a555929cbb90d7565097ec25b6c21063399cae9afd55aa1",
-          "content_version": "01.027.000",
           "title_name": "PSSwanStation"
         }
       ]
@@ -2636,7 +2636,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 254,
+      "stars": 255,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2740,7 +2740,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1166,
+      "stars": 1168,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2843,7 +2843,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1751,
+      "stars": 1752,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -5442,7 +5442,7 @@
         "streaming",
         "pc"
       ],
-      "stars": 10,
+      "stars": 11,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99350.zip",
@@ -5482,7 +5482,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 49,
+      "stars": 51,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
