@@ -1482,7 +1482,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 573,
+      "stars": 575,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1916,7 +1916,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 942,
+      "stars": 943,
       "release": {
         "tag": "v0.12.0",
         "asset": "ps5lm-app-v0.12.0.zip",
@@ -2593,7 +2593,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 431,
+      "stars": 432,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2740,7 +2740,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1170,
+      "stars": 1172,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2843,7 +2843,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1754,
+      "stars": 1755,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -4092,17 +4092,25 @@
       ],
       "stars": 2,
       "release": {
-        "tag": "01.000.001",
-        "asset": "Pulse-01.000.001.zip",
-        "size": 12865813,
-        "sha256": "243fddf6375a961e3049ea636e66b39db6844c493a805fe15d339f7fb539b0e9",
-        "content_version": "01.000.001",
+        "tag": "01.000.003",
+        "asset": "Pulse-01.000.003.zip",
+        "size": 12928698,
+        "sha256": "e7ee597c1bd37b690f8710c219af1799b6007b6b4b6b10b29e665fe6ea1961f2",
+        "content_version": "01.000.003",
         "title_name": "Pulse",
         "prerelease": true,
-        "published_at": "2026-11-09T19:03:53Z",
-        "notes": "Fixes \"No songs found\" when Pulse is installed on the console's internal storage (issue #1). Internal storage is where ProsperoStore installs by default, and a USB drive is no longer needed.\n\n**Changes**\n- Songs are now found on internal installs (`/data/homebrew/PPSA99993`) as well as USB. Tested on one PS5 from both.\n- If the folder cannot be listed, the game now falls back to `index.txt` as intended.\n\n**Where to keep your own music**\nKeep it outside the game's folder. A store update replaces the whole `PPSA99993` folder (the old one is kept in `prosperostore/previous` only until the next update) and an uninstall deletes it. **If you have added songs to `assets/songs`, move them before updating.**\n- Running from USB: a `songs` folder at the top of the drive, for example `/mnt/usb0/songs`.\n- Running from internal storage: while Pulse is running, FTP them to `/mnt/sandbox/PPSA99993_000/download0/songs`. This space is limited to about 250 MB.\n\nThen choose **Options, Rescan Music**.\n\n**Known limits**\n- The headset code uses firmware 13.60 offsets only; on other firmware Pulse starts in the flat TV view\n- Sense controller haptics are not available yet\n- The PS5 still needs both controllers connected and charged, even for one-handed play\n\n**Install**: install from ProsperoStore, or unzip and copy the `PPSA99993` folder to `/data/homebrew/PPSA99993` (or a USB drive, for example `/mnt/usb0/PPSA99993`), start the jailbreak, mount it and launch Pulse.\n\nSHA-256 of `Pulse-01.000.001.zip`: `243fddf6375a961e3049ea636e66b39db6844c493a805fe15d339f7fb539b0e9`"
+        "published_at": "2026-12-24T00:27:58Z",
+        "notes": "Much smoother with the 3D background on. If you have 01.000.002, please update.\n\n**Fixed**\n- The 3D background slowed busy songs to about 36 to 50 frames a second. Measured on a PS5 Pro in a busy part of a song, it now holds 60, even with the stage on and effects at 10\n- The flat background is lighter too\n- Both look the same as before\n\n**We need your feedback, especially on other firmware**\n- Only tested on one PS5 Pro with firmware 13.60. Other firmware from 5.50 up, and the standard PS5, are untested\n- Please say whether it works, with your console and firmware: on its ProsperoStore page or at https://github.com/shwan-ps5/pulse/issues\n- If the headset does not start, Pulse shows a flat picture on the TV. That is worth reporting too\n\n**If it does not run smoothly**\n- With everything on, even a PS5 Pro has little time to spare, so a standard PS5 may need lighter settings\n- In **Options, Visuals**, lower the effects level or turn off the stage or the background. The stage and background start switched off on the console\n\n**Known limits**\n- The controllers do not vibrate yet\n- The PS5 needs both controllers connected and charged, even for one-handed play\n\n**Updating**: a store update replaces the whole `PPSA99993` folder. If you put songs in `assets/songs`, move them first. Songs in `/mnt/usb0/songs` are not touched.\n\n**Install**: from ProsperoStore, or unzip and copy the `PPSA99993` folder to `/data/homebrew/PPSA99993` (or a USB drive, for example `/mnt/usb0/PPSA99993`), start the jailbreak, mount it and launch Pulse.\n\nSHA-256 of `Pulse-01.000.003.zip`: `e7ee597c1bd37b690f8710c219af1799b6007b6b4b6b10b29e665fe6ea1961f2`"
       },
       "pins": [
+        {
+          "tag": "01.000.001",
+          "asset": "Pulse-01.000.001.zip",
+          "size": 12865813,
+          "sha256": "243fddf6375a961e3049ea636e66b39db6844c493a805fe15d339f7fb539b0e9",
+          "content_version": "01.000.001",
+          "title_name": "Pulse"
+        },
         {
           "tag": "01.000.000",
           "asset": "Pulse-01.000.000.zip",
@@ -5854,16 +5862,24 @@
       ],
       "stars": 54,
       "release": {
-        "tag": "01.202.000",
+        "tag": "01.300.000",
         "asset": "PPSA99062.zip",
-        "size": 42648317,
-        "sha256": "e039606cce6f16f80def0e60129ed5683e5cfe7e14e492cadad4084c6a89465b",
-        "content_version": "01.202.000",
+        "size": 43152009,
+        "sha256": "c5df8f74ceeac6f3c8ed79778b532b935f9e86aae9333ef9c85a42a8e160b7c8",
+        "content_version": "01.300.000",
         "title_name": "ORION Media Center",
-        "published_at": "2026-12-21T19:07:07Z",
-        "notes": "A fix for covers that vanished. In a big library, PS5 and PS4 covers showed when ORION opened and some disappeared a few seconds later, every time. They stay now.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*); your settings, favourites and box art stay. A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### Fixed\n- **Vanishing covers**: with roughly a hundred or more PS5 and PS4 games, some covers disappeared a few seconds after ORION opened, and *Download HD picture* brought one back only until the next start. The pictures were on the console all along, so nothing needs downloading again.\n- **Your own pictures stay**: a picture you chose for a game is no longer replaced by the home screen's after ORION opens.\n- **Box art after quick scrolling**: covers passed at speed on a long shelf no longer stay empty.\n\nEverything from 01.201.000 (PS5SX3's PS3 games, PS3 case backs) and 01.200.000 (3D cases, theme browser and the rest) is in this build: [01.201.000's notes](https://github.com/XeN-Made/Orion-Media-Center/releases/tag/01.201.000), [01.200.000's notes](https://github.com/XeN-Made/Orion-Media-Center/releases/tag/01.200.000).\n\n### Links\n- Site: https://xen-made.github.io/Orion-Media-Center/\n- Questions and bug reports: [ORION Discord](https://discord.gg/SS7N7ukzQv), #bug-reports"
+        "published_at": "2026-12-24T01:01:14Z",
+        "notes": "ORION 1.3: quicker in big libraries and sturdier everywhere. Tabs and systems switch several times quicker, a scan for emulators no longer holds the screen, and a damaged picture or song can no longer crash ORION. It comes out of a full check of the code, with every fix pinned by a test.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*); your settings, favourites and box art stay. A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n**Speed**\n- **Quicker tabs**: switching tabs and systems is several times quicker in a big library. All the tabs are counted in one go, and games kept on a server are checked a folder at a time.\n- **Scan without the wait**: Settings, Emulators, *Scan for emulators* works in the background. The screen keeps moving, and a note says what it found.\n- **Pictures without a pause**: icons of titles that join while ORION runs, wide covers and the disc in the launch scene are read in the background instead of holding the screen.\n- **Room for a long library**: at most 512 games' covers stay in memory instead of every one you have passed; the others come back when they are in view again.\n- **A lighter start**: ORION asks the console for one file size per copied picture instead of listing its folder, and fetches new pictures first.\n\n**Library**\n- **A disc goes whole**: deleting a game kept as a sheet with tracks (`.cue`, `.gdi`, `.ccd`, `.mds`) erases the tracks it names too, and the question lists them.\n- **Clearer delete questions**: what is erased and that it cannot be undone come first and the names last, a long path shows whole, and the two answers stack where a label would be cut (German, Hungarian, Spanish, the Pixel theme).\n- **A safer HD picture**: *Download HD picture* keeps the picture you have until the new one has arrived, and a note says how it went.\n- **Accents in every theme**: Pixel, Sketch and Blueprint show accented letters instead of a question mark.\n\n### Fixed\n- **Damaged files**: a picture that claims an enormous size, or a damaged song, can no longer crash ORION or use up its memory. The Ogg decoder is updated (stb_vorbis 1.22 to 1.25).\n- **HD pictures marked missing**: one failed copy no longer marks a game's HD picture as missing for good; ORION asks again after 12 hours.\n- **Memory on a rescan**: scanning again no longer leaks the pictures of emulator games, and their cases keep their spine colour.\n- **Sharper pictures after launch** no longer wait behind the covers."
       },
       "pins": [
+        {
+          "tag": "01.202.000",
+          "asset": "PPSA99062.zip",
+          "size": 42648317,
+          "sha256": "e039606cce6f16f80def0e60129ed5683e5cfe7e14e492cadad4084c6a89465b",
+          "content_version": "01.202.000",
+          "title_name": "ORION Media Center"
+        },
         {
           "tag": "01.201.000",
           "asset": "PPSA99062.zip",
