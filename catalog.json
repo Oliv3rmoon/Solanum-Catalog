@@ -1144,7 +1144,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 268,
+      "stars": 271,
       "release": {
         "tag": "v5.1",
         "asset": "Porpoise-5.1.zip",
@@ -1422,7 +1422,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 433,
+      "stars": 434,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1482,7 +1482,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 575,
+      "stars": 578,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1809,7 +1809,7 @@
         "controller",
         "tester"
       ],
-      "stars": 7,
+      "stars": 8,
       "release": {
         "tag": "01.000.000",
         "asset": "PPSA98766.zip",
@@ -1916,18 +1916,26 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 943,
+      "stars": 945,
       "release": {
-        "tag": "v0.12.0",
-        "asset": "ps5lm-app-v0.12.0.zip",
-        "size": 38399058,
-        "sha256": "c6e512fed9ae8a00dc89bef0e922d456f0f2b48a376720676890d155a12dd64b",
-        "content_version": "01.012.000",
+        "tag": "v0.13.0",
+        "asset": "ps5lm-app-v0.13.0.zip",
+        "size": 38417047,
+        "sha256": "5006b7185124a267aa961a2dcb8547595d6235401669687a6be29699394f3760",
+        "content_version": "01.013.000",
         "title_name": "PS5LM",
-        "published_at": "2026-12-18T13:03:53Z",
-        "notes": "PS5LM 0.12.0 adds USB keyboard, mouse and HDMI-CEC remote input on the console. It also expands Fleet support, changes how the app budgets memory, and reuses matching system and tool prompts across conversations.\n\n**Validation** — The [release build](https://github.com/cobanov/PS5LM/actions/runs/50295969057) passed cross-compilation, static package checks and build attestation verification. Installation, upgrades and model inference on a physical PS5 have not been tested for this build. Back up your settings before upgrading. The [previous release](https://github.com/cobanov/PS5LM/releases/tag/v0.11.0) remains available.\n\n### Install or update\n\nDownload `ps5lm-app-v0.12.0.zip` and its `.sha256` file. Run `sha256sum -c ps5lm-app-v0.12.0.zip.sha256` from the download folder. Extract the ZIP and copy the `PPSA99575` folder into `/data/homebrew`. To upgrade, replace the old application folder. Keep your models, settings and downloads in `/data/PS5LM`.\n\nSome FTP clients reset permissions. If the app stops at launch, check that `eboot.bin` and `sce_module/libc.prx` inside the title folder both have mode 755. See [the installation guide](https://github.com/cobanov/PS5LM/tree/v0.12.0#try-it) for console requirements and [#169](https://github.com/cobanov/PS5LM/issues/169) for the field report.\n\nThe title ID stays `PPSA99575`. The console version is `01.012.000`. [ProsperoStore](https://prosperostore.net/app/PPSA99575/) tracks the app separately. Check the version on its page before installing.\n\n### Highlights\n\n- Use a USB keyboard or mouse, or a supported TV remote, on the dashboard. On PS5 Pro the title requests a larger memory budget.\n- The model planner accounts for split files and model-specific memory, allows asymmetric q8_0/q4_0 KV cache types and recalculates Market plans. See [#163](https://github.com/cobanov/PS5LM/pull/163).\n- The server can reuse matching system and tool prefixes after a restart. The bundled FTP server groups writes into 4 MiB blocks. See [#159](https://github.com/cobanov/PS5LM/pull/159) and [#133](https://github.com/cobanov/PS5LM/pull/133).\n- Experimental Fleet now supports more single-file models, manual splits and worker controls. [Fleet setup and limitations](https://github.com/cobanov/PS5LM/blob/v0.12.0/docs/FLEET.md).\n- Fixes address File tools startup, projector selection, download verification and Qwen prompt reuse.\n\n[Full changelog](https://github.com/cobanov/PS5LM/blob/v0.12.0/CHANGELOG.md) · [Source](https://github.com/cobanov/PS5LM)\n\nSHA256 for the ZIP is `c6e512fed9ae8a00dc89bef0e922d456f0f2b48a376720676890d155a12dd64b`."
+        "published_at": "2026-12-24T11:02:32Z",
+        "notes": "PS5LM 0.13.0 is a safety and repair release. Gemma 4 loads again, saved prompts survive a restart, settings and downloads survive a crash, and other websites can no longer use the console from your browser.\n\n**If you run v0.12.0, update.** By its code, v0.12.0 ends while it loads Gemma 4, and with the file tools off any web page open on your network can send chats to the console and read the answers.\n\n**Validation.** The [release build](https://github.com/cobanov/PS5LM/actions/runs/51566336048) passed cross-compilation, static package checks and build attestation. This ZIP was then installed on a PS5 Slim (software 13.60) over an older version: it starts, serves the chat page, answers with Qwen3.5 0.8B and 9B, and Gemma 4 E4B loads and reads an image. The settings, download queue, file tools, API key and disk cache tests ran on earlier builds of the same code. PS5 Pro and USB input were not tested.\n\n### Install or update\n\nDownload `ps5lm-app-v0.13.0.zip` and its `.sha256` file. Run `sha256sum -c ps5lm-app-v0.13.0.zip.sha256` from the download folder. Extract the ZIP and copy the `PPSA99575` folder into `/data/homebrew`. To upgrade, replace the old application folder. Keep your models, settings and downloads in `/data/PS5LM`.\n\nSome FTP clients reset permissions. If the app stops at launch, check that `eboot.bin` and `sce_module/libc.prx` inside the title folder both have mode 755. See [the installation guide](https://github.com/cobanov/PS5LM/tree/v0.13.0#try-it) for console requirements.\n\nThe title ID stays `PPSA99575`. The console version is `01.013.000`. The [previous release](https://github.com/cobanov/PS5LM/releases/tag/v0.12.0) remains available.\n\n### What may work differently\n\n- **A web client hosted on another address is refused** until you put its address in `LLAMA_ARG_CORS_ORIGINS`. Programs that call the API are not affected.\n- **The console answers only to its IP address or a local name** (`ps5`, `ps5.local`, `.lan`, `.ts.net` and similar). A public domain name needs an API key or an entry in `LLAMA_ARG_CORS_ORIGINS`.\n- **Chat models pick tokens on the GPU by default** ([#150](https://github.com/cobanov/PS5LM/pull/150)), and models with a built-in draft use it when it fits ([#152](https://github.com/cobanov/PS5LM/pull/152)).\n\n### Highlights\n\n- **Gemma 4 loads again.**\n- **The disk prompt cache survives a restart.** Before, every start removed it. On a PS5 a 2,847 token chat comes back in 32 ms, not 710 ms (Qwen3.5 0.8B). Prompts saved by an older version are not kept.\n- **Settings and the download queue survive a crash or a power loss**, and a damaged queue no longer crashes the app at every start.\n- **An optional API key**: Settings > Chat > API key. It is off by default."
       },
       "pins": [
+        {
+          "tag": "v0.12.0",
+          "asset": "ps5lm-app-v0.12.0.zip",
+          "size": 38399058,
+          "sha256": "c6e512fed9ae8a00dc89bef0e922d456f0f2b48a376720676890d155a12dd64b",
+          "content_version": "01.012.000",
+          "title_name": "PS5LM"
+        },
         {
           "tag": "v0.11.0",
           "asset": "ps5lm-app-v0.11.0.zip",
@@ -2043,7 +2051,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 225,
+      "stars": 226,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2636,7 +2644,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 255,
+      "stars": 256,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2740,7 +2748,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1172,
+      "stars": 1175,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2843,7 +2851,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1755,
+      "stars": 1759,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2916,7 +2924,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 480,
+      "stars": 482,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -4100,7 +4108,7 @@
         "title_name": "Pulse",
         "prerelease": true,
         "published_at": "2026-12-24T00:27:58Z",
-        "notes": "Much smoother with the 3D background on. If you have 01.000.002, please update.\n\n**Fixed**\n- The 3D background slowed busy songs to about 36 to 50 frames a second. Measured on a PS5 Pro in a busy part of a song, it now holds 60, even with the stage on and effects at 10\n- The flat background is lighter too\n- Both look the same as before\n\n**We need your feedback, especially on other firmware**\n- Only tested on one PS5 Pro with firmware 13.60. Other firmware from 5.50 up, and the standard PS5, are untested\n- Please say whether it works, with your console and firmware: on its ProsperoStore page or at https://github.com/shwan-ps5/pulse/issues\n- If the headset does not start, Pulse shows a flat picture on the TV. That is worth reporting too\n\n**If it does not run smoothly**\n- With everything on, even a PS5 Pro has little time to spare, so a standard PS5 may need lighter settings\n- In **Options, Visuals**, lower the effects level or turn off the stage or the background. The stage and background start switched off on the console\n\n**Known limits**\n- The controllers do not vibrate yet\n- The PS5 needs both controllers connected and charged, even for one-handed play\n\n**Updating**: a store update replaces the whole `PPSA99993` folder. If you put songs in `assets/songs`, move them first. Songs in `/mnt/usb0/songs` are not touched.\n\n**Install**: from ProsperoStore, or unzip and copy the `PPSA99993` folder to `/data/homebrew/PPSA99993` (or a USB drive, for example `/mnt/usb0/PPSA99993`), start the jailbreak, mount it and launch Pulse.\n\nSHA-256 of `Pulse-01.000.003.zip`: `e7ee597c1bd37b690f8710c219af1799b6007b6b4b6b10b29e665fe6ea1961f2`"
+        "notes": "Much smoother with the 3D background on. If you have 01.000.002, please update.\n\n**See it in action: https://github.com/shwan-ps5/pulse**\n- Moving pictures of the new blocks, sabers and backgrounds\n- [A 30 second trailer in full HD, with the music that comes with the game](https://github.com/shwan-ps5/pulse/releases/download/01.000.003/pulse-trailer-1080p.mp4)\n\n**Fixed**\n- The 3D background slowed busy songs to about 36 to 50 frames a second. Measured on a PS5 Pro in a busy part of a song, it now holds 60, even with the stage on and effects at 10\n- The flat background is lighter too\n- Both look the same as before\n\n**We need your feedback, especially on other firmware**\n- Only tested on one PS5 Pro with firmware 13.60. Other firmware from 5.50 up, and the standard PS5, are untested\n- Please say whether it works, with your console and firmware: on its ProsperoStore page or at https://github.com/shwan-ps5/pulse/issues\n- If the headset does not start, Pulse shows a flat picture on the TV. That is worth reporting too\n\n**If it does not run smoothly**\n- With everything on, even a PS5 Pro has little time to spare, so a standard PS5 may need lighter settings\n- In **Options, Visuals**, lower the effects level or turn off the stage or the background. The stage and background start switched off on the console\n\n**Known limits**\n- The controllers do not vibrate yet\n- The PS5 needs both controllers connected and charged, even for one-handed play\n\n**Updating**: a store update replaces the whole `PPSA99993` folder. If you put songs in `assets/songs`, move them first. Songs in `/mnt/usb0/songs` are not touched.\n\n**Install**: from ProsperoStore, or unzip and copy the `PPSA99993` folder to `/data/homebrew/PPSA99993` (or a USB drive, for example `/mnt/usb0/PPSA99993`), start the jailbreak, mount it and launch Pulse.\n\nSHA-256 of `Pulse-01.000.003.zip`: `e7ee597c1bd37b690f8710c219af1799b6007b6b4b6b10b29e665fe6ea1961f2`"
       },
       "pins": [
         {
@@ -4280,7 +4288,7 @@
         "blur",
         "racing"
       ],
-      "stars": 12,
+      "stars": 13,
       "release": {
         "tag": "01.008.000",
         "asset": "PPSA99404.zip",
@@ -5450,7 +5458,7 @@
         "streaming",
         "pc"
       ],
-      "stars": 11,
+      "stars": 12,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99350.zip",
@@ -5490,7 +5498,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 51,
+      "stars": 52,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -6296,7 +6304,7 @@
         "saves",
         "sync"
       ],
-      "stars": 151,
+      "stars": 152,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
@@ -6408,7 +6416,7 @@
         "llm",
         "tailscale"
       ],
-      "stars": 11,
+      "stars": 12,
       "release": {
         "tag": "01.004.001",
         "asset": "PPSA99555.zip",
@@ -6436,7 +6444,7 @@
       "tags": [
         "trophies"
       ],
-      "stars": 15,
+      "stars": 16,
       "release": {
         "tag": "v0.1.1",
         "asset": "Trophy-Manager-v0.1.1-PPSA99842.zip",
