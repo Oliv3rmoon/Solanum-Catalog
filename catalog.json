@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 68,
+      "stars": 69,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -474,7 +474,7 @@
         "emby",
         "video"
       ],
-      "stars": 15,
+      "stars": 16,
       "release": {
         "tag": "1.3.6",
         "asset": "Emby5-1.3.6.zip",
@@ -1482,7 +1482,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 580,
+      "stars": 581,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1916,7 +1916,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 947,
+      "stars": 948,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -2644,7 +2644,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 256,
+      "stars": 257,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2748,7 +2748,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1180,
+      "stars": 1188,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2821,7 +2821,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 272,
+      "stars": 271,
       "release": {
         "tag": "v0.3.0",
         "asset": "prospero-win-v0.3.0.zip",
@@ -2851,7 +2851,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1764,
+      "stars": 1768,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -3637,7 +3637,7 @@
         "xbox",
         "fps"
       ],
-      "stars": 105,
+      "stars": 106,
       "release": {
         "tag": "build-144",
         "asset": "halo-ps5-release.zip",
@@ -4100,17 +4100,25 @@
       ],
       "stars": 2,
       "release": {
-        "tag": "01.000.003",
-        "asset": "Pulse-01.000.003.zip",
-        "size": 12928698,
-        "sha256": "e7ee597c1bd37b690f8710c219af1799b6007b6b4b6b10b29e665fe6ea1961f2",
-        "content_version": "01.000.003",
+        "tag": "01.000.004",
+        "asset": "Pulse-01.000.004.zip",
+        "size": 12928733,
+        "sha256": "dc109a81b38c3daf7cda82b3951584a13b9b8106649cb4316b3b8f2f5247e162",
+        "content_version": "01.000.004",
         "title_name": "Pulse",
         "prerelease": true,
-        "published_at": "2026-12-24T00:27:58Z",
-        "notes": "Much smoother with the 3D background on. If you have 01.000.002, please update.\n\n**See it in action: https://github.com/shwan-ps5/pulse**\n- Moving pictures of the new blocks, sabers and backgrounds\n- [A 30 second trailer in full HD, with the music that comes with the game](https://github.com/shwan-ps5/pulse/releases/download/01.000.003/pulse-trailer-1080p.mp4)\n\n**Fixed**\n- The 3D background slowed busy songs to about 36 to 50 frames a second. Measured on a PS5 Pro in a busy part of a song, it now holds 60, even with the stage on and effects at 10\n- The flat background is lighter too\n- Both look the same as before\n\n**We need your feedback, especially on other firmware**\n- Only tested on one PS5 Pro with firmware 13.60. Other firmware from 5.50 up, and the standard PS5, are untested\n- Please say whether it works, with your console and firmware: on its ProsperoStore page or at https://github.com/shwan-ps5/pulse/issues\n- If the headset does not start, Pulse shows a flat picture on the TV. That is worth reporting too\n\n**If it does not run smoothly**\n- With everything on, even a PS5 Pro has little time to spare, so a standard PS5 may need lighter settings\n- In **Options, Visuals**, lower the effects level or turn off the stage or the background. The stage and background start switched off on the console\n\n**Known limits**\n- The controllers do not vibrate yet\n- The PS5 needs both controllers connected and charged, even for one-handed play\n\n**Updating**: a store update replaces the whole `PPSA99993` folder. If you put songs in `assets/songs`, move them first. Songs in `/mnt/usb0/songs` are not touched.\n\n**Install**: from ProsperoStore, or unzip and copy the `PPSA99993` folder to `/data/homebrew/PPSA99993` (or a USB drive, for example `/mnt/usb0/PPSA99993`), start the jailbreak, mount it and launch Pulse.\n\nSHA-256 of `Pulse-01.000.003.zip`: `e7ee597c1bd37b690f8710c219af1799b6007b6b4b6b10b29e665fe6ea1961f2`"
+        "published_at": "2026-12-25T11:10:26Z",
+        "notes": "A cleaner picture in the headset. If you play with the background or the stage on, please update.\n\n**See it in action: https://github.com/shwan-ps5/pulse**\n- Moving pictures of the new blocks, sabers and backgrounds\n- [A 30 second trailer in full HD, with the music that comes with the game](https://github.com/shwan-ps5/pulse/releases/download/01.000.003/pulse-trailer-1080p.mp4)\n\n**Fixed**\n- Neon shapes no longer hang in the wrong place or flash up beside you in the headset. Shapes leaving the view of one eye were also being drawn in the other\n- Shapes and lasers now fade out before they reach you. They used to vanish suddenly close to your face, which showed when you looked to the side\n\n**We need your feedback, especially on other firmware**\n- Only tested on one PS5 Pro with firmware 13.60. Other firmware from 5.50 up, and the standard PS5, are untested\n- Please say whether it works, with your console and firmware: on its ProsperoStore page or at https://github.com/shwan-ps5/pulse/issues\n- If the headset does not start, Pulse shows a flat picture on the TV. That is worth reporting too\n\n**If it does not run smoothly**\n- With everything on, even a PS5 Pro has little time to spare, so a standard PS5 may need lighter settings\n- In **Options, Visuals**, lower the effects level or turn off the stage or the background. The stage and background start switched off on the console\n\n**Known limits**\n- The controllers do not vibrate yet\n- The PS5 needs both controllers connected and charged, even for one-handed play\n\n**Updating**: a store update replaces the whole `PPSA99993` folder. If you put songs in `assets/songs`, move them first. Songs in `/mnt/usb0/songs` are not touched.\n\n**Install**: from ProsperoStore, or unzip and copy the `PPSA99993` folder to `/data/homebrew/PPSA99993` (or a USB drive, for example `/mnt/usb0/PPSA99993`), start the jailbreak, mount it and launch Pulse.\n\nSHA-256 of `Pulse-01.000.004.zip`: `dc109a81b38c3daf7cda82b3951584a13b9b8106649cb4316b3b8f2f5247e162`"
       },
       "pins": [
+        {
+          "tag": "01.000.003",
+          "asset": "Pulse-01.000.003.zip",
+          "size": 12928698,
+          "sha256": "e7ee597c1bd37b690f8710c219af1799b6007b6b4b6b10b29e665fe6ea1961f2",
+          "content_version": "01.000.003",
+          "title_name": "Pulse"
+        },
         {
           "tag": "01.000.001",
           "asset": "Pulse-01.000.001.zip",
@@ -4213,7 +4221,7 @@
         "xbox",
         "prince-of-persia"
       ],
-      "stars": 6,
+      "stars": 7,
       "release": {
         "tag": "01.005.000",
         "asset": "PPSA99023-01.005.000.zip",
@@ -5307,7 +5315,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 6,
+      "stars": 7,
       "release": {
         "tag": "v1.6.0",
         "asset": "PPSA99991.zip",
@@ -5498,7 +5506,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 52,
+      "stars": 53,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -5528,17 +5536,27 @@
         "temperature",
         "payloads"
       ],
-      "stars": 67,
+      "stars": 68,
       "release": {
-        "tag": "v1.9.1",
+        "tag": "v1.9.2",
         "asset": "PPSA92878.zip",
-        "size": 3471185,
-        "sha256": "1feb0321a4b79c965b86e8ebd3b7b6a7294a19ef311df5ba831a642dd4dd527e",
-        "content_version": "01.009.001",
+        "size": 3470332,
+        "sha256": "2826b4a846609f8dcb5f2589f8a7a4a7de7d99a23e971ddedfe8b27274a8b634",
+        "content_version": "01.009.002",
         "title_name": "Breeze",
-        "published_at": "2026-10-26T20:01:07Z",
-        "notes": "## What's new in 1.9.1\n\n### Breeze is a Media app now\n- The app moved from Games to the Media section of the home screen.\n- It stays open next to a game: check your fan and temperatures mid-game, then jump straight back where you left off. Before, opening Breeze closed your game.\n- To start a different game while Breeze is open, close the current game first. Picking the new game directly gives error CE-105773-3. Every Media homebrew app does this (Stremio too).\n\n### Install\n- Coming from 1.9 or older? Delete Breeze first (Settings > Storage > Games and apps, or ShadowMountPlus), then install the new version. The PS5 only moves an app to Media on a fresh install; installing over the old one keeps it under Games.\n- New install: copy the PPSA92878 folder from PPSA92878.zip to /data/homebrew on the console, then open the app once.\n- Payload only: breeze.elf has no changes besides its version, so there's no need to update it."
-      }
+        "published_at": "2026-12-25T13:25:48Z",
+        "notes": "## What's new in 1.9.2\n\n### Fix: starts on firmware 14.42\n- 1.9.1 quit before its code ran on firmware 14.42, so launching it did nothing. This build starts and runs on 14.42.\n- Rebuilt with a newer PS5 payload SDK that knows firmware up to 14.42.\n- `breeze.elf` changed too. Use the one from this release.\n\n### Tested\n- Firmware 14.42 only. Older firmware uses the same startup path, but this release hasn't been run on them yet. Let me know if you try it.\n\n### Install\n- Same as 1.9.1. New install: copy the PPSA92878 folder from PPSA92878.zip to /data/homebrew on the console, then open the app once.\n- Breeze still under Games? Delete it first, then install again. The PS5 only moves an app to Media on a fresh install."
+      },
+      "pins": [
+        {
+          "tag": "v1.9.1",
+          "asset": "PPSA92878.zip",
+          "size": 3471185,
+          "sha256": "1feb0321a4b79c965b86e8ebd3b7b6a7294a19ef311df5ba831a642dd4dd527e",
+          "content_version": "01.009.001",
+          "title_name": "Breeze"
+        }
+      ]
     },
     {
       "id": "codex-ps5",
@@ -5868,7 +5886,7 @@
         "library",
         "box-art"
       ],
-      "stars": 54,
+      "stars": 55,
       "release": {
         "tag": "01.300.000",
         "asset": "PPSA99062.zip",
@@ -6100,16 +6118,24 @@
       ],
       "stars": 23,
       "release": {
-        "tag": "01.000.043",
+        "tag": "01.000.044",
         "asset": "PPSA90210.zip",
-        "size": 9328474,
-        "sha256": "72411848fec3bc22fce4e0958b4083a447fd21da0af7ee1842129967966945fe",
-        "content_version": "01.000.043",
+        "size": 9353932,
+        "sha256": "cc2e2439da6c29215800d6e41240fdc2c3766210e66c355d9ff75dcce3c7101d",
+        "content_version": "01.000.044",
         "title_name": "Prospero Themes",
-        "published_at": "2026-11-16T07:45:36Z",
-        "notes": "## Changes\n\n- **A theme's system icons now replace an earlier theme's when the originals are gone (#20).** A theme's icon loses its name inside the icon container, and the app found an earlier theme's icons again only through its backup of the original container. Where that backup was missing or made from an already themed container (for example after `/data/prospero-themes` was deleted), every icon an earlier theme had changed was skipped (\"nothing in this theme fits this console … matches 0 entries in the container\"), and the old icons stayed. The app now carries, for each firmware, where every icon sits in the original container and how long it is, and finds such icons there. It only uses that place when the container has the firmware's number of icons and the icon there is a theme's at the original length; otherwise the icon is skipped as before.\n\n  Covered firmware: 10.20 to 13.60 (17 versions). 9.60, 10.01 and 11.20 have no report from an untouched console yet, so they behave as before; a firmware report from an untouched console on one of them (System → Firmware report) adds it.\n\nIcons a new theme does not include still cannot go back to Sony's without the originals (USB Import, then Restore defaults).\n\nTested with the PC tests and against the firmware report from #20 (11.00: all 23 icons an earlier theme changed are where the 11.00 catalog has them); not yet tested on a console.\n\n**Install or update:** System → App update installs this release from the app. Or extract `PPSA90210.zip` and copy the `PPSA90210` folder to `/data/homebrew/` on the console; ShadowMountPlus registers it. Your library, backups and settings in `/data/prospero-themes/` are kept. ThemeHelper is unchanged (v11), so no console restart is needed after the update. The app needs an ELF loader on port 9021 (elfldr) for its file helper.\n\n`PPSA90210.zip` SHA-256: `72411848fec3bc22fce4e0958b4083a447fd21da0af7ee1842129967966945fe`\n\nThe ZIP contains a `libc.prx`, the system library every SharpProspero app has to carry. That file is Sony's and is not covered by this repository's license."
+        "published_at": "2026-12-25T17:48:08Z",
+        "notes": "## Changes\n\n- **The theme helper can start on firmware 14.00 to 14.42.** On 14.x the app opened, but its file helper stopped before it ran (\"The theme helper was sent to the ELF loader on port 9021 but did not start\"), so no theme could be applied. The helper did not know these firmware versions; now it does (values from the public [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk)). Thanks to everyone who sent a firmware report!\n\n  **This is not tested on a 14.x console yet**, and the app has no list of the original files of 14.x so far. If you are on 14.x, please update and then send a new report *before* applying a theme: System → Firmware report → Save and send. The reports sent with 01.000.043 could not measure anything. If the helper still does not start, please open an issue with your firmware, jailbreak and ELF loader.\n- **Firmware 10.00 has its own catalog** (the measured original files), so the app knows that firmware's originals when it backs up and restores.\n- **10.01:** a theme's system icons now also replace an earlier theme's when the originals are gone (01.000.043 had this for 10.20 to 13.60). It works on 10.00 too; 9.60 and 11.20 still need a report from an untouched console.\n- **10.40 and 12.40:** the catalogs now list the Media Gallery tile icon.\n\nTested with the PC tests and on a console with firmware 13.00: the new helper starts, reads all theme files for the firmware report, and applies a theme.\n\n**Install or update:** System → App update installs this release from the app. Or extract `PPSA90210.zip` and copy the `PPSA90210` folder to `/data/homebrew/` on the console; ShadowMountPlus registers it. Your library, backups and settings in `/data/prospero-themes/` are kept. The helper's protocol is unchanged (v11), so no console restart is needed after the update. The app needs an ELF loader on port 9021 (elfldr) for its file helper.\n\n`PPSA90210.zip` SHA-256: `cc2e2439da6c29215800d6e41240fdc2c3766210e66c355d9ff75dcce3c7101d`\n\nThe ZIP contains a `libc.prx`, the system library every SharpProspero app has to carry. That file is Sony's and is not covered by this repository's license."
       },
       "pins": [
+        {
+          "tag": "01.000.043",
+          "asset": "PPSA90210.zip",
+          "size": 9328474,
+          "sha256": "72411848fec3bc22fce4e0958b4083a447fd21da0af7ee1842129967966945fe",
+          "content_version": "01.000.043",
+          "title_name": "Prospero Themes"
+        },
         {
           "tag": "01.000.042",
           "asset": "PPSA90210.zip",
@@ -6140,14 +6166,6 @@
           "size": 9125272,
           "sha256": "d05de23402359b492cce5cbd3ae9db3657cf8225b2e831e1d9afa4318d7a1be8",
           "content_version": "01.000.039",
-          "title_name": "Prospero Themes"
-        },
-        {
-          "tag": "01.000.038",
-          "asset": "PPSA90210.zip",
-          "size": 9104756,
-          "sha256": "d9035950e6f593245ada7b886b15f8958cc63e72846451d5f702d58cd9a1bb26",
-          "content_version": "01.000.038",
           "title_name": "Prospero Themes"
         }
       ]
@@ -6304,7 +6322,7 @@
         "saves",
         "sync"
       ],
-      "stars": 152,
+      "stars": 154,
       "release": {
         "tag": "v1.4.5",
         "asset": "PPSA76677.zip",
