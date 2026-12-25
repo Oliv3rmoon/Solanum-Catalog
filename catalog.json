@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 67,
+      "stars": 68,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -1144,7 +1144,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 271,
+      "stars": 272,
       "release": {
         "tag": "v5.1",
         "asset": "Porpoise-5.1.zip",
@@ -1422,7 +1422,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 434,
+      "stars": 436,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1482,7 +1482,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 578,
+      "stars": 580,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1916,7 +1916,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 945,
+      "stars": 947,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -2748,7 +2748,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1175,
+      "stars": 1180,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2851,7 +2851,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1759,
+      "stars": 1764,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2924,7 +2924,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 482,
+      "stars": 483,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3029,7 +3029,7 @@
         "zelda",
         "libultraship"
       ],
-      "stars": 19,
+      "stars": 20,
       "release": {
         "tag": "v1.1.0",
         "asset": "PPSA99621.zip",
@@ -4288,7 +4288,7 @@
         "blur",
         "racing"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "01.008.000",
         "asset": "PPSA99404.zip",
@@ -6202,7 +6202,7 @@
         "stable-diffusion",
         "images"
       ],
-      "stars": 23,
+      "stars": 24,
       "release": {
         "tag": "v1.12.1",
         "asset": "PPSA99576.zip",
