@@ -970,7 +970,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 109,
+      "stars": 110,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -2644,7 +2644,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 258,
+      "stars": 257,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2748,7 +2748,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1193,
+      "stars": 1196,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2851,7 +2851,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1772,
+      "stars": 1778,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2924,7 +2924,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 483,
+      "stars": 485,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -4904,16 +4904,25 @@
       ],
       "stars": 4,
       "release": {
-        "tag": "1.0.0-beta.5",
-        "asset": "Mortalfin-1.0.0-beta.5.zip",
-        "size": 41632638,
-        "sha256": "acaba3bb0d14acbff26a8a66982e1c2727e2fe342d8078e36ecdb69c1e49abfe",
-        "content_version": "01.000.005",
+        "tag": "1.0.0",
+        "asset": "Mortalfin-1.0.0.zip",
+        "size": 41773387,
+        "sha256": "65ee8a79372e1c6a283b906f95974c983f1571e8993f8132f65ccb625ba4af2e",
+        "content_version": "01.000.099",
         "title_name": "Mortalfin",
-        "prerelease": true,
-        "published_at": "2026-10-16T09:10:09Z",
-        "notes": "## 1.0.0-beta.5 (2026-10-16)\n\n### TV shows and collections\n- The show's page has a season drop-down (with each season's episode count and what is left to watch); the page's poster follows the highlighted season.\n- Cross on Episodes opens that season's episode list directly: no seasons wheel. Back returns to the show's page.\n- Episode page: the show's picture behind it, the list and the summary on their own panels, the show's logo above the list, the season's own poster, and each episode's rating.\n- Collections open straight to their films.\n- Opening a show, season or collection keeps the tab you came from lit (it used to jump to Discover).\n\n### Discover (Seerr)\n- Circle on a title you requested cancels the request (asked twice, to be sure). Administrators may cancel any request; a refusal says why.\n- Cast and film credits from Seerr, and a clearer button legend.\n\n### Look and feel\n- The Mortalfin logo: full screen at start, then it moves to the top-left corner.\n- Quick Connect sign-in shows a QR code that opens the server's Quick Connect page on your phone.\n- Changing category no longer flashes: the backdrop and floor of the wheel you left stay until the new wheel's colours are ready, then glide across.\n- The start screen no longer shows the loading text."
-      }
+        "published_at": "2026-12-26T13:20:53Z",
+        "notes": "**Mortalfin comes to Android TV**, with the same look and features as on the PS5.\n\n### Android TV\n- Works with a plain TV remote: hold OK for everything a screen offers. Game controllers work too.\n- Dolby Vision and HDR10 on devices and screens that have them, with the device's own video decoders.\n- Dolby Digital, Dolby Digital Plus, TrueHD, DTS and DTS-HD sent untouched to a soundbar or receiver, so Atmos and DTS:X too.\n- Needs Android TV 10 or newer, 64-bit.\n\n### Both\n- New Settings, sign-in and server pages.\n- Servers are remembered, and the whole network is searched, so servers in Docker are found too.\n- Films the device cannot play can be converted by your server, and there is a streaming quality limit.\n- Discover: choose HD, 4K or a quality profile when requesting, and add your MDBList lists as rows. A row that fails to load says why.\n- Discover: hold the select button on a requested title to cancel it. Going back out of the Seerr sign-in keeps the one you had.\n- Skip intro and credits, preview pictures while scrubbing, and a choice of what the buttons beside play do.\n- The play button takes the colour of the title's logo. Critic scores and viewer ratings can be hidden.\n- Subtitle colour and background. Text subtitles are read from the film itself, so they are there at once.\n- Fixed stuttering on large films once the read-ahead buffer was full.\n- The sign-in page warns when the server is plain http or the certificate check is off.\n\n### Download\n- **Android TV:** `Mortalfin-1.0.0-androidtv.apk`. If you had a test build, uninstall it first.\n- **PS5:** `Mortalfin-1.0.0.zip`. Close Mortalfin first, then upload the `PPSA99141` folder over the old one in `/data/homebrew/`.\n\n[How to install](https://github.com/mortaljinx/mortalfin#installation)"
+      },
+      "pins": [
+        {
+          "tag": "1.0.0-beta.5",
+          "asset": "Mortalfin-1.0.0-beta.5.zip",
+          "size": 41632638,
+          "sha256": "acaba3bb0d14acbff26a8a66982e1c2727e2fe342d8078e36ecdb69c1e49abfe",
+          "content_version": "01.000.005",
+          "title_name": "Mortalfin"
+        }
+      ]
     },
     {
       "id": "nuvio-maxd",
@@ -5171,7 +5180,7 @@
         "addons",
         "torrent"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
         "tag": "0.6.00",
         "asset": "PPSA74126.zip",
@@ -6118,16 +6127,24 @@
       ],
       "stars": 24,
       "release": {
-        "tag": "01.000.046",
+        "tag": "01.000.048",
         "asset": "PPSA90210.zip",
-        "size": 9450496,
-        "sha256": "92991dc40d3054b967e49fc7e67758474d864a0ce8ad2dd1e832d9cb04cb5e06",
-        "content_version": "01.000.046",
+        "size": 9728930,
+        "sha256": "6b2a10075582147f9480f3c333cebdf9207184560459138d02ca980198fc0dfc",
+        "content_version": "01.000.048",
         "title_name": "Prospero Themes",
-        "published_at": "2026-12-26T00:59:33Z",
-        "notes": "## Changes\n\n- **Restore defaults brings the tile icons back too.** After 01.000.045, Game Library, App Library and Media Gallery could keep a theme's icons. On some consoles a theme sits in the system's own copy of these icons, which the app took for the original. It now knows Sony's original tile icons and takes missing ones from the spare system copy on your console, as 01.000.045 does for the other files. Thank you for reporting this ([#25](https://github.com/Darkatek7/ProsperoThemes/issues/25))!\n- **Firmware 14.00, 14.23, 14.40 and 14.42 are in the app.** The lists of original files come from your firmware reports, thank you! 01.000.044 and 01.000.045 already load them from the store. On 14.x only 14.20 has been reported without a usable list so far: System → Firmware report → Save and send, from a console without a theme.\n\n**If a theme's icons stayed after 01.000.045:** install this version, choose System → Restore defaults again, then \"Show now\" or restart the console.\n\n**If you come from 01.000.044 or older:** restart the console once after the update and start your jailbreak again, so that the new theme helper runs. From 01.000.045 no restart is needed.\n\nTested with the PC tests and on a console with firmware 13.00: with all backups moved away, Restore defaults put all themed system files and tile icons back to Sony's originals. Other firmware is not tested on a console yet.\n\nGuide: [Getting the original look back](https://github.com/Darkatek7/ProsperoThemes/blob/main/docs/restoring-originals.md).\n\n**Install or update:** System → App update installs this release from the app. Or extract `PPSA90210.zip` and copy the `PPSA90210` folder to `/data/homebrew/` on the console; ShadowMountPlus registers it. Your library, backups and settings in `/data/prospero-themes/` are kept. The app needs an ELF loader on port 9021 (elfldr) for its file helper.\n\n`PPSA90210.zip` SHA-256: `92991dc40d3054b967e49fc7e67758474d864a0ce8ad2dd1e832d9cb04cb5e06`\n\nThe ZIP contains a `libc.prx`, the system library every SharpProspero app has to carry. That file is Sony's and is not covered by this repository's license."
+        "published_at": "2026-12-26T11:23:18Z",
+        "notes": "## Changes\n\n- **Icons for single games and apps.** A theme can now bring its own icon for a game or app. It shows with \"Show now\", without a console restart, and Restore defaults brings the original icon back. Games you do not have are left out. The [theme creator](https://themes.darkatek7.com/#/creator) can make such themes.\n- **The app speaks more languages:** German, Spanish, French and Brazilian Portuguese besides English. It follows the console's language; System → Language changes it. The translations were not checked by native speakers yet, so corrections are welcome ([how to](https://github.com/Darkatek7/ProsperoThemes/blob/main/ThemeApp/README.md#languages)).\n- **Shorter waits.** You no longer wait for the store's lists and pictures: apply, restore and the other buttons work while they load. Applying a look of several themes again takes about 50 seconds instead of two minutes (measured with four themes on 13.00).\n- **Firmware without a catalog.** On a firmware the app has no list of originals for, it now uses what the lists of the firmware next to it have in common, and only for files it can prove on your console. Restore defaults can so find more originals there. System icons still need a catalog: please send a firmware report (System → Firmware report).\n- **Fixed:** a look saved as a theme could show the wrong background on system tiles. After restoring only some parts, the Library could still mark a theme as applied that had nothing left on the console.\n\n**After the update:** restart the console once and start your jailbreak again, so that the new theme helper runs. Until then everything works as before, only the icons for single games are left out.\n\nTested with the PC tests and on a console with firmware 13.00: game icons were applied, shown and restored for four titles, and the original files came back exactly. Other firmware is not tested on a console yet.\n\n**Install or update:** System → App update installs this release from the app. Or extract `PPSA90210.zip` and copy the `PPSA90210` folder to `/data/homebrew/` on the console; ShadowMountPlus registers it. Your library, backups and settings in `/data/prospero-themes/` are kept. The app needs an ELF loader on port 9021 (elfldr) for its file helper.\n\n`PPSA90210.zip` SHA-256: `6b2a10075582147f9480f3c333cebdf9207184560459138d02ca980198fc0dfc`\n\nThe ZIP contains a `libc.prx`, the system library every SharpProspero app has to carry. That file is Sony's and is not covered by this repository's license."
       },
       "pins": [
+        {
+          "tag": "01.000.046",
+          "asset": "PPSA90210.zip",
+          "size": 9450496,
+          "sha256": "92991dc40d3054b967e49fc7e67758474d864a0ce8ad2dd1e832d9cb04cb5e06",
+          "content_version": "01.000.046",
+          "title_name": "Prospero Themes"
+        },
         {
           "tag": "01.000.044",
           "asset": "PPSA90210.zip",
@@ -6158,14 +6175,6 @@
           "size": 9148228,
           "sha256": "7c08f27caf1fbedf90e84af50f8d9d59b26e1ebf5b9281c402176b9fe560ae0b",
           "content_version": "01.000.041",
-          "title_name": "Prospero Themes"
-        },
-        {
-          "tag": "01.000.040",
-          "asset": "PPSA90210.zip",
-          "size": 9137497,
-          "sha256": "70035f0c8d21216d78bb4acb82165bbab038a8b1e86ee1aef72fc75920b91640",
-          "content_version": "01.000.040",
           "title_name": "Prospero Themes"
         }
       ]
@@ -6322,7 +6331,7 @@
         "saves",
         "sync"
       ],
-      "stars": 156,
+      "stars": 157,
       "release": {
         "tag": "v1.5.1",
         "asset": "PPSA76677.zip",
