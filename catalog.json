@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 26,
+      "stars": 34,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -1144,7 +1144,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 272,
+      "stars": 273,
       "release": {
         "tag": "v5.1",
         "asset": "Porpoise-5.1.zip",
@@ -1422,7 +1422,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 437,
+      "stars": 441,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1482,7 +1482,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 582,
+      "stars": 588,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1916,7 +1916,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 949,
+      "stars": 950,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -1979,7 +1979,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 43,
+      "stars": 44,
       "release": {
         "tag": "build33",
         "asset": "PSSwanStation-PS5-PPSA99248-build33.zip",
@@ -2051,7 +2051,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 226,
+      "stars": 227,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2601,7 +2601,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 432,
+      "stars": 433,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2748,7 +2748,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1196,
+      "stars": 1201,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2851,7 +2851,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1778,
+      "stars": 1786,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2924,7 +2924,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 485,
+      "stars": 488,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -4904,16 +4904,24 @@
       ],
       "stars": 4,
       "release": {
-        "tag": "1.0.0",
-        "asset": "Mortalfin-1.0.0.zip",
-        "size": 41773387,
-        "sha256": "65ee8a79372e1c6a283b906f95974c983f1571e8993f8132f65ccb625ba4af2e",
-        "content_version": "01.000.099",
+        "tag": "1.0.1",
+        "asset": "Mortalfin-1.0.1.zip",
+        "size": 41813518,
+        "sha256": "e7e21553d01d8d3fdf256b506f157fdd43a2ea6efa4f0e5f9cc2b527a14ce226",
+        "content_version": "01.000.199",
         "title_name": "Mortalfin",
-        "published_at": "2026-12-26T13:20:53Z",
-        "notes": "**Mortalfin comes to Android TV**, with the same look and features as on the PS5.\n\n### Android TV\n- Works with a plain TV remote: hold OK for everything a screen offers. Game controllers work too.\n- Dolby Vision and HDR10 on devices and screens that have them, with the device's own video decoders.\n- Dolby Digital, Dolby Digital Plus, TrueHD, DTS and DTS-HD sent untouched to a soundbar or receiver, so Atmos and DTS:X too.\n- Needs Android TV 10 or newer, 64-bit.\n\n### Both\n- New Settings, sign-in and server pages.\n- Servers are remembered, and the whole network is searched, so servers in Docker are found too.\n- Films the device cannot play can be converted by your server, and there is a streaming quality limit.\n- Discover: choose HD, 4K or a quality profile when requesting, and add your MDBList lists as rows. A row that fails to load says why.\n- Discover: hold the select button on a requested title to cancel it. Going back out of the Seerr sign-in keeps the one you had.\n- Skip intro and credits, preview pictures while scrubbing, and a choice of what the buttons beside play do.\n- The play button takes the colour of the title's logo. Critic scores and viewer ratings can be hidden.\n- Subtitle colour and background. Text subtitles are read from the film itself, so they are there at once.\n- Fixed stuttering on large films once the read-ahead buffer was full.\n- The sign-in page warns when the server is plain http or the certificate check is off.\n\n### Download\n- **Android TV:** `Mortalfin-1.0.0-androidtv.apk`. If you had a test build, uninstall it first.\n- **PS5:** `Mortalfin-1.0.0.zip`. Close Mortalfin first, then upload the `PPSA99141` folder over the old one in `/data/homebrew/`.\n\n[How to install](https://github.com/mortaljinx/mortalfin#installation)"
+        "published_at": "2026-12-26T14:23:01Z",
+        "notes": "A small tidy-up. The apps themselves work the same as in 1.0.0.\n\n- PS5: the licences of FFmpeg, OpenSSL, json-c, dav1d, bzip2, XZ Utils, libiconv and the LLVM runtime are now inside the app, with where to get their source.\n- PS5: the list of parts no longer names folders of the computer the app was built on.\n- Android TV: the newest version is always at one address, `releases/latest/download/Mortalfin-android.apk`, for the Downloader app.\n\n### Download\n- **Android TV:** `Mortalfin-1.0.1-androidtv.apk`. Installs over 1.0.0 and keeps your sign-in. (`Mortalfin-android.apk` is the same file, under a name that stays the same for every version.)\n- **PS5:** `Mortalfin-1.0.1.zip`. Close Mortalfin first, then upload the `PPSA99141` folder over the old one in `/data/homebrew/`.\n\n[How to install](https://github.com/mortaljinx/mortalfin#installation)"
       },
       "pins": [
+        {
+          "tag": "1.0.0",
+          "asset": "Mortalfin-1.0.0.zip",
+          "size": 41773387,
+          "sha256": "65ee8a79372e1c6a283b906f95974c983f1571e8993f8132f65ccb625ba4af2e",
+          "content_version": "01.000.099",
+          "title_name": "Mortalfin"
+        },
         {
           "tag": "1.0.0-beta.5",
           "asset": "Mortalfin-1.0.0-beta.5.zip",
@@ -5515,7 +5523,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 53,
+      "stars": 55,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -5545,7 +5553,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 71,
+      "stars": 72,
       "release": {
         "tag": "v1.9.2",
         "asset": "PPSA92878.zip",
@@ -6125,7 +6133,7 @@
         "themes",
         "home-screen"
       ],
-      "stars": 24,
+      "stars": 25,
       "release": {
         "tag": "01.000.048",
         "asset": "PPSA90210.zip",
