@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 25,
+      "stars": 26,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 87,
+      "stars": 88,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -1001,16 +1001,24 @@
       ],
       "stars": 32,
       "release": {
-        "tag": "v1.0.28",
-        "asset": "Crux2-v1.0.28.zip",
-        "size": 49328370,
-        "sha256": "f12f4d246470b4d35ac3399dac3416fc5486a7d09813d196060ce8e71baa5f36",
-        "content_version": "01.028.000",
+        "tag": "v1.0.29",
+        "asset": "Crux2-v1.0.29.zip",
+        "size": 49554419,
+        "sha256": "6d947390ced435607feb96689a40974f25deb004247b9ee50566e7af4b954522",
+        "content_version": "01.029.000",
         "title_name": "Crux2",
-        "published_at": "2026-12-15T20:34:28Z",
-        "notes": "# Crux2 v1.0.28\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nMany more texture packs can be downloaded on the console, cheats come from GameHacking.org too, and Crux2 is built on a newer PCSX2 with a round of fixes to its recompilers.\n\n## Added\n- **More Texture Packs** (Settings > Games and saves > Texture packs; on by default): the packs of the PS2 texture pack catalog that the Internet Archive collection does not have are offered too, with their creators.\n  - Free packs on the Internet Archive, MEGA, MediaFire and Google Drive are downloaded and unpacked like the collection's.\n  - Packs elsewhere, paid packs and packs with a password are not shown.\n- **Cheats from GameHacking.org** (Settings > Games and saves > Cheats; on by default): a game's \"Download cheats for this game\" also fetches that game's codes from GameHacking.org, matched by its serial, and says each step as it goes. One game at a time.\n- **Delete Cheats** (a game's Cheats page): take out one cheat, or delete a whole cheat file.\n- **Wait Loop Detection With Shifts** (Settings > Emulation > Advanced; on by default; Everything level): wait loops that shift a value are skipped to the next event too (from LWTS-Dev's pcsx2-performance).\n- **Complete Frames Without Deinterlacing** (Settings > Picture > Graphics, below Deinterlacing; on by default; Automatic deinterlacing only): a game that draws its whole picture every field but sends it interlaced is shown as drawn (from LWTS-Dev's pcsx2-performance).\n\n## Changed\n- Built on PCSX2 master of 2026-12-15 (`1c58e78`). Its fixes include:\n  - the EE, VU and IOP recompilers (register allocation, clamping, delay slots, DIV's quotient);\n  - the interpreters (FPU accumulator clamping, square roots in single precision, VU register masks);\n  - unknown opcodes are logged instead of stopping the game.\n- The profile-guided optimisation profile was made again on the new PCSX2 (four games played) and merged with the last one.\n- Save states are unchanged: states from v1.0.26 and v1.0.27 load as they are.\n- A texture pack whose DDS textures have no mipmaps is used as it is; the message about it goes to the log only.\n\n## Fixed\n- Texture packs compressed with LZMA or LZMA2 (most 7z packs, some ZIP), bzip2 or zstd are unpacked (\"LZMA codec missing\"). .tar, .tar.gz, .tar.xz, .tar.bz2 and .tar.zst packs are read too.\n- The texture pack manager no longer shows a game's packs as installed when only another pack of the game, or an empty dump folder, is there. Packs downloaded before this version read \"not installed: another pack of this game is\"."
+        "published_at": "2026-12-25T22:41:38Z",
+        "notes": "# Crux2 v1.0.29\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nGames with many blended layers need much less of the graphics chip, the processor threads have less to do, and USB guitars can be tried.\n\n## Added\n- **Automatic GPU Tuning** (Settings > Graphics; on by default; for all games or one): takes work off the GPU without changing the picture.\n  - Textures are read before overlapping pixels wait for each other in the Rasterizer Ordered View. Measured on a PS5 in SLUS-21376 at 6x: 11.1 ms of GPU time a frame instead of 16.7 ms.\n  - One more way of drawing, in the graphics driver, is measured once in each heavy game while you play (about 15 seconds) and kept only when it is faster.\n  - If a game's picture looks wrong, turn it off for that game and start the game again.\n- **USB guitar controllers** (Settings > Controllers > USB controllers; off by default; experimental): PS3, Xbox 360, PS4 and PS5 guitars, the CRKD ones among them, with frets, strum, whammy and tilt. The first strum in a game puts the guitar on port 1 as a PS2 guitar until it is unplugged or the game is closed; \"Map it to a USB controller\" does it for good.\n\n## Changed\n- Less work for the EE, VU and GS threads in handing packets to each other, most in games that send many small ones.\n- Built on PCSX2 master of 2026-12-23 (`a06903e`). Its fixes include deadlocks of the VU thread's buffers, the video decoder's error cases, several blending cases and the picture of games with a scan mask.\n- The profile-guided optimisation profile was made again on the new PCSX2 (four games played) and merged with the last one.\n- USB controllers are read through the console's USB device nodes first, and through its USB library when those give nothing.\n- The console's trophy notifications for achievements were written anew.\n- Native modules are made with PS2Recomp `d21b8ac` (was `e563698`). Modules made before keep working; make one again to get the converter's fixes.\n- Save states are unchanged: states from v1.0.26 to v1.0.28 load as they are.\n\n## Tested\nTested on a PS5 with test builds:\n- This code with the new optimisation profile, developer build: SLUS-21376 at 6x for 4.5 minutes, 99% of full speed on average; SLUS-20587 at 4x for 1.9 minutes, 98%. No crash or hang.\n- Automatic GPU Tuning: the GPU times above, measured by the console itself.\n- The new PCSX2 (`a06903e`) with Automatic GPU Tuning on, in the profiling build: four PS2 games (SLUS-21376, SLUS-21613, SLUS-20587, SLUS-20827) played for 21 minutes without a crash or hang.\n- The EE, VU and GS threads' usage is lower than before (no figures taken)."
       },
       "pins": [
+        {
+          "tag": "v1.0.28",
+          "asset": "Crux2-v1.0.28.zip",
+          "size": 49328370,
+          "sha256": "f12f4d246470b4d35ac3399dac3416fc5486a7d09813d196060ce8e71baa5f36",
+          "content_version": "01.028.000",
+          "title_name": "Crux2"
+        },
         {
           "tag": "v1.0.27",
           "asset": "Crux2-v1.0.27.zip",
@@ -1042,14 +1050,6 @@
           "sha256": "051448bbe04c767f29ad057db8f4f1359bebd1d7c49f40c866c3c543b1d5b173",
           "content_version": "01.024.000",
           "title_name": "Crux2"
-        },
-        {
-          "tag": "v1.0.23",
-          "asset": "Crux2-v1.0.23.zip",
-          "size": 39113320,
-          "sha256": "ef2bf8832624ddd45f5a0570f996f10188540307ca50edd1be08e65662a5310a",
-          "content_version": "01.023.000",
-          "title_name": "Crux2"
         }
       ]
     },
@@ -1073,16 +1073,24 @@
       ],
       "stars": 45,
       "release": {
-        "tag": "v1.4.5",
-        "asset": "PSFlyCast-v1.4.5.zip",
-        "size": 22727543,
-        "sha256": "4f05d6535e110646fd947c7b4ecb9416543cff44f768f66bc9c5198a3602ebac",
-        "content_version": "01.003.131",
+        "tag": "v1.4.6",
+        "asset": "PSFlyCast-v1.4.6.zip",
+        "size": 22899244,
+        "sha256": "c5c6e5304c05d2ad093760c5ecd08bcd39211270bc12d34986cb665213cbf351",
+        "content_version": "01.003.137",
         "title_name": "PSFlyCast",
-        "published_at": "2026-12-16T09:01:09Z",
-        "notes": "## New in v1.4.5\n\n**Added**\n\n- **Your own Action Replay and GameShark codes**: Add an Action Replay or GameShark code on the quick menu's Cheats page takes a code typed on the console's keyboard (encrypted ones too) and a name. The codes are kept for the game and come after whichever cheat file it uses, so choosing another file or updating from GameHacking.org keeps them; game details list them too.\n- **Cheats from GameHacking.org** (after Crux2's; Dreamcast discs): Download cheats from GameHacking.org on a game's Cheats page finds the game's page by its name, checks it against the disc's version, regions and product number (a choice when two fit), makes its Action Replay codes cheats and saves them as a cheat file chosen for the game; Update reads it again, and a file you changed is kept. The codes that are not cheats are counted on one row that lists them with why.\n\n**Changed**\n\n- **Cheats pages**: the cheats are in name order, a code of several parts is one switch, and game details and the quick menu have the same hints, rows and texts; game details list the codes that are not cheats and say how many cheats are on. Cheats can be downloaded from a game's details too, before the game has run once.\n- **Game options** is one name everywhere. On the game's page they also list the controller's options, show the focused one's description, page with L2 and R2, and **All back to the Settings** asks for Cross twice.\n- **Library**: faster when a game is chosen (its video closed without waiting, the cheat files ranked once, a picture that cannot be read tried again after 5 seconds, not every frame); Home names the game page Details.\n- **Achievements**: hardcore mode is always off (it is not offered); save states, cheats and rewind stay at hand.\n- **libsmb2** of 14 December: a receive buffer is no longer freed twice, and one skipped reply no longer drops the replies after it.\n- **Flycast** of 13 December: the sound processor's recompiler sets the carry of a reverse subtraction as the hardware does.\n- **Texture DMA** releases the pages of the textures it overwrites at once (after Deadcast); interface texts are cut to their width in one pass (after Crux2).\n\n**Fixed**\n\n- **Changing VSync** in the settings no longer closes the title.\n- **Cheats downloaded from GameHacking.org** are listed on the game's Cheats page in its details (they could only be turned on in game); an update of a game's chosen cheat file keeps the cheats that were on.\n- **Game details**: a disc with the generic product number T0000 asks to be started once before its own options and cheats are set.\n- **Update cheats from GameHacking.org** is offered for a game on a network share after a download.\n\nYour settings, saves and games are kept when this version is installed over an earlier one."
+        "published_at": "2026-12-25T20:50:13Z",
+        "notes": "## New in v1.4.6\n\n**Changed**\n\n- **Windows CE games** are faster: 33 to 40% less work for the emulator in the three games measured on a PC, then 12 and 13% less again in two of them at 400 MHz, and compiled code is kept in 32 MB instead of 10, so it is compiled again less often.\n- **Texture upscaling** in games that rewrite large textures all the time: a texture with the same picture isn't upscaled again, and when a few rows change only those are upscaled. A whole texture is upscaled by three threads instead of one.\n- **The recompiler** goes from one block of code to the next without its main loop, and pictures with many polygons of one texture take less work to record.\n- **Flycast** of 25 December: texture uploads keep their memory between pictures, Naomi 2 games sort by strip, achievement sets with more than one part, a lost piece of network data sent again.\n- **The graphics driver** has PS5_Mesa's fixes of 18 December and Mesa of 22 December. The first start of a game makes its shaders again.\n- **The libraries**: FFmpeg 9.1, libsmb2 of 23 December, the payload SDK at `88d6e41`, the cheat files of 24 December.\n\n**Fixed**\n\n- **A Windows CE game froze on its loading picture** when a new game was started after leaving a level during its intro. The fault is the game's own; its code is corrected when it is compiled.\n- **Processor**: code used in two floating-point modes, 64-bit writes to some addresses, multiplications, shifts and divisions by some constants, timers one tick short, the order of interrupts of one level, the second store queue's area, the DMA interrupt.\n- **Sound**: the effects processor's linear samples and 24-bit results, shifts and single-register loads of the sound processor, byte writes to its timers and interrupts.\n- **Video**: 4:2:2 macroblocks were dropped, the current line was only right at some moments, a texture transfer could go on to the wrong place, and with framebuffer emulation the dithering made each layer brighter.\n- **Disc drive**: play from the position a seek left, requests with unusual sizes, and reads of no sectors.\n\nYour settings, saves and games are kept when this version is installed over an earlier one.\n\nRun on a console before this release (test build 136, the same code): a Windows CE game that rewrites large textures at 100% of full speed over 86 seconds of play, with \"Upscale textures up to\" at 1024 for part of it, and another game at 100% over 177 seconds, on a 119.88 Hz HDR10 output. The game that froze ran at full speed with its code corrected (test build 135), but the exact steps that froze it are not confirmed on a console. Not checked one by one on a console: the processor, sound, video and disc drive fixes, and the rewind's pictures.\n\n## Install or update"
       },
       "pins": [
+        {
+          "tag": "v1.4.5",
+          "asset": "PSFlyCast-v1.4.5.zip",
+          "size": 22727543,
+          "sha256": "4f05d6535e110646fd947c7b4ecb9416543cff44f768f66bc9c5198a3602ebac",
+          "content_version": "01.003.131",
+          "title_name": "PSFlyCast"
+        },
         {
           "tag": "v1.4.4",
           "asset": "PSFlyCast-v1.4.4.zip",
@@ -1113,14 +1121,6 @@
           "size": 22477264,
           "sha256": "6e10af5f04b89626c286bf64d3fa10b777325e055dec0e26fdf2cecfa499cea2",
           "content_version": "01.003.110",
-          "title_name": "PSFlyCast"
-        },
-        {
-          "tag": "v1.3.9",
-          "asset": "PSFlyCast-v1.3.9.zip",
-          "size": 22242232,
-          "sha256": "4b5a65dca95bfc6636da49507734538e740f8e0357acb661b83b1b90a7a77323",
-          "content_version": "01.003.103",
           "title_name": "PSFlyCast"
         }
       ]
@@ -1422,7 +1422,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 436,
+      "stars": 437,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1482,7 +1482,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 581,
+      "stars": 582,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1733,7 +1733,7 @@
         "file-manager",
         "tool"
       ],
-      "stars": 23,
+      "stars": 25,
       "release": {
         "tag": "v1.3",
         "asset": "chiral-ftp-ps5-1.3.zip",
@@ -1916,7 +1916,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 948,
+      "stars": 949,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -1979,7 +1979,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 42,
+      "stars": 43,
       "release": {
         "tag": "build33",
         "asset": "PSSwanStation-PS5-PPSA99248-build33.zip",
@@ -2644,7 +2644,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 257,
+      "stars": 258,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2748,7 +2748,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1188,
+      "stars": 1193,
       "release": {
         "tag": "v0.13.0",
         "asset": "playden-ps5-0.13.0.zip",
@@ -2851,7 +2851,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1768,
+      "stars": 1772,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2979,7 +2979,7 @@
         "emulator",
         "snes"
       ],
-      "stars": 68,
+      "stars": 69,
       "release": {
         "tag": "v2.12",
         "asset": "Snes9xPS5-v2.12-PPSA99922.zip",
@@ -3927,7 +3927,7 @@
         "need-for-speed",
         "racing"
       ],
-      "stars": 8,
+      "stars": 9,
       "release": {
         "tag": "01.000.010",
         "asset": "PPSA99403.zip",
@@ -4025,7 +4025,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 69,
+      "stars": 70,
       "release": {
         "tag": "01.000.330",
         "asset": "PPSA99874.zip",
@@ -4296,7 +4296,7 @@
         "blur",
         "racing"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
         "tag": "01.008.000",
         "asset": "PPSA99404.zip",
@@ -4616,7 +4616,7 @@
         "freeware",
         "cat-mario"
       ],
-      "stars": 3,
+      "stars": 4,
       "release": {
         "tag": "01.001.000",
         "asset": "PPSA47402.zip",
@@ -5245,16 +5245,24 @@
       ],
       "stars": 16,
       "release": {
-        "tag": "01.000.220",
+        "tag": "01.000.221",
         "asset": "SmartTube-PPSA98260.zip",
-        "size": 41673397,
-        "sha256": "589b3a93af657f73047974b0aff1fbf63bedc440c3b210646350dea1760c0fc1",
-        "content_version": "01.000.220",
+        "size": 41674899,
+        "sha256": "e66db9dc695d9e027b0261565c51f7545376a5ba9ad1fb861e87d45c7c23878e",
+        "content_version": "01.000.221",
         "title_name": "SmartTube",
-        "published_at": "2026-12-14T03:09:59Z",
-        "notes": "4K on the GPU path: stop running out of memory and dropping pictures\n\nbrunogm0's 4K log (kYLdMoHX8qQ, \"Conversion on GPU\" on): nearly every\npicture was dropped with \"no memory for a 3840x2160 slot (11 MB)\", only\n9-63 pictures a 10 s reached the screen, and the picture fell seconds\nbehind the sound. With the conversion on the CPU the same video played\nwith nothing missing.\n\n- A 2160p NV12 picture is 12 MB, and besides the pool the worker keeps\n  up to seven more (converted ahead and spares). The pool's 192 MB budget\n  plus those asked for ~260 MB, more than the heap had left. Hardware\n  NV12 pictures now get a 96 MB pool (5 queued at 2160p, ~80 ms ahead at\n  60 fps; 1080p and 1440p keep 12).\n- When the pool still can't grow, the queue is lowered to one less than\n  the slots in use, so the decoder holds instead of every picture past\n  it being dropped (it was lowered to exactly the slots in use, one too\n  many).\n- Software video: a decoder that refuses every packet (out of memory, as\n  the 4K 10-bit HDR format did after the heap was worn down) counted\n  \"failure 1/3\" forever because each read reset the count, and held a\n  blank picture. The count now clears only when the decoder takes a\n  packet, so the stream ends instead of hanging."
+        "published_at": "2026-12-26T01:48:39Z",
+        "notes": "1.0.221: truer colours, fewer surprise video skips, quieter highlight pill (#40)\n\n1.0.221: truer colours, fewer surprise video skips, quieter highlight pill"
       },
       "pins": [
+        {
+          "tag": "01.000.220",
+          "asset": "SmartTube-PPSA98260.zip",
+          "size": 41673397,
+          "sha256": "589b3a93af657f73047974b0aff1fbf63bedc440c3b210646350dea1760c0fc1",
+          "content_version": "01.000.220",
+          "title_name": "SmartTube"
+        },
         {
           "tag": "01.000.219",
           "asset": "SmartTube-PPSA98260.zip",
@@ -5286,14 +5294,6 @@
           "sha256": "a52737eaa905fe0e93d47e92dac698d8483c07dcf411c47b2d52696db7d67147",
           "content_version": "01.000.216",
           "title_name": "SmartTube"
-        },
-        {
-          "tag": "01.000.215",
-          "asset": "SmartTube-PPSA98260.zip",
-          "size": 41397964,
-          "sha256": "32f5336b8d9bcf8c208e9e3800c47a440d8324632e99a73b763d9331f4352863",
-          "content_version": "01.000.215",
-          "title_name": "SmartTube"
         }
       ]
     },
@@ -5315,7 +5315,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 7,
+      "stars": 6,
       "release": {
         "tag": "v1.6.0",
         "asset": "PPSA99991.zip",
@@ -5536,7 +5536,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 68,
+      "stars": 71,
       "release": {
         "tag": "v1.9.2",
         "asset": "PPSA92878.zip",
@@ -6116,18 +6116,26 @@
         "themes",
         "home-screen"
       ],
-      "stars": 23,
+      "stars": 24,
       "release": {
-        "tag": "01.000.044",
+        "tag": "01.000.046",
         "asset": "PPSA90210.zip",
-        "size": 9353932,
-        "sha256": "cc2e2439da6c29215800d6e41240fdc2c3766210e66c355d9ff75dcce3c7101d",
-        "content_version": "01.000.044",
+        "size": 9450496,
+        "sha256": "92991dc40d3054b967e49fc7e67758474d864a0ce8ad2dd1e832d9cb04cb5e06",
+        "content_version": "01.000.046",
         "title_name": "Prospero Themes",
-        "published_at": "2026-12-25T17:48:08Z",
-        "notes": "## Changes\n\n- **The theme helper can start on firmware 14.00 to 14.42.** On 14.x the app opened, but its file helper stopped before it ran (\"The theme helper was sent to the ELF loader on port 9021 but did not start\"), so no theme could be applied. The helper did not know these firmware versions; now it does (values from the public [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk)). Thanks to everyone who sent a firmware report!\n\n  **This is not tested on a 14.x console yet**, and the app has no list of the original files of 14.x so far. If you are on 14.x, please update and then send a new report *before* applying a theme: System → Firmware report → Save and send. The reports sent with 01.000.043 could not measure anything. If the helper still does not start, please open an issue with your firmware, jailbreak and ELF loader.\n- **Firmware 10.00 has its own catalog** (the measured original files), so the app knows that firmware's originals when it backs up and restores.\n- **10.01:** a theme's system icons now also replace an earlier theme's when the originals are gone (01.000.043 had this for 10.20 to 13.60). It works on 10.00 too; 9.60 and 11.20 still need a report from an untouched console.\n- **10.40 and 12.40:** the catalogs now list the Media Gallery tile icon.\n\nTested with the PC tests and on a console with firmware 13.00: the new helper starts, reads all theme files for the firmware report, and applies a theme.\n\n**Install or update:** System → App update installs this release from the app. Or extract `PPSA90210.zip` and copy the `PPSA90210` folder to `/data/homebrew/` on the console; ShadowMountPlus registers it. Your library, backups and settings in `/data/prospero-themes/` are kept. The helper's protocol is unchanged (v11), so no console restart is needed after the update. The app needs an ELF loader on port 9021 (elfldr) for its file helper.\n\n`PPSA90210.zip` SHA-256: `cc2e2439da6c29215800d6e41240fdc2c3766210e66c355d9ff75dcce3c7101d`\n\nThe ZIP contains a `libc.prx`, the system library every SharpProspero app has to carry. That file is Sony's and is not covered by this repository's license."
+        "published_at": "2026-12-26T00:59:33Z",
+        "notes": "## Changes\n\n- **Restore defaults brings the tile icons back too.** After 01.000.045, Game Library, App Library and Media Gallery could keep a theme's icons. On some consoles a theme sits in the system's own copy of these icons, which the app took for the original. It now knows Sony's original tile icons and takes missing ones from the spare system copy on your console, as 01.000.045 does for the other files. Thank you for reporting this ([#25](https://github.com/Darkatek7/ProsperoThemes/issues/25))!\n- **Firmware 14.00, 14.23, 14.40 and 14.42 are in the app.** The lists of original files come from your firmware reports, thank you! 01.000.044 and 01.000.045 already load them from the store. On 14.x only 14.20 has been reported without a usable list so far: System → Firmware report → Save and send, from a console without a theme.\n\n**If a theme's icons stayed after 01.000.045:** install this version, choose System → Restore defaults again, then \"Show now\" or restart the console.\n\n**If you come from 01.000.044 or older:** restart the console once after the update and start your jailbreak again, so that the new theme helper runs. From 01.000.045 no restart is needed.\n\nTested with the PC tests and on a console with firmware 13.00: with all backups moved away, Restore defaults put all themed system files and tile icons back to Sony's originals. Other firmware is not tested on a console yet.\n\nGuide: [Getting the original look back](https://github.com/Darkatek7/ProsperoThemes/blob/main/docs/restoring-originals.md).\n\n**Install or update:** System → App update installs this release from the app. Or extract `PPSA90210.zip` and copy the `PPSA90210` folder to `/data/homebrew/` on the console; ShadowMountPlus registers it. Your library, backups and settings in `/data/prospero-themes/` are kept. The app needs an ELF loader on port 9021 (elfldr) for its file helper.\n\n`PPSA90210.zip` SHA-256: `92991dc40d3054b967e49fc7e67758474d864a0ce8ad2dd1e832d9cb04cb5e06`\n\nThe ZIP contains a `libc.prx`, the system library every SharpProspero app has to carry. That file is Sony's and is not covered by this repository's license."
       },
       "pins": [
+        {
+          "tag": "01.000.044",
+          "asset": "PPSA90210.zip",
+          "size": 9353932,
+          "sha256": "cc2e2439da6c29215800d6e41240fdc2c3766210e66c355d9ff75dcce3c7101d",
+          "content_version": "01.000.044",
+          "title_name": "Prospero Themes"
+        },
         {
           "tag": "01.000.043",
           "asset": "PPSA90210.zip",
@@ -6159,14 +6167,6 @@
           "sha256": "70035f0c8d21216d78bb4acb82165bbab038a8b1e86ee1aef72fc75920b91640",
           "content_version": "01.000.040",
           "title_name": "Prospero Themes"
-        },
-        {
-          "tag": "01.000.039",
-          "asset": "PPSA90210.zip",
-          "size": 9125272,
-          "sha256": "d05de23402359b492cce5cbd3ae9db3657cf8225b2e831e1d9afa4318d7a1be8",
-          "content_version": "01.000.039",
-          "title_name": "Prospero Themes"
         }
       ]
     },
@@ -6189,7 +6189,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 536,
+      "stars": 537,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
@@ -6322,18 +6322,26 @@
         "saves",
         "sync"
       ],
-      "stars": 154,
+      "stars": 156,
       "release": {
-        "tag": "v1.4.5",
+        "tag": "v1.5.1",
         "asset": "PPSA76677.zip",
-        "size": 47281343,
-        "sha256": "73e6209b7f115506c890d28a669cd046d1657720beeda4503cf0d0a4959e8578",
-        "content_version": "01.004.005",
+        "size": 47434379,
+        "sha256": "85eb23d88873cddf241b3eda089b3bb92ccc0cb081ad7583a5c70fd1ea816251",
+        "content_version": "01.005.001",
         "title_name": "RommPS",
-        "published_at": "2026-12-03T21:22:06Z",
-        "notes": "Nine new emulators showed up on the PS5 since the last release, so here they are. This one also fixes the \"my RomM server changed address and now I'm stuck\" problem, and makes big downloads quite a bit faster.\n\n### Added\n\n- Presets for nine new emulators:\n  - **Fceuxs5** (NES and Famicom Disk System): games and saves.\n  - **PSGopher** (N64): finds your N64 games wherever they already are, and its saves are shared with the other N64 emulators.\n  - **OGBox** (Xbox): saves sync in a slot of their own, since only OGBox can load them.\n  - **YmirPS5** (Saturn): its backup memory syncs as a RomM memory card, only while Ymir is closed. Make it your main Saturn emulator to use it.\n  - **XPS360**, **PX360** and **TrinityX360** (Xbox 360): games and saves, shared with PS5X360.\n  - **Stella PS5** (Atari 2600, 5200, 7800 and Lynx) and **Furry5ZX** (ZX Spectrum): games only, since those systems never had saves to begin with.\n- Emulator Settings now says \"This system has no save files\" for systems like those, so nobody goes looking for a setting that doesn't exist.\n- Settings > Update Server Connection: if your RomM server gets a new address or port, enter it and carry on. RommPS checks it's really the same server, keeps the pairing and matches nothing again. Thanks to ssssatella for reporting it. ([#69](https://github.com/s0liton/RommPS/issues/69))\n- Setup can go back to the server address step, for anyone already stuck there.\n\n### Fixed\n\n- Big downloads are faster on the PS5, especially from a RomM behind HTTPS. Thanks to ajgon for finding it. ([#68](https://github.com/s0liton/RommPS/issues/68))\n- Right after pairing again, a game you already have can't be downloaded a second time while RommPS is still matching your games. It tells you to wait a moment instead.\n- Switch saves sync only for the emulator's first user, whichever user it has open.\n\nConsoles still on 1.4.4 or older keep the emulator presets they have from now on due to some of the emulators needing some code in the app. Just update to get the new ones."
+        "published_at": "2026-12-25T21:39:55Z",
+        "notes": "A quick one for anyone on the newest PS5 firmware.\n\n### Fixed:\n- (PS5) The background service never started on firmware 14.00 and newer, so RommPS just said its service wasn't running. It starts again on 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42. Thanks to rousseauxy for tracking it down. ([#81](https://github.com/s0liton/RommPS/issues/81))\n- (Web UI) The folder picker for setting up a system by hand never listed any folders. It does now. Thanks again to rousseauxy for this one too. ([#83](https://github.com/s0liton/RommPS/issues/83))\n- (Web UI) Fits a phone better: the tabs take one row, long names and wide tables stay on the screen instead of making the whole page scroll sideways, the Library shows two tiles per row, and the folder picker opens right under the row you picked it from."
       },
       "pins": [
+        {
+          "tag": "v1.4.5",
+          "asset": "PPSA76677.zip",
+          "size": 47281343,
+          "sha256": "73e6209b7f115506c890d28a669cd046d1657720beeda4503cf0d0a4959e8578",
+          "content_version": "01.004.005",
+          "title_name": "RommPS"
+        },
         {
           "tag": "v1.4.4",
           "asset": "PPSA76677.zip",
@@ -6364,14 +6372,6 @@
           "size": 47185101,
           "sha256": "e829034d66fae048c221580d2998f86380866bcfd33d80cdbbf754315ef1fbc0",
           "content_version": "01.004.001",
-          "title_name": "RommPS"
-        },
-        {
-          "tag": "v1.4.0",
-          "asset": "PPSA76677.zip",
-          "size": 47175475,
-          "sha256": "c870b88e1299bd6f24ccc0b82a0e1bf0333d0091ec60519ec7480a686ba257fe",
-          "content_version": "01.004.000",
           "title_name": "RommPS"
         }
       ]
