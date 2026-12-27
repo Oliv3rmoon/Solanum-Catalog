@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 34,
+      "stars": 36,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -1492,7 +1492,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 587,
+      "stars": 588,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1819,7 +1819,7 @@
         "controller",
         "tester"
       ],
-      "stars": 8,
+      "stars": 9,
       "release": {
         "tag": "01.000.000",
         "asset": "PPSA98766.zip",
@@ -1926,7 +1926,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 951,
+      "stars": 953,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -2654,7 +2654,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 257,
+      "stars": 258,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2758,7 +2758,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1207,
+      "stars": 1214,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2861,7 +2861,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1790,
+      "stars": 1791,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2934,7 +2934,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 489,
+      "stars": 490,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -4848,7 +4848,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 75,
+      "stars": 76,
       "release": {
         "tag": "v0.14.5",
         "asset": "EVOPlayer-v0.14.5-PPSA99039.zip",
@@ -5167,7 +5167,7 @@
         "music",
         "spotify"
       ],
-      "stars": 28,
+      "stars": 29,
       "release": {
         "tag": "v1.1.0",
         "asset": "PPSA99061.zip",
@@ -6349,7 +6349,7 @@
         "saves",
         "sync"
       ],
-      "stars": 157,
+      "stars": 158,
       "release": {
         "tag": "v1.5.1",
         "asset": "PPSA76677.zip",
