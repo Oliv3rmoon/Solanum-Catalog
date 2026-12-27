@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 36,
+      "stars": 37,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -1156,16 +1156,24 @@
       ],
       "stars": 273,
       "release": {
-        "tag": "v5.1",
-        "asset": "Porpoise-5.1.zip",
-        "size": 28678981,
-        "sha256": "ecf63bc341286e43438ff0e2bd18fa12548da15b1c6959f0cd4dd734d8c0895f",
-        "content_version": "05.100.000",
+        "tag": "v5.5",
+        "asset": "Porpoise-5.5.zip",
+        "size": 30222060,
+        "sha256": "ba99c6efeb410862c98984754df67a21326637354476d418dff96a72d5cf9a0b",
+        "content_version": "05.500.000",
         "title_name": "Porpoise",
-        "published_at": "2026-12-23T05:51:01Z",
-        "notes": "<p align=\"center\"><img src=\"https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/raw/Main/docs/images/banner.png\" alt=\"Porpoise\" width=\"100%\"></p>\n\n**Porpoise 5.1**\n\nYour phone as a Wii Remote, Switch controllers, a new in-game menu, and an easier way to set up every controller.\n\n### Your phone as a Wii Remote\n- **Scan a code and play.** A phone on the same Wi-Fi becomes a Wii Remote that fills its screen. Nothing to install\n- **It points, tilts and swings:** aim with the phone or with a finger, and the game feels the phone's own motion\n- **Sideways too:** turn the phone on its side for games that hold the Remote that way\n- **Up to four phones**, iPhone and Android, in the phone's own language\n- The guide: [docs/phone-remote.md](https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/blob/Main/docs/phone-remote.md)\n\n### More controllers\n- **Switch Pro Controller** by USB cable, and the **8BitDo USB Wireless Adapter 2** set to Switch\n- **Switch 2 Pro Controller and Joy-Con 2**, by cable or over a USB Bluetooth adapter. One Joy-Con held sideways, or a pair\n- **Add a Controller** in Settings → Controls: every way to play on one screen, what's connected now, and the steps for each\n- **Real Wii Remotes, step by step:** the Wii Remote page shows what Porpoise sees at each step, from the DolphinBar to the sensor bar's two dots\n- **Phone** in the Controller Hub, next to the DualSense, the Move and the Wii Remote\n\n### In a game\n- **A new in-game menu:** a wide panel with your save states large beside it, and each setting explained as you move through them\n- **Or a dock:** a row of buttons along the bottom. Pick either in Settings → Interface → In-Game Menu\n- **FPS Counter** in each theme's look, with an **Advanced** view: frame time, a chart, the lowest rate, resolution and frame generation. **FPS Counter Position** puts it in any corner, or the top or bottom center\n\n### Performance and stability\n- **Games run faster on PS5 and PS5 Pro:** the emulator is built to do more with the same console. Demanding games gain the most\n- **Wii games are lighter on the processor:** less work goes on in the background while you play\n- **Steadier frame pacing** that rests the processor between frames\n- Wii games that stopped at a black screen on their second start now start every time\n- A quicker start, and menus that move instead of jump\n- **Enhancements** is its own tab in Settings and in each game's settings, with the picture options first, then Riptide Boost and the CPU clock\n- Cleaner pop-ups in every theme, and a new What's New screen"
+        "published_at": "2026-12-27T18:39:58Z",
+        "notes": "<p align=\"center\"><img src=\"https://github.com/elripalda/Porpoise-Dolphin-Emulator-for-PS5/raw/Main/docs/images/banner.png\" alt=\"Porpoise\" width=\"100%\"></p>\n\n**Porpoise 5.5**\n\nA brand-new Dolphin core, smoother menus, achievements you can see before you play, and an installer that sets everything up in one step.\n\n### The new Dolphin core\nPorpoise now runs on **Dolphin 2612**, the newest Dolphin there is, released on December 25. All of Porpoise's own PS5 work came with it.\n\n- **Shorter stutters** when a game loads something new. In Dolphin's own tests the worst ones take about a third less time\n- **Games start faster**, and much faster from the second time on. Shaders are ready before the game starts, and kept for next time\n- **Dolphin's latest game fixes:** updated settings for dozens of games, better surround sound, and a more accurate Wii Remote speaker\n- **Ten new screen filters**, with the CRT Pi and CRT Lottes looks that came with this Dolphin\n\n### Menus\n- **Smoother everywhere**, at 4K and 120 Hz most of all, with pages and pop-ups that fade into each other\n- **One look for every pop-up**, in all your themes\n- **A new Controller Hub:** pick what you're holding, then what the game sees, for all four players\n- **A code for each player's phone.** Your phone comes back as the same player every time\n\n### Achievements\n- **See a game's achievements before you play it**, on its own page or all together in My Achievements\n- **Pop-ups like the PS5's own trophies.** Press the PS button on one to go straight to that achievement\n- **Sign in with your phone** by scanning a code, or with the controller\n- **Pick the sound:** the PS5's, RetroAchievements', Porpoise's or your own\n\n### Your home screen\n- **A new icon and backdrop** for Porpoise\n- **Better tiles for your games**, with art and logos from SteamGridDB and LaunchBox, and a list of every tile you've made\n\n### In a game\n- **Frame Generation up to 4x:** a 30 fps game can show 120 on a 120 Hz TV\n- **Mods** made for Riivolution, with a page of their own in each game's settings. Your game's file isn't changed\n- **Ten new side panels** for 4:3 games, from walnut to cassette deck\n- Safer save states and Quick Resume, and settings that suit hacked games\n\n### PS5 and PS5 Pro\n- **Installs and updates in moments:** only what changed is written\n- **Firmware 14.00 to 14.42:** everything Porpoise needs is ready for the new jailbreaks\n- **On a PS5 Pro**, a new install starts at a higher resolution\n- Fixes for bugs reported on GitHub and the Discord, and every new screen in all 16 languages\n\n> [!NOTE]\n> Found a bug? **Settings → About → Report a Bug** saves Porpoise's logs. Send them with the game's name on the **[RIPALDA Discord](https://discord.gg/GgDE5Vynyu)**."
       },
       "pins": [
+        {
+          "tag": "v5.1",
+          "asset": "Porpoise-5.1.zip",
+          "size": 28678981,
+          "sha256": "ecf63bc341286e43438ff0e2bd18fa12548da15b1c6959f0cd4dd734d8c0895f",
+          "content_version": "05.100.000",
+          "title_name": "Porpoise"
+        },
         {
           "tag": "v5.0",
           "asset": "Porpoise-5.0.zip",
@@ -1492,7 +1500,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 588,
+      "stars": 589,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -2611,7 +2619,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 433,
+      "stars": 435,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2654,7 +2662,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 258,
+      "stars": 259,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2758,7 +2766,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1214,
+      "stars": 1217,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2831,7 +2839,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 271,
+      "stars": 272,
       "release": {
         "tag": "v0.3.0",
         "asset": "prospero-win-v0.3.0.zip",
@@ -2861,7 +2869,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1791,
+      "stars": 1792,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2989,7 +2997,7 @@
         "emulator",
         "snes"
       ],
-      "stars": 69,
+      "stars": 70,
       "release": {
         "tag": "v2.12",
         "asset": "Snes9xPS5-v2.12-PPSA99922.zip",
@@ -4037,16 +4045,24 @@
       ],
       "stars": 70,
       "release": {
-        "tag": "01.000.330",
+        "tag": "01.000.339",
         "asset": "PPSA99874.zip",
-        "size": 197229996,
-        "sha256": "3d075484a0f536e0f4eaf02574593202582c969cc4c29a122798335b8c390e4f",
-        "content_version": "01.000.330",
+        "size": 197251894,
+        "sha256": "c932312abc07fbb45e5b9e2369f6459dedcdfda4cacc6ae40a386f1fd3a64ec0",
+        "content_version": "01.000.339",
         "title_name": "ProsperoCraft",
-        "published_at": "2026-12-21T16:38:45Z",
-        "notes": "### Vanilla 1.20.1\n\n- Play Minecraft Java Edition 1.20.1 on PS5 with the new native Java 17 runtime. Choose **1.20.1 → Vanilla** when creating an instance.\n- Other listed Java 17 versions and mod loaders for 1.20.1 are marked **Coming soon**. Existing 1.21.x and 26.x support is unchanged.\n\n### Bring your PC worlds to PS5\n\n- Close the world on your PC and zip its Java Edition save folder, including `level.dat`.\n- Pair the browser manager, open an instance with the same Minecraft version and mods, then choose **Worlds** and upload the ZIP. Open **Singleplayer** to find the imported world.\n- Keep the original as a backup. Imports create a separate save and won’t overwrite an existing world.\n\n### Bug fixes\n\n- Improved recovery from interrupted Minecraft downloads and reuse of verified version metadata.\n- Fixed flickering text and controller startup on the Java 17 client.\n\n### Installation\n\nBack up your worlds before updating. Download **PPSA99874.zip** below and install the complete extracted **PPSA99874** folder. The other attachments are for verification and development."
+        "published_at": "2026-12-27T16:48:35Z",
+        "notes": "### 12 more Vanilla versions\n\n- You can now play Vanilla Minecraft 1.18 through 1.20.4 on PS5. The 12 newly enabled versions are marked **Experimental**. Vanilla 1.20.1 remains supported.\n- These Java 17 versions are Vanilla only for now. Back up your worlds and use a separate instance when trying an older version.\n\n### Vitrail and Sodium\n\n- On Fabric 26.3, installing Vitrail 0.13.0-beta now offers to switch a newer launcher-managed Sodium installation to the compatible 0.9.2 release.\n- Hold X to approve the change for that instance. Cancel to keep your current Sodium version and leave Vitrail queued.\n\n### Launcher improvements and bug fixes\n\n- Hold-to-confirm buttons now show a progress bar for mod changes, instance deletion, storage cleanup and server shutdown.\n- Fixed startup dependency issues on older versions and a crash when opening Singleplayer on 1.18.\n- Updated Java 17 memory management and enabled Parallel GC.\n\n### Installation\n\nDownload **PPSA99874.zip** and install the complete extracted **PPSA99874** folder. The other attachments are for verification and development."
       },
       "pins": [
+        {
+          "tag": "01.000.330",
+          "asset": "PPSA99874.zip",
+          "size": 197229996,
+          "sha256": "3d075484a0f536e0f4eaf02574593202582c969cc4c29a122798335b8c390e4f",
+          "content_version": "01.000.330",
+          "title_name": "ProsperoCraft"
+        },
         {
           "tag": "01.000.316",
           "asset": "PPSA99874.zip",
@@ -4077,14 +4093,6 @@
           "size": 128618598,
           "sha256": "15c2f1727bd056aad04a877dc756b84c8a77aaa7ecd11734454ec80969149e7b",
           "content_version": "01.000.300",
-          "title_name": "ProsperoCraft"
-        },
-        {
-          "tag": "01.000.288",
-          "asset": "PPSA99874.zip",
-          "size": 128592118,
-          "sha256": "e2e931fcabe01d9b8a4dd95bb03a55c4db1f611a074decbba5787b71b08b7766",
-          "content_version": "01.000.288",
           "title_name": "ProsperoCraft"
         }
       ]
@@ -4306,7 +4314,7 @@
         "blur",
         "racing"
       ],
-      "stars": 15,
+      "stars": 14,
       "release": {
         "tag": "01.008.000",
         "asset": "PPSA99404.zip",
@@ -4848,7 +4856,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 76,
+      "stars": 77,
       "release": {
         "tag": "v0.14.5",
         "asset": "EVOPlayer-v0.14.5-PPSA99039.zip",
@@ -4914,16 +4922,24 @@
       ],
       "stars": 4,
       "release": {
-        "tag": "1.0.1",
-        "asset": "Mortalfin-1.0.1.zip",
-        "size": 41813518,
-        "sha256": "e7e21553d01d8d3fdf256b506f157fdd43a2ea6efa4f0e5f9cc2b527a14ce226",
-        "content_version": "01.000.199",
+        "tag": "1.0.2",
+        "asset": "Mortalfin-1.0.2.zip",
+        "size": 41813325,
+        "sha256": "6d2ce572590da6640144d0ec4fb91f954c1e2e27d1cd8f96c56c1865173ff190",
+        "content_version": "01.000.299",
         "title_name": "Mortalfin",
-        "published_at": "2026-12-26T14:23:01Z",
-        "notes": "A small tidy-up. The apps themselves work the same as in 1.0.0.\n\n- PS5: the licences of FFmpeg, OpenSSL, json-c, dav1d, bzip2, XZ Utils, libiconv and the LLVM runtime are now inside the app, with where to get their source.\n- PS5: the list of parts no longer names folders of the computer the app was built on.\n- Android TV: the newest version is always at one address, `releases/latest/download/Mortalfin-android.apk`, for the Downloader app.\n\n### Download\n- **Android TV:** `Mortalfin-1.0.1-androidtv.apk`. Installs over 1.0.0 and keeps your sign-in. (`Mortalfin-android.apk` is the same file, under a name that stays the same for every version.)\n- **PS5:** `Mortalfin-1.0.1.zip`. Close Mortalfin first, then upload the `PPSA99141` folder over the old one in `/data/homebrew/`.\n\n[How to install](https://github.com/mortaljinx/mortalfin#installation)"
+        "published_at": "2026-12-27T13:43:01Z",
+        "notes": "A small fix for Android TV.\n\n### Fixed\n- **Android TV:** a slight judder in films. The player could lose track of the TV's refresh rate, and then showed pictures a little early or late. It now notices, and finds it again.\n\nNothing has changed on the PS5: if you have 1.0.1 there, you can stay on it.\n\n### Installing\n- **Android TV:** `Mortalfin-1.0.2-androidtv.apk`. Installs over 1.0.0 and 1.0.1 and keeps your sign-in. The Downloader code `4381444` gets this version too. (`Mortalfin-android.apk` is the same file, under a name that stays the same for every version.)\n- **PS5:** `Mortalfin-1.0.2.zip`. Close Mortalfin first, then upload the `PPSA99141` folder over the old one in `/data/homebrew/`."
       },
       "pins": [
+        {
+          "tag": "1.0.1",
+          "asset": "Mortalfin-1.0.1.zip",
+          "size": 41813518,
+          "sha256": "e7e21553d01d8d3fdf256b506f157fdd43a2ea6efa4f0e5f9cc2b527a14ce226",
+          "content_version": "01.000.199",
+          "title_name": "Mortalfin"
+        },
         {
           "tag": "1.0.0",
           "asset": "Mortalfin-1.0.0.zip",
@@ -5270,7 +5286,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 16,
+      "stars": 17,
       "release": {
         "tag": "01.000.221",
         "asset": "SmartTube-PPSA98260.zip",
@@ -5533,7 +5549,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 56,
+      "stars": 58,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -5726,7 +5742,7 @@
         "dualsense",
         "controls"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA99510.zip",
@@ -6216,7 +6232,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 538,
+      "stars": 537,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
