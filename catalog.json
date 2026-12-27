@@ -6500,6 +6500,30 @@
         "published_at": "2026-10-26T22:44:17Z",
         "notes": "Clearer message when Elf Arsenal cannot be reached.\n\n### Changed\n- The error screen now says that Trophy Manager needs Elf Arsenal (a separate homebrew) running on the console, and what to do: start it, then press Square to refresh. English, Portuguese and Spanish.\n\n### Requirements (please read)\nTrophy Manager reads and writes the console's trophy files through Elf Arsenal's local servers (HTTP 6969 and FTP 2121 on 127.0.0.1), so Elf Arsenal and ShadowMountPlus must be running on your jailbroken PS5. Only firmware 11.60 has been tested. The PSN block (NanoDNS) must be on to edit.\n\n### Install\nUnzip Trophy-Manager-v0.1.1-PPSA99842.zip and copy the PPSA99842 folder to /data/homebrew/.\n\n---\n\nMensagem mais clara quando o Elf Arsenal nao e encontrado.\n\n### Mudou\n- A tela de erro agora explica que o Trophy Manager precisa do Elf Arsenal (outro homebrew) rodando no console e o que fazer: iniciar o Elf Arsenal e apertar Quadrado para atualizar.\n\n### Requisitos\nO Trophy Manager le e grava os arquivos de trofeus pelo Elf Arsenal, entao o Elf Arsenal e o ShadowMountPlus precisam estar rodando no PS5 com jailbreak. So o firmware 11.60 foi testado. O bloqueio da PSN precisa estar ligado para editar."
       }
+    },
+    {
+      "id": "dcord",
+      "name": "Dcord",
+      "category": "tool",
+      "summary": "Unofficial Discord client: chat, voice, Go Live, overlay. Not affiliated with or endorsed by Discord or Sony.",
+      "title_id": "PPSA99072",
+      "repo": "abhi245y/dcord",
+      "asset": "dcord-app-v{version}.zip",
+      "folder": "PPSA99072",
+      "checksums": "SHA256SUMS",
+      "attested": false,
+      "license": "AGPL-3.0-only",
+      "author": "abhi245y",
+      "tags": [
+        "discord",
+        "chat",
+        "voice"
+      ],
+      "icon": {
+        "path": "icons/dcord.png",
+        "sha256": "cdd8b0ff0ecff34ca06fdf9895c1156bcdcc4b69bf22ef49f7b8d327f0a01cd9",
+        "size": 63820
+      }
     }
   ],
   "tips": [
