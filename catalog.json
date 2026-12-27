@@ -809,14 +809,24 @@
       ],
       "stars": 3,
       "release": {
-        "tag": "v1.1.0",
+        "tag": "v1.2.0",
         "asset": "PPSA99474.zip",
-        "size": 15957168,
-        "sha256": "dc5bdad0ef026567bba44750d4eedaf4865a3f20db9ad04e22d8d1b9b16fa3d4",
-        "published_at": "2026-10-19T18:46:36Z",
-        "notes": "Twispero 1.1.0 puts a live picture on Home, adds a stream language filter and chat replies, and fixes a crash when closing from the PS button menu and sound and picture drifting apart.\n\n### New\n\n- Home's top stream plays live in its picture, without sound. Press X to watch it. It stops after 90 seconds without a button press, and Settings > Twitch can turn it off.\n- Pick a stream language with L1 and R1 on Browse or on a category's Live tab. Home's Popular now row and every category's live streams follow it.\n- Reply to a chat message. L1 pauses chat on the newest message, Up and Down pick another one, and L1 again opens the keyboard. This needs a Twitch login.\n- Audio only for live streams in the quality menu (R2)\n\n### Fixed\n\n- Closing the app from the PS button menu while something played could crash the console. The app now stops drawing the moment the PS5 takes over, which happens before the close goes through.\n- Audio and video drifting apart after the stream buffers on a slow connection (#1). Thanks to jumboz95 for reporting it.\n- A blank line where a title is all Japanese, Korean or Chinese. The app still can't show those characters, so it skips the line now.\n- Twitch's \"processing\" picture on a past broadcast that's still being recorded. It shows the live picture now.\n\n### Known issues\n\n- Channel points, and following or unfollowing a channel, aren't possible; Twitch only allows them in its own apps\n- No chat replay on videos\n- If Twitch plays an ad, the picture can freeze until the stream comes back\n- Emoji and Chinese, Japanese and Korean characters are left out of names and titles\n- Only tested on firmware 13.60\n\n### Install or update\n\n- You need a jailbroken PS5 with etaHEN, kstuff and ShadowMount+\n- homebrew.page and ProsperoStore offer the update, or unzip PPSA99474.zip and copy the PPSA99474 folder to /data/homebrew on the console\n- Your login and settings stay where they are\n- Close the app from the PS button menu like any game",
-        "content_version": "01.001.000"
-      }
+        "size": 16010909,
+        "sha256": "1c8393ddba25201e518034c974eab7489e69266cdb95f84d0209e2809ccd8be6",
+        "content_version": "01.002.000",
+        "title_name": "Twispero",
+        "published_at": "2026-12-27T04:01:19Z",
+        "notes": "Twispero 1.2.0 adds chat replay and chapters on past broadcasts and an update check, and fixes flickering on 120 Hz TVs and channel video lists that stopped at 30.\n\n### New\n\n- Chat replay on past broadcasts and highlights. R1 puts it next to the video or over it, like live chat, and it follows the video when you skip. It starts once a broadcast has ended.\n- Chapters on past broadcasts that changed games. L1 lists them, Cross jumps to one, and the controls show the game you're in.\n- An update check. Once per launch the app asks the homebrew store whether a newer version is out, and says so in a note and on the About screen. Settings > Twitch can turn it off.\n\n### Fixed\n\n- Flickering on 120 Hz TVs with VRR on, including \"Use VRR in unsupported games\" (#4). The app no longer asks for VRR. Thanks to hbashton for reporting it.\n- A channel's Videos and Clips tabs stopped at 30 with \"Twitch didn't answer as expected\". Twitch no longer lets apps load the next page, so the app loads the latest 100 at once.\n- With 720p as the default quality, channels that only offer 720p60 played at 480p. They play at 720p60 now.\n- A stream or video Twitch won't play now says why, such as not being available in your region or being for subscribers only.\n- A channel page failed as a whole when Twitch couldn't send one detail, like the follower count.\n- Logged out, Up and Down in the player paused chat for 30 seconds. Now they don't, and L1 says to log in.\n- \"Chat paused\" showed when nothing was paused, and \"Back online\" could show at the start of the next stream.\n- A reply that failed to send came back as a plain message. Triangle brings it back as the same reply now.\n- \"Message not sent\" could give the wrong reason if the chat's mode changed in the meantime.\n- Settings, watch history and progress could be lost after a crash or with a full disk. They're saved safely now, and a save that fails is tried again.\n- Without the jailbreak's storage access, the login screen said \"Checking\" forever. It now says what's wrong, and so do Settings and Following.\n\n### Known issues\n\n- Channel points, and following or unfollowing a channel, aren't possible; Twitch only allows them in its own apps\n- A channel's video and clip lists stop at the latest 100, because Twitch no longer lets apps load the next page\n- If Twitch plays an ad, the picture can freeze until the stream comes back\n- Emoji and Chinese, Japanese and Korean characters are left out of names and titles\n\n### Install or update\n\n- You need a jailbroken PS5 with etaHEN, kstuff and ShadowMount+\n- homebrew.page and ProsperoStore offer the update, or unzip PPSA99474.zip and copy the PPSA99474 folder to /data/homebrew on the console\n- Your login and settings stay where they are"
+      },
+      "pins": [
+        {
+          "tag": "v1.1.0",
+          "asset": "PPSA99474.zip",
+          "size": 15957168,
+          "sha256": "dc5bdad0ef026567bba44750d4eedaf4865a3f20db9ad04e22d8d1b9b16fa3d4",
+          "content_version": "01.001.000"
+        }
+      ]
     },
     {
       "id": "wiliwili",
@@ -970,7 +980,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 110,
+      "stars": 111,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1422,7 +1432,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 441,
+      "stars": 440,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1482,7 +1492,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 588,
+      "stars": 587,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1733,7 +1743,7 @@
         "file-manager",
         "tool"
       ],
-      "stars": 25,
+      "stars": 24,
       "release": {
         "tag": "v1.3",
         "asset": "chiral-ftp-ps5-1.3.zip",
@@ -1916,7 +1926,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 950,
+      "stars": 951,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -2748,18 +2758,26 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1201,
+      "stars": 1207,
       "release": {
-        "tag": "v0.13.0",
-        "asset": "playden-ps5-0.13.0.zip",
-        "size": 60831043,
-        "sha256": "c540010826d020f73d2a7815a2cf1428b565a6cee570e0480790f0b2c5889f75",
-        "content_version": "00.013.000",
+        "tag": "v0.14.0",
+        "asset": "playden-ps5-0.14.0.zip",
+        "size": 61366821,
+        "sha256": "0a5ba3cb3da34324a448db21e293e2e61d8caa1c433b968c2e8fc1eda9461359",
+        "content_version": "00.014.000",
         "title_name": "Playden",
-        "published_at": "2026-12-06T19:06:31Z",
-        "notes": "Epic Games Store games join the Library: sign in to Epic from your phone, and your Epic games install, update and play like Steam games. 0.13.0 also brings experimental Denuvo games support, starts Steam CEG games such as Aliens vs. Predator, plays Ubisoft Connect games such as Far Cry 3 offline, and starts Max Payne 3. New runtime kit 0.42 gets Metal Gear Solid V past \"Failed to load SteamAPI\", gives sound to games with more than eight audio channels, and moves Direct3D 12 games to vkd3d-proton 3.1.\n\n> [!WARNING]\n> Alpha software. Playden signs in to your real Steam account and reads and writes your Steam Cloud saves. Online play signs that account in to Steam from the console, and a game with Valve Anti-Cheat could get it banned from that game. Read [Before you use it](https://github.com/leolobato/playden-ps5#before-you-use-it) and [Online play](https://github.com/leolobato/playden-ps5/blob/main/docs/online-play.md) first.\n\n## Downloads\n\n| File | What it is |\n| --- | --- |\n| `playden-ps5-0.13.0.zip` | The Playden app (the `FAKE77031` folder), the console tools (`tools/`), the README, the compatibility list and the license files. |\n| `playden-kit-0.42.zip` | Runtime kit 0.42. Playden downloads it by itself; you need this file only to install the runtime kit by hand. |\n| `kstuff-ng-e065672.elf` | kstuff-ng with Syscall User Dispatch, for Denuvo games: a build of commit `e065672` of EchoStretch/kstuff-ng's `sud-pr9-test` branch, which carries [EchoStretch/kstuff-ng#9](https://github.com/EchoStretch/kstuff-ng/pull/9) (not merged yet). Load it in place of kstuff. Source: the pull request and that branch, GPL-3.0. The same file as in the 0.13.0 betas. |\n| `playden-update.json` | Used by Playden to update itself and to find its runtime kit. You don't need to download it. |\n\n**Updating from 0.6.0 or newer:** Playden offers the update the next time it starts, or from Settings › System › Check now. It updates the app and runtime kit 0.42 (about 518 MB). Make sure console storage has at least **8 GB free** first (PS5 Settings › Storage). Your sign-in, games, saves and Game settings are kept. On 0.13.0-beta.5, only the app is downloaded (about 61 MB).\n\n**After the update:** games set up with an older runtime kit show \"Runtime kit update available\". Playden asks once whether to update them all to the new runtime kit. This takes about 30 seconds per game and downloads nothing from Steam. If you choose Later, Play updates a game's runtime kit first, and the Runtimes tab of Settings › Games › Manage installed games updates many at once. No Recreate bottle is needed.\n\n**Updating from 0.5.0 or older:** update to [0.6.0](https://github.com/leolobato/playden-ps5/releases/tag/v0.6.0) first (see its notes), then let Playden update itself."
+        "published_at": "2026-12-26T22:44:13Z",
+        "notes": "Playden 0.14.0 signs in to EA and Ubisoft Connect, so games such as Mass Effect Legendary Edition, Titanfall 2 and Assassin's Creed Valhalla start. Epic games get their DLC and a language choice, USB joysticks, wheels and instruments reach your games, and Playden runs on firmware 14.00 to 14.42. New runtime kit 0.51 lets Path of Exile 2 and FINAL FANTASY VII REBIRTH play, shows more movies, and is shared between games, which saves about 0.5 GB for each.\n\n> [!WARNING]\n> Alpha software. Playden signs in to your real Steam account and reads and writes your Steam Cloud saves. Online play signs that account in to Steam from the console, and a game with Valve Anti-Cheat could get it banned from that game. Read [Before you use it](https://github.com/leolobato/playden-ps5#before-you-use-it) and [Online play](https://github.com/leolobato/playden-ps5/blob/main/docs/online-play.md) first.\n\n## Downloads\n\n| File | What it is |\n| --- | --- |\n| `playden-ps5-0.14.0.zip` | The Playden app (the `FAKE77031` folder), the console tools (`tools/`), the README, the compatibility list and the license files. |\n| `playden-kit-0.51.zip` | Runtime kit 0.51. Playden downloads it by itself; you need this file only to install the runtime kit by hand. |\n| `kstuff-ng-e065672.elf` | kstuff-ng with Syscall User Dispatch, for Denuvo games: a build of commit `e065672` of EchoStretch/kstuff-ng's `sud-pr9-test` branch, which carries [EchoStretch/kstuff-ng#9](https://github.com/EchoStretch/kstuff-ng/pull/9) (not merged yet). Load it in place of kstuff. Source: the pull request and that branch, GPL-3.0. The same file as in 0.13.0. It doesn't support firmware 14.x. |\n| `Playden-USB-Studio-win-x64.zip` | Optional USB controller diagnostics for Windows x64. Extract the ZIP before running. |\n| `Playden-USB-Studio-mac-arm64.dmg` | Optional USB controller diagnostics for Apple silicon Macs. This build is ad hoc signed and has no Apple notarization. |\n| `Playden-USB-Studio-linux-x64.tar.gz` | Optional USB controller diagnostics for Linux x64. Requires Qt 6.4+ Widgets and libudev. |\n| `Playden-USB-Studio-linux-arm64.tar.gz` | Optional USB controller diagnostics for Linux ARM64. Requires Qt 6.4+ Widgets and libudev. |\n| `playden-update.json` | Used by Playden to update itself and to find its runtime kit. You don't need to download it. |\n\n**Updating from 0.6.0 or newer:** Playden offers the update the next time it starts, or from Settings › Updates › Check now. It updates the app and runtime kit 0.51 (about 543 MB). Make sure console storage has at least **8 GB free** first (PS5 Settings › Storage). Your sign-in, games, saves and Game settings are kept. On 0.14.0-beta.9, only the app is downloaded (about 61 MB)."
       },
       "pins": [
+        {
+          "tag": "v0.13.0",
+          "asset": "playden-ps5-0.13.0.zip",
+          "size": 60831043,
+          "sha256": "c540010826d020f73d2a7815a2cf1428b565a6cee570e0480790f0b2c5889f75",
+          "content_version": "00.013.000",
+          "title_name": "Playden"
+        },
         {
           "tag": "v0.12.0",
           "asset": "playden-ps5-0.12.0.zip",
@@ -2790,14 +2808,6 @@
           "size": 40054647,
           "sha256": "f32823bc927ff7788da9620f14b9f2aa57646d71afd06cd9f66d3bb107c1d6f3",
           "content_version": "00.009.000",
-          "title_name": "Playden"
-        },
-        {
-          "tag": "v0.8.0",
-          "asset": "playden-ps5-0.8.0.zip",
-          "size": 39466574,
-          "sha256": "4758ca04ba1b35a15bb31b406c20dede2d4bbd70165d24f7e6ac9feb059dbfec",
-          "content_version": "00.008.000",
           "title_name": "Playden"
         }
       ]
@@ -2851,7 +2861,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1786,
+      "stars": 1790,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2924,7 +2934,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 488,
+      "stars": 489,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3092,7 +3102,7 @@
         "gamecube",
         "life-sim"
       ],
-      "stars": 1,
+      "stars": 2,
       "release": {
         "tag": "v1.0.0",
         "asset": "PPSA99660.zip",
@@ -3927,7 +3937,7 @@
         "need-for-speed",
         "racing"
       ],
-      "stars": 9,
+      "stars": 8,
       "release": {
         "tag": "01.000.010",
         "asset": "PPSA99403.zip",
@@ -5523,7 +5533,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 55,
+      "stars": 56,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -6133,7 +6143,7 @@
         "themes",
         "home-screen"
       ],
-      "stars": 25,
+      "stars": 26,
       "release": {
         "tag": "01.000.048",
         "asset": "PPSA90210.zip",
@@ -6206,7 +6216,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 537,
+      "stars": 538,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
