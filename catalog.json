@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 37,
+      "stars": 38,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 69,
+      "stars": 70,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -778,7 +778,7 @@
         "radio",
         "visualizer"
       ],
-      "stars": 8,
+      "stars": 9,
       "release": {
         "tag": "01.000.006",
         "asset": "PPSA47770.zip",
@@ -1154,7 +1154,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 273,
+      "stars": 274,
       "release": {
         "tag": "v5.5",
         "asset": "Porpoise-5.5.zip",
@@ -1440,7 +1440,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 440,
+      "stars": 442,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1500,7 +1500,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 589,
+      "stars": 590,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -2662,7 +2662,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 259,
+      "stars": 260,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2766,7 +2766,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1217,
+      "stars": 1224,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2869,7 +2869,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1792,
+      "stars": 1794,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -5929,7 +5929,7 @@
         "library",
         "box-art"
       ],
-      "stars": 55,
+      "stars": 56,
       "release": {
         "tag": "01.300.000",
         "asset": "PPSA99062.zip",
@@ -6263,7 +6263,7 @@
         "stable-diffusion",
         "images"
       ],
-      "stars": 24,
+      "stars": 25,
       "release": {
         "tag": "v1.12.1",
         "asset": "PPSA99576.zip",
