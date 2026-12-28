@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 70,
+      "stars": 71,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -1009,18 +1009,26 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 32,
+      "stars": 34,
       "release": {
-        "tag": "v1.0.29",
-        "asset": "Crux2-v1.0.29.zip",
-        "size": 49554419,
-        "sha256": "6d947390ced435607feb96689a40974f25deb004247b9ee50566e7af4b954522",
-        "content_version": "01.029.000",
+        "tag": "v1.0.30",
+        "asset": "Crux2-v1.0.30.zip",
+        "size": 49560905,
+        "sha256": "3879a15b6c4f49074b88b001822b68dd4fe236e483659626e6f3f4ff98f6b34f",
+        "content_version": "01.030.000",
         "title_name": "Crux2",
-        "published_at": "2026-12-25T22:41:38Z",
-        "notes": "# Crux2 v1.0.29\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nGames with many blended layers need much less of the graphics chip, the processor threads have less to do, and USB guitars can be tried.\n\n## Added\n- **Automatic GPU Tuning** (Settings > Graphics; on by default; for all games or one): takes work off the GPU without changing the picture.\n  - Textures are read before overlapping pixels wait for each other in the Rasterizer Ordered View. Measured on a PS5 in SLUS-21376 at 6x: 11.1 ms of GPU time a frame instead of 16.7 ms.\n  - One more way of drawing, in the graphics driver, is measured once in each heavy game while you play (about 15 seconds) and kept only when it is faster.\n  - If a game's picture looks wrong, turn it off for that game and start the game again.\n- **USB guitar controllers** (Settings > Controllers > USB controllers; off by default; experimental): PS3, Xbox 360, PS4 and PS5 guitars, the CRKD ones among them, with frets, strum, whammy and tilt. The first strum in a game puts the guitar on port 1 as a PS2 guitar until it is unplugged or the game is closed; \"Map it to a USB controller\" does it for good.\n\n## Changed\n- Less work for the EE, VU and GS threads in handing packets to each other, most in games that send many small ones.\n- Built on PCSX2 master of 2026-12-23 (`a06903e`). Its fixes include deadlocks of the VU thread's buffers, the video decoder's error cases, several blending cases and the picture of games with a scan mask.\n- The profile-guided optimisation profile was made again on the new PCSX2 (four games played) and merged with the last one.\n- USB controllers are read through the console's USB device nodes first, and through its USB library when those give nothing.\n- The console's trophy notifications for achievements were written anew.\n- Native modules are made with PS2Recomp `d21b8ac` (was `e563698`). Modules made before keep working; make one again to get the converter's fixes.\n- Save states are unchanged: states from v1.0.26 to v1.0.28 load as they are.\n\n## Tested\nTested on a PS5 with test builds:\n- This code with the new optimisation profile, developer build: SLUS-21376 at 6x for 4.5 minutes, 99% of full speed on average; SLUS-20587 at 4x for 1.9 minutes, 98%. No crash or hang.\n- Automatic GPU Tuning: the GPU times above, measured by the console itself.\n- The new PCSX2 (`a06903e`) with Automatic GPU Tuning on, in the profiling build: four PS2 games (SLUS-21376, SLUS-21613, SLUS-20587, SLUS-20827) played for 21 minutes without a crash or hang.\n- The EE, VU and GS threads' usage is lower than before (no figures taken)."
+        "published_at": "2026-12-28T13:10:53Z",
+        "notes": "# Crux2 v1.0.30\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nThe graphics driver waits for the graphics chip correctly, the drawing thread is no longer held up handing work to it, and Crux2's helpers start on firmware 14.20 to 14.42.\n\n## Added\n- **Firmware 14.20 to 14.42** for Crux2's three helpers (USB drives and `/data`, fast writes, console notifications). They ended before they started on any firmware newer than 14.10. They know firmware 1.00 to 14.42 now.\n\n## Changed\n- Work is handed to the graphics chip by a thread of its own, so the drawing thread is no longer held up while the chip is at its limit.\n- Waits for the graphics chip end sooner after it is done.\n- When a helper doesn't answer, the boot log says that it may not know the console's firmware.\n- Nothing else moved: PCSX2 (`a06903e`), the optimisation profile and save states are those of v1.0.29.\n\n## Fixed\n- Very rarely, the graphics driver could stop waiting for the graphics chip for the rest of a session, and graphics memory still in use was given away. Flickering, broken pictures or a crash could follow.\n- Three faults in the helpers' startup code (from the PS5 payload SDK): two writes past the end of a buffer, and freed memory read when a helper ends.\n\n## Tested\nTested on a PS5 with a test build:\n- The graphics driver's changes: SLUS-20587 at 4x for 3.2 minutes and SCES-53247 at 8x and 7x for 2.7 minutes. No crash or hang.\n\nNot yet run on a console:\n- **Firmware 14.xx.** If you have it, please send a `crux2-boot.log`, whether it works or not.\n- The three helpers as rebuilt for this release, on older firmware either.\n\nOn a PC: the host tests (the helpers' startup code with 30 firmware versions among them), the driver's wait test, which fails on the old driver and passes on this one, the interface's walk-through of every screen, and the release check of the ZIP.\n\n## Installation\n- Copy the `PPSA99249` folder to `/data/homebrew/` on the console, over an older one if you have it.\n- Your games, BIOS files, memory cards, save states and settings are kept.\n- Read `LEGAL.txt` and `README.md` in the folder.\n\n## Reporting problems\n- Open an issue and attach `crux2-boot.log` from the title folder (written after a crash, a hang or Save the log). Don't attach games, BIOS files, dongles, firmware or keys.\n\n## Source and licensing\n- GPL-3.0-or-later with one additional term: keep the credit \"Crux2 by Press5elect\" (`NOTICE`)."
       },
       "pins": [
+        {
+          "tag": "v1.0.29",
+          "asset": "Crux2-v1.0.29.zip",
+          "size": 49554419,
+          "sha256": "6d947390ced435607feb96689a40974f25deb004247b9ee50566e7af4b954522",
+          "content_version": "01.029.000",
+          "title_name": "Crux2"
+        },
         {
           "tag": "v1.0.28",
           "asset": "Crux2-v1.0.28.zip",
@@ -1052,14 +1060,6 @@
           "sha256": "720030c54c31277af49a8e27c4dcb6ba1eb7990b545034c81c7f499acf28b453",
           "content_version": "01.025.000",
           "title_name": "Crux2"
-        },
-        {
-          "tag": "v1.0.24",
-          "asset": "Crux2-v1.0.24.zip",
-          "size": 39155455,
-          "sha256": "051448bbe04c767f29ad057db8f4f1359bebd1d7c49f40c866c3c543b1d5b173",
-          "content_version": "01.024.000",
-          "title_name": "Crux2"
         }
       ]
     },
@@ -1081,18 +1081,26 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 45,
+      "stars": 46,
       "release": {
-        "tag": "v1.4.6",
-        "asset": "PSFlyCast-v1.4.6.zip",
-        "size": 22899244,
-        "sha256": "c5c6e5304c05d2ad093760c5ecd08bcd39211270bc12d34986cb665213cbf351",
-        "content_version": "01.003.137",
+        "tag": "v1.4.7",
+        "asset": "PSFlyCast-v1.4.7.zip",
+        "size": 22924649,
+        "sha256": "4c6efc0c8d2b2c432b9d91be84f36b02a08d01a6f292f504b00a84aae02bf5bd",
+        "content_version": "01.003.140",
         "title_name": "PSFlyCast",
-        "published_at": "2026-12-25T20:50:13Z",
-        "notes": "## New in v1.4.6\n\n**Changed**\n\n- **Windows CE games** are faster: 33 to 40% less work for the emulator in the three games measured on a PC, then 12 and 13% less again in two of them at 400 MHz, and compiled code is kept in 32 MB instead of 10, so it is compiled again less often.\n- **Texture upscaling** in games that rewrite large textures all the time: a texture with the same picture isn't upscaled again, and when a few rows change only those are upscaled. A whole texture is upscaled by three threads instead of one.\n- **The recompiler** goes from one block of code to the next without its main loop, and pictures with many polygons of one texture take less work to record.\n- **Flycast** of 25 December: texture uploads keep their memory between pictures, Naomi 2 games sort by strip, achievement sets with more than one part, a lost piece of network data sent again.\n- **The graphics driver** has PS5_Mesa's fixes of 18 December and Mesa of 22 December. The first start of a game makes its shaders again.\n- **The libraries**: FFmpeg 9.1, libsmb2 of 23 December, the payload SDK at `88d6e41`, the cheat files of 24 December.\n\n**Fixed**\n\n- **A Windows CE game froze on its loading picture** when a new game was started after leaving a level during its intro. The fault is the game's own; its code is corrected when it is compiled.\n- **Processor**: code used in two floating-point modes, 64-bit writes to some addresses, multiplications, shifts and divisions by some constants, timers one tick short, the order of interrupts of one level, the second store queue's area, the DMA interrupt.\n- **Sound**: the effects processor's linear samples and 24-bit results, shifts and single-register loads of the sound processor, byte writes to its timers and interrupts.\n- **Video**: 4:2:2 macroblocks were dropped, the current line was only right at some moments, a texture transfer could go on to the wrong place, and with framebuffer emulation the dithering made each layer brighter.\n- **Disc drive**: play from the position a seek left, requests with unusual sizes, and reads of no sectors.\n\nYour settings, saves and games are kept when this version is installed over an earlier one.\n\nRun on a console before this release (test build 136, the same code): a Windows CE game that rewrites large textures at 100% of full speed over 86 seconds of play, with \"Upscale textures up to\" at 1024 for part of it, and another game at 100% over 177 seconds, on a 119.88 Hz HDR10 output. The game that froze ran at full speed with its code corrected (test build 135), but the exact steps that froze it are not confirmed on a console. Not checked one by one on a console: the processor, sound, video and disc drive fixes, and the rewind's pictures.\n\n## Install or update"
+        "published_at": "2026-12-28T20:22:15Z",
+        "notes": "## New in v1.4.7\n\n**Fixed**\n\n- **Windows CE games had two clocks** since v1.4.6, and now and then a wrong time between two frames. In one of them the player was thrown out of the level after a few steps, and only the sky was left.\n- **The graphics driver could take the graphics processor for finished when it was not**, and then waited for nothing until PSFlyCast was closed: memory still being drawn from was written again.\n- **USB drives and trophy notifications on firmware 14.20 to 14.42**: their two helper programs ended before they started there.\n- **Network shares**: memory was lost with every packet sent to a share that encrypts, and with some of the server's errors.\n- **The speedrun timer** started when L3 and R3 were pressed together in play, and in a game without splits \"Stop and reset\" did not take it off the picture. They are held for a second now in such a game, and the timer goes when it is stopped.\n- **RetroAchievements' challenges and leaderboards** of a closed game could be shown over the next one.\n\n**Changed**\n\n- **What is shown over a game** has a new look and a size that can be read from the couch: the frame rate and speed, messages, RetroAchievements and the speedrun timer. It takes the same share of the screen at 1080, 1440 and 2160 lines and follows UI Scaling. The speed is green, orange or red, and stays while a message is shown. Error messages and netplay's windows grow with the screen too.\n- **The graphics driver** hands pictures to the console from a thread of its own, so the renderer no longer stands still for it, and a wait for the graphics processor ends soon after it is done instead of up to a millisecond later.\n- **Flycast** of 27 December: the inputs of two arcade games put right, and compiled code made again when a game turns the memory management unit on.\n- **libsmb2** of 26 December: a share that encrypts uses less of the processor.\n\n**Added**\n\n- **Arcade games' buttons 9 to 14**, for the games that have more than eight (a game's Controls).\n- **CPU and GPU usage** beside the frame rate (Show FPS Counter), to see what limits a game: with the GPU near 100%, a lower internal resolution helps; with the CPU near 100%, it doesn't.\n\nYour settings, saves and games are kept when this version is installed over an earlier one.\n\nThis release, build 140, was tested on a console before it was published and works, with the correction of the Windows CE game, the new look over a game, the CPU and GPU usage and the timer's correction in it."
       },
       "pins": [
+        {
+          "tag": "v1.4.6",
+          "asset": "PSFlyCast-v1.4.6.zip",
+          "size": 22899244,
+          "sha256": "c5c6e5304c05d2ad093760c5ecd08bcd39211270bc12d34986cb665213cbf351",
+          "content_version": "01.003.137",
+          "title_name": "PSFlyCast"
+        },
         {
           "tag": "v1.4.5",
           "asset": "PSFlyCast-v1.4.5.zip",
@@ -1124,14 +1132,6 @@
           "sha256": "436cacddb09193f36e0d014977d9986e6cc4377ca91d2f8eb81ca97edb261a53",
           "content_version": "01.003.112",
           "title_name": "PSFlyCast"
-        },
-        {
-          "tag": "v1.4.1",
-          "asset": "PSFlyCast-v1.4.1.zip",
-          "size": 22477264,
-          "sha256": "6e10af5f04b89626c286bf64d3fa10b777325e055dec0e26fdf2cecfa499cea2",
-          "content_version": "01.003.110",
-          "title_name": "PSFlyCast"
         }
       ]
     },
@@ -1154,7 +1154,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 274,
+      "stars": 277,
       "release": {
         "tag": "v5.5",
         "asset": "Porpoise-5.5.zip",
@@ -1246,7 +1246,7 @@
         "n64",
         "mupen64plus"
       ],
-      "stars": 38,
+      "stars": 39,
       "release": {
         "tag": "0.7.5",
         "asset": "Mupen64PlusPS5.zip",
@@ -1500,7 +1500,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 590,
+      "stars": 591,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1934,7 +1934,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 953,
+      "stars": 955,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -1999,16 +1999,24 @@
       ],
       "stars": 44,
       "release": {
-        "tag": "build33",
-        "asset": "PSSwanStation-PS5-PPSA99248-build33.zip",
-        "size": 38714304,
-        "sha256": "1f7fa07ca78808962f6c92f7d419f2c9bb85f5d96dd99785b26c0f3821706305",
-        "content_version": "01.033.000",
+        "tag": "build34",
+        "asset": "PSSwanStation-PS5-PPSA99248-build34.zip",
+        "size": 38733746,
+        "sha256": "9152a157dc78a9390bd5463b8d19667a4fd2977e7d5d85d0a102a5b79aa98687",
+        "content_version": "01.034.000",
         "title_name": "PSSwanStation",
-        "published_at": "2026-12-23T08:31:26Z",
-        "notes": "# PSSwanStation build 33\n\n## New in build 33\n\nMost of this build comes from reading the whole code for faults, and from comparing the emulator with recordings of a console.\n\n### Added\n\n- **More of the texture packs made for newer DuckStation releases** (issue 9; Vulkan, \"HD Texture Packs\" on): pictures named `texupload-…`, and those with `STP4` or `STP8` in their names, for textures drawn semi-transparent. Both were passed over without a word, so a title screen's picture or a menu's cursor stayed as the game has it. The boot log says when a pack has names of a kind that is not read.\n- **Settings, Library, Sources, Data Folder** opens the folder browser; it was only text (issue 10). It chooses the same folder as Data Location's \"A folder of my choice\". Both say that games are not copied.\n- **A `.chd` made from another** (a \"parent\") opens when the other is in the same folder, and the sub-channel some `.chd` files keep is used.\n- **A BIOS file that no PlayStation is known to have** is named on the screen when a game starts; OpenBIOS took its place without a word.\n\n### Changed\n\n- **Less work for the processor**: the recompiler reads and writes the game's main memory by itself. About 20 percent less in the scenes measured on a PC, with the same result to the byte. It leaves more for overclocking, run-ahead and fast forward.\n- **The graphics driver (RADV)** takes Mesa main of 2026-12-22 and PS5_Mesa's newest fixes, by Mihawk, for this GPU's geometry stages. The payload SDK is at its newest.\n- **Newer libraries**: FFmpeg 9.1, libsmb2 and libnfs of 2026-12-22, and the game and cheat database of 2026-12-21. A share's sign-in takes its random numbers from the console's own source.\n- **Films are decoded with the console's own arithmetic.** \"Use Old MDEC Routines\" is now only for texture packs that replace pictures in video memory, and used only with one.\n- **\"Preload Texture Replacements\"** also reads the pictures of blocks and pages, up to 256 MB (off by default). Later discs of a game use the first disc's pack when they have none, a folder `dumps` is left out as `dump` is, and a picture that cannot be read is tried once.\n- **Only what the PS5 needs is left in the source**: SwanStation's OpenGL and Direct3D renderers, its ARM recompilers and its other platforms are gone. What the title does is the same.\n\n### Fixed\n\nSaves, memory cards and your files:\n\n- **A save state loaded while the game was saving** put half of the new save into the memory card's file. The file keeps the whole save it had. Rewinding could do the same.\n- **Loading a save state keeps the memory card you have now.** The old card came back with the state, and the game's next save wrote it over the file."
+        "published_at": "2026-12-28T13:36:59Z",
+        "notes": "# PSSwanStation build 34\n\n## New in build 34\n\nA small build: a fault of the graphics driver, and firmware 14.20 to 14.42. Both come from the author's other titles, OGBox and Cemu-PS5.\n\n### Added\n\n- **Firmware 14.20 to 14.42**: PSSwanStation can leave its sandbox there, which USB drives, the disc drive, Data Location, folders of your choice and USB controllers need, and RetroAchievements' unlocks can show as the console's own notifications. The two small helper programs that do this knew firmware up to 14.10 and ended at once on a newer one.\n- **When the helper does not answer**, the message and the boot log say which firmware it knows. The boot log's second line has the console's system software and where the title was loaded.\n\n### Fixed\n\n- **The graphics driver could take the GPU for finished, for good**, when one part of the title asked while another handed work over. From then on nothing waited for the GPU, and memory it was still reading was used again: a shattered or flickering picture, or a crash, until the title was closed.\n\n### Changed\n\n- **The driver wakes sooner after the GPU has finished.** A wait of a few milliseconds ended up to a millisecond late.\n- **The driver hands its work to the console from a thread of its own**, so the emulator does not wait for the system software meanwhile.\n- **\"GPU Wait Sleep Time\"** is now the longest sleep: a sleep is a sixteenth of the time waited so far, up to it.\n- **Newer parts**: the graphics driver (RADV) takes Mesa main of 2026-12-28, libnfs is of 2026-12-26 (a file name with a slash in it, from a server that is not to be trusted, is refused), and the game and cheat database is of 2026-12-28.\n\n### Tested\n\n**Nothing new in this build has run on a console yet**, and no console with firmware 14 was at hand: reports are welcome, with the boot log. The driver's three changes ran on a console in a test build of OGBox.\n\nOn a PC:\n\n- The old driver takes the GPU for finished at once in a test made for it; the new one does not in 20 million questions asked while another thread hands work over.\n- By a simulated clock, a wait of 3 ms ends about 0.1 ms after the GPU, and not 0.5.\n- The title ran on the PS5's own part of the driver with six sets of options, with the new thread and without it: the same pictures. A PC does not run the GPU's work there.\n- The helpers' start-up code takes all 30 firmware versions from 1.00 to 14.42; build 33's stopped at 14.10.\n- All of the title's tests and the core's 17 test programs pass.\n\nYour settings, saves, states and games are kept when this build is installed over an earlier one. **Save states made with build 33 or later do not load in builds before 33.**\n\n## Install or update"
       },
       "pins": [
+        {
+          "tag": "build33",
+          "asset": "PSSwanStation-PS5-PPSA99248-build33.zip",
+          "size": 38714304,
+          "sha256": "1f7fa07ca78808962f6c92f7d419f2c9bb85f5d96dd99785b26c0f3821706305",
+          "content_version": "01.033.000",
+          "title_name": "PSSwanStation"
+        },
         {
           "tag": "build32",
           "asset": "PSSwanStation-PS5-PPSA99248-build32.zip",
@@ -2039,14 +2047,6 @@
           "size": 38179237,
           "sha256": "14428f28443647ab74f7e784f11170a77565258148bee6ea8f935fcfad959f49",
           "content_version": "01.029.000",
-          "title_name": "PSSwanStation"
-        },
-        {
-          "tag": "build28",
-          "asset": "PSSwanStation-PS5-PPSA99248-build28.zip",
-          "size": 38158910,
-          "sha256": "190c48f5bd8583d92c5989644a9ad39ee1b5c5cb903f3e09102b3e17f3292d22",
-          "content_version": "01.028.000",
           "title_name": "PSSwanStation"
         }
       ]
@@ -2465,16 +2465,24 @@
       ],
       "stars": 22,
       "release": {
-        "tag": "v2.6",
-        "asset": "FBNeoPS5-v2.6-PPSA99924.zip",
-        "size": 92239546,
-        "sha256": "d5351da74efcf6976f4431b8d2fca297bfdfdca63c4e698828ec60fb033ca1c1",
-        "content_version": "02.060.000",
+        "tag": "v2.7",
+        "asset": "FBNeoPS5-v2.7-PPSA99924.zip",
+        "size": 98478202,
+        "sha256": "7e310bef405e8d506ae26fa42305ba6aa88b6bdd4ef3e39ecdbb392c44c0e68d",
+        "content_version": "02.070.000",
         "title_name": "FBNeo PS5",
-        "published_at": "2026-12-21T10:33:41Z",
-        "notes": "## FBNeo PS5 2.6\n\n### New: borders around the picture\n\nRequested by Retroid84 in [#8](https://github.com/MisterTemaki/fbneo-ps5/issues/8), as in Snes9x PS5 and Genesis Plus GX PS5.\n\n- **Settings > VIDEO > Border**, below TATE mode: **Off** (the default, black bars as before), **Auto** or **Default frame**.\n- **Auto** shows the game's own border from `/data/fbneo/borders/FBNeo/` (named after its ROM set: `sf2.png`), else its parent's (a clone uses the original game's), else the game's arcade bezel from [The Bezel Project](https://github.com/thebezelproject/bezelproject-MAME), which the helper downloads the first time you play it. Until it lands, or for a game the project has no bezel for, the default frame is shown.\n- **Default frame** shows `borders/FBNeo/default.png` or `borders/default.png` if you put one there, else the frame built into the app, for every game.\n- Vertical games get their upright bezels; the window follows the picture's shape (aspect ratio, Stretch to 16:9, Integer scale).\n- It works with the CPU and the GPU output and every shader. Changing it in the pause menu shows it at once behind the menu.\n- **Settings > LIBRARY > Download all borders** fetches the bezels of every game in the library in the background.\n- No border while TATE mode turns the picture.\n- The app includes only the list of The Bezel Project's names (11,205 arcade bezels), never the pictures: they are downloaded on the console, only with Border on Auto or when you choose Download all borders. `border_download=0` in `fbneo-ps5.ini` turns the downloads off.\n\n### New: the list view\n\nRequested by chanksworld in [#9](https://github.com/MisterTemaki/fbneo-ps5/issues/9).\n\n- **The touch pad** on the shelf switches between the 3D shelf and a list. **Settings > LIBRARY > Library view** sets it too; it is kept.\n- The list shows fourteen games at a time (a clone a little to the right, a favorite with its star, the year at the end of the line), with the selected game's cover and its details on the right: title, version, board, maker, year, set name and parent, and what keeps it from starting.\n- **Up / Down:** a game (hold to speed up). **L2 / R2:** a page. **Left / Right:** the previous / next letter. The other buttons work as on the shelf.\n\n### New: other pictures for a card\n\nAlso from [#9](https://github.com/MisterTemaki/fbneo-ps5/issues/9).\n\n- **Square** on a game switches its card between its **flyer**, its **title screen** and a **screenshot**, from libretro-thumbnails' FBNeo collection; a short message says which.\n- The picture chosen is downloaded the first time (`covers/FBNeo-Titles/`, `covers/FBNeo-Snaps/`); the card shows the flyer meanwhile, and a game the server has none for says so on its line.\n- The choice is kept per set in `/data/fbneo/covers/art.txt`."
+        "published_at": "2026-12-28T18:19:42Z",
+        "notes": "## FinalBurn Neo brought up to date\n\nReported by ciberspaciogdl in [#12](https://github.com/MisterTemaki/fbneo-ps5/issues/12): some ROM sets had changed in the latest FBNeo, so their CRCs didn't match.\n\n- The core is now **FinalBurn Neo at commit `31979b6` (2026-12-28)**, merged into the port. 2.6 was built on `658540d` (2026-10-08) plus a few upstream commits.\n- **The arcade DAT has 9,304 sets** (2.6: 8,393): 930 new ones, 97 whose ROMs changed (names, sizes or CRCs, as in FBNeo's own DAT), and 19 that FBNeo removed or merged into another set.\n- **New boards:** FinalBurn Neo's Sega **Model 1** (14 sets) and **Model 2** (83 sets), Sony **ZN-1 and ZN-2** and Namco **System 10, 11 and 12** (193 sets), and the other drivers FBNeo added since October.\n- **Killer Instinct:** the versions that were sets of their own (`kinst13`, `kinst14`, `kinstp47`, `kinst15ai`, `kinst210`, `kinst211`, `kinst213`, `kinst214ai`) are now program ROMs inside `kinst.zip` and `kinst2.zip`, picked with the **BIOS** DIP switch (pause menu > DIP switches). `kinst2uk` is the KI2 upgrade kit. The CHDs stay where they were (`kinst/kinst.chd`, `kinst2/kinst2.chd`).\n- **Daytona USA** now runs on FinalBurn Neo's own Model 2 driver instead of the port's (2.3 to 2.6). The sets, the Driving layout and the pedals on R2 / L2 are the same, and the game still starts in English. `model1io.zip` is FinalBurn Neo's set now: it needs `epr-14869.25` (Virtua Racing's I/O board ROM) besides Daytona USA's `epr-14869c.25`, which was enough up to 2.6. The link board is FinalBurn Neo's (one cabinet), so the Link ID is no longer changed. Save states made with 2.3 to 2.6 don't load (another driver): the app says so and leaves the game as it is.\n- Save states of other games whose drivers FBNeo changed since October may not load either; the app says so in the same way.\n- The PlayStation CPU of the ZN and Namco boards runs on its interpreter (its recompiler is left out). FinalBurn Neo's soundtrack packs and MAME-style artwork are off, so the games look and sound as before. Samples in FLAC or MP3 are read too.\n\n## New: the menus turn with the picture in TATE mode\n\nRequested by chanksworld in [#10](https://github.com/MisterTemaki/fbneo-ps5/issues/10).\n\n- When TATE mode turns a game's picture, the **pause menu and its pages** (Settings, DIP switches, Cheats, Choose players, Netplay, BIOS sets) are turned with it, so they read the right way up on the turned screen. The D-pad moves through them as you see them.\n- **Triangle** in the pause menu switches them between **turned** and **upright**. The choice is kept (`menu_tate` in `fbneo-ps5.ini`), and the line under the pause menu says what Triangle does.\n- The game list, and a game TATE mode doesn't turn, stay as they were. The on-screen keyboard stays upright."
       },
       "pins": [
+        {
+          "tag": "v2.6",
+          "asset": "FBNeoPS5-v2.6-PPSA99924.zip",
+          "size": 92239546,
+          "sha256": "d5351da74efcf6976f4431b8d2fca297bfdfdca63c4e698828ec60fb033ca1c1",
+          "content_version": "02.060.000",
+          "title_name": "FBNeo PS5"
+        },
         {
           "tag": "v2.5",
           "asset": "FBNeoPS5-v2.5-PPSA99924.zip",
@@ -2505,14 +2513,6 @@
           "size": 64677972,
           "sha256": "54ebe9511368c9600b4aa1c1403ae73413c4863f806842423a496a93445802a3",
           "content_version": "02.020.000",
-          "title_name": "FBNeo PS5"
-        },
-        {
-          "tag": "v2.1",
-          "asset": "FBNeoPS5-v2.1-PPSA99924.zip",
-          "size": 63900308,
-          "sha256": "b56ca7ca56d942f3e1855cfd9ed3f9112a0758f8b9313882824d1d817dd48622",
-          "content_version": "02.010.000",
           "title_name": "FBNeo PS5"
         }
       ]
@@ -2619,7 +2619,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 435,
+      "stars": 439,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2662,7 +2662,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 260,
+      "stars": 261,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2766,7 +2766,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1224,
+      "stars": 1232,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2869,7 +2869,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1794,
+      "stars": 1795,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2942,7 +2942,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 490,
+      "stars": 491,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -2997,7 +2997,7 @@
         "emulator",
         "snes"
       ],
-      "stars": 70,
+      "stars": 71,
       "release": {
         "tag": "v2.12",
         "asset": "Snes9xPS5-v2.12-PPSA99922.zip",
@@ -3345,7 +3345,7 @@
         "gamecube",
         "zelda"
       ],
-      "stars": 18,
+      "stars": 17,
       "release": {
         "tag": "v1.0.0",
         "asset": "Dusklight-PS5-v1.0.0.zip",
@@ -3450,7 +3450,7 @@
         "battle-net",
         "world-of-warcraft"
       ],
-      "stars": 23,
+      "stars": 24,
       "release": {
         "tag": "01.000.024",
         "asset": "PPSA99030.zip",
@@ -3759,7 +3759,7 @@
         "amiga",
         "platformer"
       ],
-      "stars": 30,
+      "stars": 32,
       "release": {
         "tag": "v1.0.2",
         "asset": "JamesPond2-PS5-1.0.2.zip",
@@ -3821,7 +3821,7 @@
         "zelda",
         "adventure"
       ],
-      "stars": 18,
+      "stars": 19,
       "release": {
         "tag": "v0.1.0",
         "asset": "PPSA99670.zip",
@@ -4316,15 +4316,25 @@
       ],
       "stars": 14,
       "release": {
-        "tag": "01.008.000",
+        "tag": "01.009.000",
         "asset": "PPSA99404.zip",
-        "size": 289566857,
-        "sha256": "6135bf8983f5d6138052f965632c5380f4a167a2898cb4256aba3ac909be4398",
-        "content_version": "01.008.000",
+        "size": 289572119,
+        "sha256": "f4f0c01d87d252c1690b0a22c8a073d69754ed90abf67611800277204329f2b7",
+        "content_version": "01.009.000",
         "title_name": "Sahin",
-        "published_at": "2026-10-23T09:11:56Z",
-        "notes": "### Changes\n- **Amax client extras: the DLL override is written correctly.** With the Amax client extras on, the game's profile ran the option's `d3d9=n` into the ASI loader's override (`dsound=n,bd3d9=n`). An option's overrides now join the profile's with a `;` between them (`dsound=n,b;d3d9=n`).\n- **If you use the Amax client extras, press Repair (△) on Sahin's page once after updating:** the profile is written again with the fix. Your saves and your copy stay as they are.\n\n### Requirements\n- A PS5 that runs homebrew, with ShadowMount+ to install apps from /data/homebrew.\n- Your Blur folder in /data/sahin/base-games/Blur, or on a USB drive as a folder named Blur. The retail exe carries the SecuROM copy protection, which doesn't run under Wine: such a copy installs, then closes as soon as it starts, and the page tells you so. Sahin does not remove or get around SecuROM.\n\n### Install\n- Copy the PPSA99404 folder from the zip to /data/homebrew/PPSA99404 over the old one, then open Sahin's page (hold □ as the tile starts) and press Repair.\n\nSHA-256 of `PPSA99404.zip`: `6135bf8983f5d6138052f965632c5380f4a167a2898cb4256aba3ac909be4398`"
-      }
+        "published_at": "2026-12-28T10:02:21Z",
+        "notes": "### Changes\n- **No more trigger effect on L2 and R2.** They no longer vibrate with the rumble. The DualSense's normal rumble is unchanged.\n- **Controllers for split screen reworked.** The other signed-in users' DualSenses are controllers 2 to 4, now with the code merged into prospero-win ([#713](https://github.com/mpereiraesaa/prospero-win/pull/713), [#714](https://github.com/mpereiraesaa/prospero-win/pull/714)). They are opened only once the game asks for them.\n\n### Requirements\n- A PS5 that runs homebrew, with ShadowMount+ to install apps from /data/homebrew.\n- Your Blur folder in /data/sahin/base-games/Blur, or on a USB drive as a folder named Blur. The retail exe carries the SecuROM copy protection, which doesn't run under Wine: such a copy installs, then closes as soon as it starts, and the page tells you so. Sahin does not remove or get around SecuROM.\n\n### Install\n- Copy the PPSA99404 folder from the zip to /data/homebrew/PPSA99404 over the old one. Your saves and your installed copy stay as they are.\n\nSHA-256 of `PPSA99404.zip`: `f4f0c01d87d252c1690b0a22c8a073d69754ed90abf67611800277204329f2b7`"
+      },
+      "pins": [
+        {
+          "tag": "01.008.000",
+          "asset": "PPSA99404.zip",
+          "size": 289566857,
+          "sha256": "6135bf8983f5d6138052f965632c5380f4a167a2898cb4256aba3ac909be4398",
+          "content_version": "01.008.000",
+          "title_name": "Sahin"
+        }
+      ]
     },
     {
       "id": "ship-of-harkinian",
@@ -5183,17 +5193,27 @@
         "music",
         "spotify"
       ],
-      "stars": 29,
+      "stars": 30,
       "release": {
-        "tag": "v1.1.0",
+        "tag": "v1.2.0",
         "asset": "PPSA99061.zip",
-        "size": 10594238,
-        "sha256": "af10d43f274db036ba2835dbc5f429cab416c028a6247023c8f6bd7076600c6c",
-        "content_version": "01.001.000",
+        "size": 12327285,
+        "sha256": "2dac3c4f9a3510166afd2d3a2dda1595bb60bb2c827ae2969980ff4cbe383528",
+        "content_version": "01.002.000",
         "title_name": "Spot5",
-        "published_at": "2026-10-14T15:26:12Z",
-        "notes": "Polish and speed: faster artwork, names in more languages, and a calmer look.\n\n## What's new\n- **Faster artwork.** Covers download over connections kept open per image server, launch waits only for the first screen's covers, and Home and Library fetch the rest ahead of you. Launch is about 2 seconds quicker and covers load about a quarter faster; scrolling stays smooth.\n- **Names in more languages.** Accented letters (Göransson, São Paulo), Greek and Cyrillic now show instead of `?`. Malayalam titles are shaped properly, with joined letters and vowel signs in their right place.\n- **Button hints in Spot5's own style** on every screen, with lists fading out under them.\n- **No surprise playback after pairing.** Music moved to the console when you log in from your phone starts paused.\n- **Now Playing shows artwork at once**, using a smaller copy until the full-size cover arrives.\n- **Clear cache no longer freezes the screen.**\n- Settings › About shows the version as `1.1.0`.\n\n## Install or update\n1. Download `PPSA99061.zip` below and unzip it.\n2. Copy the `PPSA99061` folder to `/data/homebrew/PPSA99061` on the console over FTP (replace the old files to update; your login and settings are kept).\n3. Register it with your homebrew launcher (etaHEN, ShadowMountPlus), launch **Spot5**, and pick **PS5** in the Spotify app on your phone.\n\nYou need a jailbroken PS5 that runs homebrew (tested on firmware 13.00) with an ELF loader on port 9021, a Spotify Premium account, and a phone on the same network. See the README for details.\n\n## Known limitations\n- Music stops when you start a game.\n- Spotify DJ can't be played from the console yet.\n- Scripts other than Latin, Greek, Cyrillic and Malayalam (for example Hindi, Tamil, Japanese or Arabic) still show `?`.\n\nSHA-256 of `PPSA99061.zip`: `af10d43f274db036ba2835dbc5f429cab416c028a6247023c8f6bd7076600c6c`"
-      }
+        "published_at": "2026-12-28T19:33:03Z",
+        "notes": "Spot5 is an unofficial Spotify app for jailbroken PS5 consoles, and now your music can keep playing while you play games.\n\n## What's new\n- **Background play.** Music goes on in games, on the home screen, and also when you close Spot5 there. Turn it on in Settings › Playback (off by default). It needs the ELF loader on port 9021. Works beside [Dcord](https://github.com/abhi245y/dcord), our Discord app for PS5.\n- **Control Center card.** Press the PS button and open Spot5's entry: cover, play/pause, next, previous, volume, stop.\n- **Search** for songs, artists, albums and playlists, with recent searches.\n- **Lyrics** in time with the song; choose a line to jump there. Off by default. From LRCLIB and Lastwave Lyrics; when on, they get the song's title, artist and length (LRCLIB also the album).\n- **Canvas.** The short looping video some songs have, in the cover's place. Off by default (Settings › Display).\n- **Repeat this list** button on Now Playing, and a **song menu** on any song: song radio, go to album or artist, details.\n- New look on every screen, faster long lists, clearer error messages.\n\n## Fixed\n- \"Could not connect\" and \"the pairing helper did not answer\" on 14.xx (#18, #19, #27). Firmware up to 14.42 is supported.\n- No sound on some consoles (#14, #15, #16). This should be fixed, but we have not confirmed it on those firmwares. Spot5 now says so on screen when it cannot open sound. Please tell us.\n- Your PS5 never shows up in the Spotify app: you can now sign in with a code (#17).\n- Names in Japanese, Chinese, Korean, Thai, Arabic, Hebrew and more Indian scripts now show (#13).\n\n## Install or update\n1. Download `PPSA99061.zip` below and unzip it.\n2. Copy the `PPSA99061` folder to `/data/homebrew/PPSA99061` over FTP (replace the old files to update; your login and settings are kept).\n3. Register it with your homebrew launcher, launch **Spot5**, and pick **PS5** in the Spotify app or sign in with a code.\n\nYou need Spotify Premium; free accounts do not work. Spotify DJ can't be played.\n\n## Please test\nTested on firmware 13.00 and 14.42. Other versions are expected to work. Open an [issue](https://github.com/abhi245y/spot5/issues) with your firmware and attach the log ([where to find it](https://github.com/abhi245y/spot5#something-not-working)).\n\n**[Join our Discord](https://discord.gg/khgDKpG7tZ)** for early updates, test versions and faster help (the server is shared with Dcord).\n\n**In the works:** add songs to Liked Songs and playlists, more than one account on one console, quieter music during a Dcord call.\n\nSHA-256 of `PPSA99061.zip`: `2dac3c4f9a3510166afd2d3a2dda1595bb60bb2c827ae2969980ff4cbe383528`"
+      },
+      "pins": [
+        {
+          "tag": "v1.1.0",
+          "asset": "PPSA99061.zip",
+          "size": 10594238,
+          "sha256": "af10d43f274db036ba2835dbc5f429cab416c028a6247023c8f6bd7076600c6c",
+          "content_version": "01.001.000",
+          "title_name": "Spot5"
+        }
+      ]
     },
     {
       "id": "stremio-plus",
@@ -5702,7 +5722,7 @@
         "home-screen",
         "emulators"
       ],
-      "stars": 31,
+      "stars": 32,
       "release": {
         "tag": "00.001.006",
         "asset": "PPSA99930.zip",
@@ -5929,18 +5949,26 @@
         "library",
         "box-art"
       ],
-      "stars": 56,
+      "stars": 59,
       "release": {
-        "tag": "01.300.000",
+        "tag": "01.400.000",
         "asset": "PPSA99062.zip",
-        "size": 43152009,
-        "sha256": "c5df8f74ceeac6f3c8ed79778b532b935f9e86aae9333ef9c85a42a8e160b7c8",
-        "content_version": "01.300.000",
+        "size": 54756623,
+        "sha256": "cc347c70f8a296d51ecc893e301bbb46ad5685bfa47437211d2c2bf8493a4ffc",
+        "content_version": "01.400.000",
         "title_name": "ORION Media Center",
-        "published_at": "2026-12-24T01:01:14Z",
-        "notes": "ORION 1.3: quicker in big libraries and sturdier everywhere. Tabs and systems switch several times quicker, a scan for emulators no longer holds the screen, and a damaged picture or song can no longer crash ORION. It comes out of a full check of the code, with every fix pinned by a test.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*); your settings, favourites and box art stay. A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n**Speed**\n- **Quicker tabs**: switching tabs and systems is several times quicker in a big library. All the tabs are counted in one go, and games kept on a server are checked a folder at a time.\n- **Scan without the wait**: Settings, Emulators, *Scan for emulators* works in the background. The screen keeps moving, and a note says what it found.\n- **Pictures without a pause**: icons of titles that join while ORION runs, wide covers and the disc in the launch scene are read in the background instead of holding the screen.\n- **Room for a long library**: at most 512 games' covers stay in memory instead of every one you have passed; the others come back when they are in view again.\n- **A lighter start**: ORION asks the console for one file size per copied picture instead of listing its folder, and fetches new pictures first.\n\n**Library**\n- **A disc goes whole**: deleting a game kept as a sheet with tracks (`.cue`, `.gdi`, `.ccd`, `.mds`) erases the tracks it names too, and the question lists them.\n- **Clearer delete questions**: what is erased and that it cannot be undone come first and the names last, a long path shows whole, and the two answers stack where a label would be cut (German, Hungarian, Spanish, the Pixel theme).\n- **A safer HD picture**: *Download HD picture* keeps the picture you have until the new one has arrived, and a note says how it went.\n- **Accents in every theme**: Pixel, Sketch and Blueprint show accented letters instead of a question mark.\n\n### Fixed\n- **Damaged files**: a picture that claims an enormous size, or a damaged song, can no longer crash ORION or use up its memory. The Ogg decoder is updated (stb_vorbis 1.22 to 1.25).\n- **HD pictures marked missing**: one failed copy no longer marks a game's HD picture as missing for good; ORION asks again after 12 hours.\n- **Memory on a rescan**: scanning again no longer leaks the pictures of emulator games, and their cases keep their spine colour.\n- **Sharper pictures after launch** no longer wait behind the covers."
+        "published_at": "2026-12-28T11:29:21Z",
+        "notes": "ORION 1.4 is made ready for system software 14, starting a game looks like the real thing, and the library can fill the whole screen. Well over a hundred fixes come with it.\n\n> **On system software 14.x, install this one by hand, once.** *Update now* in ORION 1.3 and older cannot do it there: ORION closes and nothing changes. Close ORION, copy the new `PPSA99062` folder over the old one in `/data/homebrew/` (FTP or USB), and open ORION again. Your settings, favourites and box art stay, and later updates work by themselves again.\n\n**Already on ORION, on 13.60 or older:** it finds this update by itself (or Settings, About, *Check now*). A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n**On the screen**\n- **Full screen**: press the touchpad, and only your tabs and your games are left, each tab in its own view, and the 3D cases from one edge of the screen to the other. An emulator's games stand in one row, like on the console's own home screen, with the picture of the one in focus behind them. Settings, Library, *Full screen layout* gives every tab the row, or none.\n- **The real machines**: a game's disc, cartridge or card goes into a picture of the console or handheld it was made for, some 70 of them, each loaded the way the real one is.\n- **Cases as they were sold**: every system has its own case in the shape its region had, a cardboard box takes the shape of its cover, and no cover is cut. An opened case shows the game's own disc or cartridge where there is a picture of it.\n- **Menus beside the game**: a title's menu no longer covers its cover and name.\n\n**Games and emulators**\n- **PS3 games start in PS5SX3**, not only the emulator.\n- **Switch 2**: Mariachii and EglantinePS5 start their games from ORION.\n- **Apps from homebrew stores** and recompiled games show and start like the others.\n- **Games in several files** (`.cue`, `.gdi`, `.ccd`, `.mds`, `.m3u`) are one game everywhere: copied whole from a network drive, with their true size, and deleted whole.\n- **RomM's folder games** come file by file with every disc and track, and saves go under the name the emulator reads. A save never replaces a newer one on the console.\n\n**Settings**\n- **Questions first**: deleting a tab or a label, removing a folder or a drive, and going back to the ORION look ask first, with the cursor on the answer that leaves all as it is.\n- **The box art folder moves by itself**: choose another folder or drive and your box art is copied there while you go on. The old folder stays in use until all of it has arrived.\n\n### Fixed"
       },
       "pins": [
+        {
+          "tag": "01.300.000",
+          "asset": "PPSA99062.zip",
+          "size": 43152009,
+          "sha256": "c5df8f74ceeac6f3c8ed79778b532b935f9e86aae9333ef9c85a42a8e160b7c8",
+          "content_version": "01.300.000",
+          "title_name": "ORION Media Center"
+        },
         {
           "tag": "01.202.000",
           "asset": "PPSA99062.zip",
@@ -5971,14 +5999,6 @@
           "size": 42511416,
           "sha256": "e38f72806f902e661dd5687a2ba4a622f3b8e6f31bbddcd73d5f23dc93f61246",
           "content_version": "01.107.000",
-          "title_name": "ORION Media Center"
-        },
-        {
-          "tag": "01.106.000",
-          "asset": "PPSA99062.zip",
-          "size": 41793088,
-          "sha256": "ec866caafcbc266e8eff2ab2f3d3d0adb41b74e4989c7c796438f53d90b0ab45",
-          "content_version": "01.106.000",
           "title_name": "ORION Media Center"
         }
       ]
@@ -6068,16 +6088,24 @@
       ],
       "stars": 1,
       "release": {
-        "tag": "v0.7.0",
-        "asset": "photo-splat-vr-v0.7.0.zip",
-        "size": 34472984,
-        "sha256": "1655f5873abd3f33e7f520147665237b5051924423888081e87efabaef2c348b",
-        "content_version": "01.007.000",
+        "tag": "v0.7.1",
+        "asset": "photo-splat-vr-v0.7.1.zip",
+        "size": 34470086,
+        "sha256": "7edb014d11ca52e1e3ae13b54720518ab242668e7ec49a7343c9565a9d5e3691",
+        "content_version": "01.007.001",
         "title_name": "Photo Splat VR",
-        "published_at": "2026-11-23T20:15:42Z",
-        "notes": "**Photo Splat VR v0.7.0** adds PS5 Media Remote support and switches between VR and the TV when PS VR2 is turned on or off during a session, without a restart.\n\n**What's new**\n- **PS VR2 on or off during a session.** Turning the headset on while the app runs on the TV switches the session to VR. Turning it off during VR switches back to the TV. The scene and the open menu are kept; no restart is needed.\n- **PS5 Media Remote support.** In menus the **D-pad** moves the focus, **Enter** selects, **Back** goes back and **Options** opens the menu. In a scene, **D-pad left/right** go to the previous/next scene, holding **Enter** for about a second recentres, and **Options** opens the menu. The remote's media keys (play/pause, rewind, fast-forward) are not passed to apps by the system, so they do nothing here.\n- **The Sense controller grab is removed.** **L1/R1** only switch scenes now on every controller; the scene is moved with the sticks and scaled with **L2/R2**.\n\nTested on a base PS5, firmware 13.60: the Media Remote in menus and in a scene, PS VR2 turned on and off during a session in both directions, and L1/R1. Firmware versions other than 13.60 are untested on console.\n\n**Install**\nUnzip `photo-splat-vr-v0.7.0.zip` and copy the `PPSA99770` folder to the console as described in the README (Install section). Title ID `PPSA99770`, content ID `IV0000-PPSA99770_00-PHOTOSPLATVR0001`. Installing over v0.6.2 or earlier keeps your scenes, photos, network locations and downloaded models: the app's data folder is separate from the app.\n\n**Unchanged from v0.6.2**\n- SHARP (best quality) and Depth Anything V2 Small (fast, ~2 s; scene size is approximate) conversion on the console; models are downloaded inside the app after you accept their licences; no model weights are shipped. SHARP setup takes about 11 minutes on a base PS5.\n- Without PS VR2 at start, the app runs on the TV with the DualSense: browse, folders, photo conversion, model downloads and viewing scenes.\n- The photo picker browses folders on every source, scenes can be saved to a folder on a network location, and network scene libraries show albums; an offline share waits and saves the scene when it is back.\n- Photo formats including camera RAW, splat import (`.ply`, `.splat`, `.spz`, `.compressed.ply`), rotate left or right on any photo or scene entry, visible folders with a passcode, thumbnail size, SMB and NFS network locations.\n- The TV has its own picture and menu, the scene and menu start in front of you, hold **Options** to recentre, and the menu window stays rigid.\n- PS VR2 support tables for firmware 5.50 to 13.60, from the PS5VR project (Husam Osman, GPL-3.0); the notices are in the repository."
+        "published_at": "2026-12-28T19:32:11Z",
+        "notes": "**Photo Splat VR v0.7.1** adds PS VR2 support tables for firmware 14.00, 14.23, 14.42, 9.00 to 9.60, 6.50 and 6.02.\n\n**What's new**\n- **PS VR2 support tables for more firmware.** Added tables for firmware 14.00, 14.23, 14.42, 9.00 to 9.60, 6.50 and 6.02. The 9.00 to 9.60 line corrects an error: the README listed those versions as supported before, but their table was missing.\n- **Source.** The new tables come from the Ghost-VR project (GPL-3.0): https://github.com/theghostonline1/Ghost-VR. The notices are in the repository.\n- **Untested on console.** All new firmware versions are untested on console. If a firmware has no table, the app shows a card and can still run on the TV.\n\nConsole check on a base PS5, firmware 13.60: the app starts, uses its 13.60 tables and runs on the TV at 60 fps without errors. A VR session was not run with this version; the 13.60 table is unchanged from v0.7.0.\n\n**Install**\nUnzip `photo-splat-vr-v0.7.1.zip` and copy the `PPSA99770` folder to the console as described in the README (Install section). Title ID `PPSA99770`, content ID `IV0000-PPSA99770_00-PHOTOSPLATVR0001`. Installing over v0.7.0 or earlier keeps your scenes, photos, network locations and downloaded models: the app's data folder is separate from the app.\n\n**Unchanged from v0.7.0**\n- Nothing else changed since v0.7.0: PS VR2 on or off during a session, the PS5 Media Remote, and the removal of the Sense controller grab (L1/R1 only switch scenes; scaling stays on L2/R2).\n- SHARP (best quality) and Depth Anything V2 Small (fast, ~2 s; scene size is approximate) conversion on the console; models are downloaded inside the app after you accept their licences; no model weights are shipped. SHARP setup takes about 11 minutes on a base PS5.\n- Without PS VR2 at start, the app runs on the TV with the DualSense: browse, folders, photo conversion, model downloads and viewing scenes.\n- The photo picker browses folders on every source, scenes can be saved to a folder on a network location, and network scene libraries show albums; an offline share waits and saves the scene when it is back.\n- Photo formats including camera RAW, splat import (`.ply`, `.splat`, `.spz`, `.compressed.ply`), rotate left or right on any photo or scene entry, visible folders with a passcode, thumbnail size, SMB and NFS network locations.\n- The TV has its own picture and menu, the scene and menu start in front of you, hold **Options** to recentre, and the menu window stays rigid.\n- PS VR2 support tables for firmware 5.50, 6.02, 6.50, 7.20, 7.61, 8.40, 9.00 to 9.60, 10.00 to 10.60, 11.60, 12.20, 12.40, 13.20 to 13.60, 14.00, 14.23 and 14.42, from the PS5VR project (GPL-3.0) and Ghost-VR (GPL-3.0); the notices are in the repository."
       },
       "pins": [
+        {
+          "tag": "v0.7.0",
+          "asset": "photo-splat-vr-v0.7.0.zip",
+          "size": 34472984,
+          "sha256": "1655f5873abd3f33e7f520147665237b5051924423888081e87efabaef2c348b",
+          "content_version": "01.007.000",
+          "title_name": "Photo Splat VR"
+        },
         {
           "tag": "v0.6.1",
           "asset": "photo-splat-vr-v0.6.1.zip",
@@ -6477,7 +6505,7 @@
         "llm",
         "tailscale"
       ],
-      "stars": 12,
+      "stars": 13,
       "release": {
         "tag": "01.004.001",
         "asset": "PPSA99555.zip",
