@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 38,
+      "stars": 39,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -980,7 +980,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 111,
+      "stars": 112,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1009,18 +1009,26 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 34,
+      "stars": 35,
       "release": {
-        "tag": "v1.0.30",
-        "asset": "Crux2-v1.0.30.zip",
-        "size": 49560905,
-        "sha256": "3879a15b6c4f49074b88b001822b68dd4fe236e483659626e6f3f4ff98f6b34f",
-        "content_version": "01.030.000",
+        "tag": "v1.0.31",
+        "asset": "Crux2-v1.0.31.zip",
+        "size": 49636935,
+        "sha256": "99b288861f294955aa6d0f903c155d9ff8ef6140af749278de1d2933743c36ed",
+        "content_version": "01.031.000",
         "title_name": "Crux2",
-        "published_at": "2026-12-28T13:10:53Z",
-        "notes": "# Crux2 v1.0.30\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nThe graphics driver waits for the graphics chip correctly, the drawing thread is no longer held up handing work to it, and Crux2's helpers start on firmware 14.20 to 14.42.\n\n## Added\n- **Firmware 14.20 to 14.42** for Crux2's three helpers (USB drives and `/data`, fast writes, console notifications). They ended before they started on any firmware newer than 14.10. They know firmware 1.00 to 14.42 now.\n\n## Changed\n- Work is handed to the graphics chip by a thread of its own, so the drawing thread is no longer held up while the chip is at its limit.\n- Waits for the graphics chip end sooner after it is done.\n- When a helper doesn't answer, the boot log says that it may not know the console's firmware.\n- Nothing else moved: PCSX2 (`a06903e`), the optimisation profile and save states are those of v1.0.29.\n\n## Fixed\n- Very rarely, the graphics driver could stop waiting for the graphics chip for the rest of a session, and graphics memory still in use was given away. Flickering, broken pictures or a crash could follow.\n- Three faults in the helpers' startup code (from the PS5 payload SDK): two writes past the end of a buffer, and freed memory read when a helper ends.\n\n## Tested\nTested on a PS5 with a test build:\n- The graphics driver's changes: SLUS-20587 at 4x for 3.2 minutes and SCES-53247 at 8x and 7x for 2.7 minutes. No crash or hang.\n\nNot yet run on a console:\n- **Firmware 14.xx.** If you have it, please send a `crux2-boot.log`, whether it works or not.\n- The three helpers as rebuilt for this release, on older firmware either.\n\nOn a PC: the host tests (the helpers' startup code with 30 firmware versions among them), the driver's wait test, which fails on the old driver and passes on this one, the interface's walk-through of every screen, and the release check of the ZIP.\n\n## Installation\n- Copy the `PPSA99249` folder to `/data/homebrew/` on the console, over an older one if you have it.\n- Your games, BIOS files, memory cards, save states and settings are kept.\n- Read `LEGAL.txt` and `README.md` in the folder.\n\n## Reporting problems\n- Open an issue and attach `crux2-boot.log` from the title folder (written after a crash, a hang or Save the log). Don't attach games, BIOS files, dongles, firmware or keys.\n\n## Source and licensing\n- GPL-3.0-or-later with one additional term: keep the credit \"Crux2 by Press5elect\" (`NOTICE`)."
+        "published_at": "2026-12-29T15:34:39Z",
+        "notes": "# Crux2 v1.0.31\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nScrambled textures in games that send textures while they draw are fixed, some games need less of the processor and the graphics chip, and PS3 controllers can connect through a USB Bluetooth adapter.\n\n## Added\n- **PS3 controllers by Bluetooth** (DualShock 3 and SIXAXIS), through a USB Bluetooth adapter. Experimental and off by default: Settings > Controls > PS3 Controllers via Bluetooth, then Pair a PS3 Controller with the controller on its USB cable. Pressure-sensitive buttons, rumble and the player's light are supported, and the PS button opens the quick menu (Settings on the main screens), as Options does on a DualSense.\n  - Adapters with a CSR8510 chip should work as they are. Those with a Realtek RTL8761B or RTL8761C need their firmware, which Crux2 downloads once. Intel and MediaTek adapters are not supported.\n  - A paired controller no longer connects to its PlayStation 3 until it is plugged into that again with the cable.\n  - The console's own Bluetooth is not used.\n\n## Changed\n- **Bilinear (Sharp)** shows the same picture without first making an enlarged copy of it. At 6x on a 4K screen the copy was 6144x6144 pixels, made anew every frame. It is still made when sharpening, downsampling, SMAA, a TV shader, a look or frame generation is on.\n- Less work for the graphics chip in games that clear their depth buffer in two halves with one draw: four full-screen copies a frame are gone in SLUS-21672, and they grew with Upscaling.\n- Less processor time for sound in every game, and for graphics in games that clear memory with draws wider than the buffer (SLUS-21672).\n- Texture upscaling (RTE): Real-ESRGAN gets ready when the game starts, so its first texture no longer holds up a frame.\n- Nothing else moved: PCSX2 (`a06903e`), the graphics driver, the optimisation profile and save states are those of v1.0.30.\n\n## Fixed\n- A game that is closed while it shakes the controller no longer leaves it shaking.\n- USB controllers (PS3, Xbox 360 and generic ones, guitars and drums) were never looked for on a console: Crux2 gave up on them as it started. Pairing a PS3 controller needs this too.\n- Broken menus and graphics (scrambled textures, coloured blocks, missing parts), with the software renderer too, in games that send textures to the graphics chip while they draw (SLUS-21672, issue 33). Graphics DMA Batching ran the drawing ahead of the textures; it now stands aside in such games.\n\n## Tested\nTested on a PS5:"
       },
       "pins": [
+        {
+          "tag": "v1.0.30",
+          "asset": "Crux2-v1.0.30.zip",
+          "size": 49560905,
+          "sha256": "3879a15b6c4f49074b88b001822b68dd4fe236e483659626e6f3f4ff98f6b34f",
+          "content_version": "01.030.000",
+          "title_name": "Crux2"
+        },
         {
           "tag": "v1.0.29",
           "asset": "Crux2-v1.0.29.zip",
@@ -1052,14 +1060,6 @@
           "sha256": "c7257da4a0743487ade019a51e1d25fcc2950db06e9425689d891f38ef048c5d",
           "content_version": "01.026.000",
           "title_name": "Crux2"
-        },
-        {
-          "tag": "v1.0.25",
-          "asset": "Crux2-v1.0.25.zip",
-          "size": 39413364,
-          "sha256": "720030c54c31277af49a8e27c4dcb6ba1eb7990b545034c81c7f499acf28b453",
-          "content_version": "01.025.000",
-          "title_name": "Crux2"
         }
       ]
     },
@@ -1083,16 +1083,24 @@
       ],
       "stars": 46,
       "release": {
-        "tag": "v1.4.7",
-        "asset": "PSFlyCast-v1.4.7.zip",
-        "size": 22924649,
-        "sha256": "4c6efc0c8d2b2c432b9d91be84f36b02a08d01a6f292f504b00a84aae02bf5bd",
-        "content_version": "01.003.140",
+        "tag": "v1.4.8",
+        "asset": "PSFlyCast-v1.4.8.zip",
+        "size": 25672943,
+        "sha256": "14ac692dc124ef466acbba31414e9746e3c542866fbd2c33b563d54ce4ceb276",
+        "content_version": "01.003.148",
         "title_name": "PSFlyCast",
-        "published_at": "2026-12-28T20:22:15Z",
-        "notes": "## New in v1.4.7\n\n**Fixed**\n\n- **Windows CE games had two clocks** since v1.4.6, and now and then a wrong time between two frames. In one of them the player was thrown out of the level after a few steps, and only the sky was left.\n- **The graphics driver could take the graphics processor for finished when it was not**, and then waited for nothing until PSFlyCast was closed: memory still being drawn from was written again.\n- **USB drives and trophy notifications on firmware 14.20 to 14.42**: their two helper programs ended before they started there.\n- **Network shares**: memory was lost with every packet sent to a share that encrypts, and with some of the server's errors.\n- **The speedrun timer** started when L3 and R3 were pressed together in play, and in a game without splits \"Stop and reset\" did not take it off the picture. They are held for a second now in such a game, and the timer goes when it is stopped.\n- **RetroAchievements' challenges and leaderboards** of a closed game could be shown over the next one.\n\n**Changed**\n\n- **What is shown over a game** has a new look and a size that can be read from the couch: the frame rate and speed, messages, RetroAchievements and the speedrun timer. It takes the same share of the screen at 1080, 1440 and 2160 lines and follows UI Scaling. The speed is green, orange or red, and stays while a message is shown. Error messages and netplay's windows grow with the screen too.\n- **The graphics driver** hands pictures to the console from a thread of its own, so the renderer no longer stands still for it, and a wait for the graphics processor ends soon after it is done instead of up to a millisecond later.\n- **Flycast** of 27 December: the inputs of two arcade games put right, and compiled code made again when a game turns the memory management unit on.\n- **libsmb2** of 26 December: a share that encrypts uses less of the processor.\n\n**Added**\n\n- **Arcade games' buttons 9 to 14**, for the games that have more than eight (a game's Controls).\n- **CPU and GPU usage** beside the frame rate (Show FPS Counter), to see what limits a game: with the GPU near 100%, a lower internal resolution helps; with the CPU near 100%, it doesn't.\n\nYour settings, saves and games are kept when this version is installed over an earlier one.\n\nThis release, build 140, was tested on a console before it was published and works, with the correction of the Windows CE game, the new look over a game, the CPU and GPU usage and the timer's correction in it."
+        "published_at": "2026-12-29T11:10:35Z",
+        "notes": "## New in v1.4.8\n\n**Added**\n\n- **Anti-aliasing** (Settings > Picture, a game's too; off by default): one setting for all of it. SMAA; MSAA 2x and 4x, new, which smooth 3D shapes as they are drawn and leave textures sharp, alone or with SMAA; and SSAA Performance, Balanced, Quality, Smooth and Ultra, which draw the game larger than your screen and bring it down with a filter. SSAA Quality draws twice the screen's lines: 9x on a 4K screen, 6x at 1440p.\n- **Texture upscaling on the GPU** (Settings > Picture, a game's too; off by default): the game's textures are redrawn four times larger. Edge-keeping gives smooth, clean edges at little cost; Real-ESRGAN, a trained network, also redraws the detail, over the frames that follow. It is OGBox's, through RTE.\n- **Output resolution** (Settings > Picture): 4K, 1440p or 1080p, for the screen you have. It was always 4K, which the console shrinks for a smaller screen.\n- **2.25x** Internal resolution, a 1080p screen's own size.\n\n**Changed**\n\n- **Choices that made next to no difference to the picture are gone**, after measuring them on seven games' 3D against the same moment drawn at 8640 lines. In Screen Upscaling, FSR 1 is FSR 1 (soft) now, which is closer to the game, and CAS has one strength; Sharpening is NIS's.\n- **Fewer settings for the picture.** SMAA and Down-sampling are part of Anti-Aliasing. xBRZ is a choice of Texture Upscaling and has no size settings of its own. Upscaling is called Screen Upscaling. What you had set is kept.\n- **Game options on a game's page** open the same screen as the quick menu's, with the game not running. (An arcade or network game has to be started once first, as before.)\n- **libsmb2** of 29 December: a network share is closed properly after an open or a connection that fails.\n- **Less processor use while a game waits.** Many games, Windows CE ones most of all, spend much of the console's time going round a loop until the next picture or the next key, and the emulator ran every round of it. It now goes straight to the next event when a round is seen to change nothing. On a PC the emulator's thread needs 25 to 78% less time in the six Windows CE games tried, and a third to three quarters less in three of the eight others; in games that don't wait like this it is as before.\n\n**Fixed**\n\n- **The Library stuttered while scrolling** through covers, the Grid most of all: each cover was read and decoded while the screen waited for it. That is done beside the screen now, and the next rows' covers are ready before they show. Covers not seen for a while no longer stay in memory.\n- **What the Settings say about a setting**: every choice is listed (a long list was cut to its first and last), and descriptions, when a change takes effect and which games it is for match what it does."
       },
       "pins": [
+        {
+          "tag": "v1.4.7",
+          "asset": "PSFlyCast-v1.4.7.zip",
+          "size": 22924649,
+          "sha256": "4c6efc0c8d2b2c432b9d91be84f36b02a08d01a6f292f504b00a84aae02bf5bd",
+          "content_version": "01.003.140",
+          "title_name": "PSFlyCast"
+        },
         {
           "tag": "v1.4.6",
           "asset": "PSFlyCast-v1.4.6.zip",
@@ -1124,14 +1132,6 @@
           "sha256": "6c276ff9210a251748960302d37cd42313dace21ec9e64607f1b3f7e858ea772",
           "content_version": "01.003.117",
           "title_name": "PSFlyCast"
-        },
-        {
-          "tag": "v1.4.2",
-          "asset": "PSFlyCast-v1.4.2.zip",
-          "size": 22515785,
-          "sha256": "436cacddb09193f36e0d014977d9986e6cc4377ca91d2f8eb81ca97edb261a53",
-          "content_version": "01.003.112",
-          "title_name": "PSFlyCast"
         }
       ]
     },
@@ -1154,7 +1154,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 277,
+      "stars": 280,
       "release": {
         "tag": "v5.5",
         "asset": "Porpoise-5.5.zip",
@@ -1500,7 +1500,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 593,
+      "stars": 594,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1895,7 +1895,7 @@
         "llm",
         "chat"
       ],
-      "stars": 74,
+      "stars": 76,
       "release": {
         "tag": "01.007.000",
         "asset": "PPSA99004.zip",
@@ -1934,7 +1934,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 955,
+      "stars": 958,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -1997,7 +1997,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 44,
+      "stars": 45,
       "release": {
         "tag": "build34",
         "asset": "PSSwanStation-PS5-PPSA99248-build34.zip",
@@ -2195,7 +2195,7 @@
         "screenshots",
         "capture"
       ],
-      "stars": 38,
+      "stars": 39,
       "release": {
         "tag": "1.0",
         "asset": "PPSA99773.zip",
@@ -2536,7 +2536,7 @@
         "switch",
         "eden"
       ],
-      "stars": 12,
+      "stars": 13,
       "release": {
         "tag": "v6.000.000",
         "asset": "ProsperoEden-v6.000.000.zip",
@@ -2568,18 +2568,26 @@
         "sega-cd",
         "master-system"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
-        "tag": "v2.5.0",
-        "asset": "GenesisPlusGXPS5-v2.5.0-PPSA99921.zip",
-        "size": 82165508,
-        "sha256": "f88aa980498a11db40c67dc296072e0fb886d51b614f948c5594cf4a91910473",
-        "content_version": "02.050.000",
+        "tag": "v2.6.0",
+        "asset": "GenesisPlusGXPS5-v2.6.0-PPSA99921.zip",
+        "size": 82171364,
+        "sha256": "89c876aa3344925e19cc3f3dcf15b1b1f5109fb7d0f676dbdf03e4dd34f0d401",
+        "content_version": "02.060.000",
         "title_name": "Genesis Plus GX PS5",
-        "published_at": "2026-12-29T00:11:39Z",
-        "notes": "2.5.0 adds **32X games**, on a second emulator built into the app, and works on **firmware 1.00 to 14.42**: the\npayloads now also start on 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42.\n\n## New: the 32X\n\nRequested in [#5](https://github.com/MisterTemaki/genplusgxPS5/issues/5). Genesis Plus GX doesn't emulate the 32X, so\nthe app carries a second emulator for its games: **PicoDrive 2.05** (notaz, irixxxx and contributors), from\n[libretro/picodrive](https://github.com/libretro/picodrive) at `dbdec26`, the code RetroArch's PicoDrive core is built\nfrom. Every other game still runs on Genesis Plus GX: the app picks the emulator for each game.\n\n- **Games:** `.32x` files in `/data/genplus/roms/32X` (or anywhere else in `roms/`, on a USB drive, in a `.zip` or\n  `.7z`, on a network share). A 32X ROM named `.bin` or `.md` is a 32X game too: it runs on PicoDrive by its 32X\n  header, and the shelf lists it under 32X by its CRC or that header.\n- **No BIOS needed:** PicoDrive starts the 32X's two SH-2 processors itself.\n- **The shelf** has a **32X** tab. The 74 No-Intro 32X games get their names, and covers (libretro-thumbnails) and\n  borders (The Bezel Project) are found for them like for the other systems.\n- **Saves** in `saves/32X/`, **save states** in `states/32X/`, **rewind**, **fast forward**, **cheats** (libretro-database's\n  `Sega - 32X` files, or your own in `cheats/32X/`) and **RetroAchievements** (the game's memory read the way RetroArch\n  reads it from PicoDrive) work as for Mega Drive games.\n- **Settings that apply to 32X games:** Console region, the pad (3 or 6 buttons), the 4-player adapter, the FM sound\n  chip (YM2612 or YM3438), Remove the sprite limit and the Low-pass filter, plus the renderer, shaders, borders and\n  screen size. The picture has the shape Genesis Plus GX gives Mega Drive games, NTSC or PAL. Genesis Plus GX's own options (NTSC filter, overscan borders, Game Gear LCD ghosting, CD add-on) don't\n  apply to them.\n- **Not available for 32X games:** netplay (the Netplay page says so), and the Sega CD 32X discs.\n- PicoDrive's SH-2 recompiler needs memory it can turn into code, which a PS5 app can't have, so the SH-2s run on its\n  interpreter, as on RetroArch's platforms without the recompiler.\n\n## Firmware 1.00 to 14.42\n\nThe installer (`GenesisPlusGXPS5-v2.5.0.elf`) and the helper are payloads. They start with the ps5-payload-dev SDK's\nstart-up code, which finds the console's kernel by its firmware version and refuses to start on a version it doesn't\nknow. 2.4.0's start-up code knew firmware up to 13.60, so on 14.00 and later its installer did not start and the app\ncould not leave its sandbox.\n\n2.5.0 is built with the SDK's current start-up code (`master`, commit `ca939c8`, 2026-12-27), which knows every"
+        "published_at": "2026-12-29T13:39:45Z",
+        "notes": "2.6.0 adds **run-ahead**, as RetroArch has it: less input lag. It also fixes the Game Gear LCD ghosting, which was\nblurring every other system's games. It works on **firmware 1.00 to 14.42**, as 2.5.x does.\n\n## Run-ahead\n\n**Settings > EMULATION > Run-ahead (less input lag):** Off (the default), 1, 2 or 3 frames.\n\nMost games answer a button a frame or more after the frame that reads it. With run-ahead, each frame the app runs that\nmany frames further, unseen, shows the last one, then goes back. So what a button does shows that many frames sooner.\n\n- **Which value:** the number of frames the game itself is late. 1 or 2 suit most games. More than the game's own\n  delay gains nothing: the first frames of what a button does go by unseen.\n- **The game plays on exactly as without it.** The frames run ahead are always undone. The sound is the real frames',\n  as in RetroArch's \"second instance\" mode: never cut, never repeated. In the host tests, a game played with run-ahead\n  2 and without it gives the same sound and the same save state, byte for byte, with the YM2612 and the PSG playing;\n  an MD+ game's CD music too.\n- **32X games too** (PicoDrive), with PicoDrive's state and sound kept the same way: the sound is as clean as without\n  it. PicoDrive's state load nudges its processors' timing a little (as in RetroArch), so a 32X game isn't always the\n  same sample for sample.\n- **RetroAchievements** counts only the real frames, so run-ahead is allowed in hardcore mode, as in RetroArch.\n- **Off** during fast forward, rewind and netplay (Settings says *Off during netplay*). It comes back after them.\n- **A game can keep its own value** (pause menu > Settings for this game).\n- **It costs time:** each frame runs one more frame per frame ahead. When that doesn't fit in a frame's time for about\n  4 seconds (a heavy Sega CD or 32X game), the app lowers run-ahead for that game to what fits, and says so on the\n  screen.\n  Settings then shows *Lowered to 1 frame* or *Off for this game*. Your setting is kept for the next game.\n\n## Fixed\n\n- **The Game Gear LCD ghosting** (Settings > VIDEO, on by default) now applies to Game Gear games only, as its name\n  says. Up to 2.5.1 it applied to every game Genesis Plus GX ran. In Mega Drive, Master System, SG-1000 and Sega CD\n  games, anything bright that moved left a fading trail.\n\n## Nothing else changed\n\nYour settings, saves and states are kept. Netplay works only between consoles on the same version: update every\nconsole.\n\n## Updating\n\n- **From 2.4.0 or later:** Settings > SYSTEM > Updates offers 2.6.0, or send the new ELF.\n- **On firmware 14.00 or later with 2.4.0** (whose installer and helper don't start there): send\n  `GenesisPlusGXPS5-v2.6.0.elf` to your ELF loader (port 9021)."
       },
       "pins": [
+        {
+          "tag": "v2.5.0",
+          "asset": "GenesisPlusGXPS5-v2.5.0-PPSA99921.zip",
+          "size": 82165508,
+          "sha256": "f88aa980498a11db40c67dc296072e0fb886d51b614f948c5594cf4a91910473",
+          "content_version": "02.050.000",
+          "title_name": "Genesis Plus GX PS5"
+        },
         {
           "tag": "v2.4.0",
           "asset": "GenesisPlusGXPS5-v2.4.0-PPSA99921.zip",
@@ -2670,18 +2678,26 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 262,
+      "stars": 263,
       "release": {
-        "tag": "v2.7.2",
+        "tag": "v2.7.3",
         "asset": "PPSA11018.zip",
-        "size": 321381571,
-        "sha256": "66620100e2711f5da24fe4bb1acafc8b2a9dc530a147d1924051656830668f16",
-        "content_version": "02.007.002",
+        "size": 321537729,
+        "sha256": "17bc22ce4246418b8bb086a97f713095f67c95f9ffade22d1ecbb3b04f55cae2",
+        "content_version": "02.007.003",
         "title_name": "PC5",
-        "published_at": "2026-12-22T16:26:29Z",
-        "notes": "PC5 2.7.2 fixes **PC5 crashing as it opens once a GitHub account is linked**. If you linked your account in 2.7.0 or 2.7.1, please update.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\nIf PC5 closes before you can update: turn off the console's internet, open PC5, unlink the account in **Settings › Network › GitHub account**, turn the internet on again and update. Then link your account again.\n\n### Fixed\n\n- **PC5 crashed soon after opening, or after leaving a game, on a console linked to GitHub** (#1040): it read the results server's answer after its memory had been freed. Offline or unlinked consoles weren't affected. Your link is kept: there's nothing to delete.\n- **Report a problem** could crash PC5 the same way.\n- **Confirmed problems of 4 or more of your games** were left out when PC5 asked the results server about them.\n\n<!-- pc5-update-from: 2.7.0 -->"
+        "published_at": "2026-12-29T10:44:21Z",
+        "notes": "PC5 2.7.3 adds **parental control**, **Steam game updates**, **ultrawide monitors**, **the owner's replies in My reports** and **faster Epic downloads**, and runs with full rights on **firmware 14.10, 14.23, 14.40 and 14.42**.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\n### New\n\n- **Firmware 14.10, 14.23, 14.40 and 14.42** (#1083, #1129, thanks to @Kavsta): PC5 opens its folder and USB drives there.\n- **Parental control** (#1066): a 4-digit PIN locks the games you choose (**Settings › Parental control**).\n- **Steam update** (#1085): **△ › Manage › Steam update** updates a game PC5 downloaded from Steam.\n- **My reports** (**Settings › Network › My reports**): read the owner's reply on the console, send the game's log from there, and try the settings a reply suggests with one button.\n- **Faster Epic downloads** (#1089): several parts of a game download at once, and a part that fails is tried again on Epic's other servers.\n- **Ultrawide monitors** (#1103, thanks to @mataide): 3440x1440 and 2560x1080 in **△ › Graphics › Resolution**. An ultrawide HDMI signal needs the optional payload `uw-patcher_v3.5.elf` (below), on firmware 13.xx only. See [Ultrawide](https://github.com/bornaradusin/PC5/wiki/Playing-games#ultrawide-3440x1440-2560x1080).\n- **Legacy NVIDIA PhysX** and **Visual C++ 2005 MFC** (#1094): downloaded once for a game that needs them.\n- **Unlinking your GitHub account** asks first.\n\n### Fixed\n\n- **Home**: the second line of a game's description was hidden behind Play Game (#1128, thanks to @SuitedTom).\n- **Attack on Titan 3** (#887): movies and story scenes were black.\n- **Sam & Max Seasons 2 and 3** from GOG (#994) opened Season 1's episodes, or none.\n- **Movies above 1080p** (#1024) stood still with Resolution at 1440p or 2160p.\n- **Path of Exile 2** (#1088) ran out of memory with Read data files on.\n- **Games on extended storage** (#1073) refused their launcher's hand-off (Ender Lilies).\n- **Recompiled Xbox 360 games** (#1079, Top Spin 4) could freeze the console at start.\n- **Godot games that crash in OpenGL** (#1037): PC5 switches them to Direct3D 12 by itself.\n- **Games that make direct system calls** (#1038): when the console closes one, PC5 says why and what to load.\n- **Epic downloads** (#1089) failed the SHA-1 check on files over 256 MB.\n- **Steam library** (#1089) left out free games not played yet.\n- **A failed Epic, Steam or GOG download** is kept in PC5's log, so it can be reported.\n- **PC5 opened without its rights** said the INSTALL folder isn't there."
       },
       "pins": [
+        {
+          "tag": "v2.7.2",
+          "asset": "PPSA11018.zip",
+          "size": 321381571,
+          "sha256": "66620100e2711f5da24fe4bb1acafc8b2a9dc530a147d1924051656830668f16",
+          "content_version": "02.007.002",
+          "title_name": "PC5"
+        },
         {
           "tag": "v2.7.1",
           "asset": "PPSA11018.zip",
@@ -2712,14 +2728,6 @@
           "size": 328359701,
           "sha256": "0e0d20b8c20e3aa56229698fc18be076a13287dc0d29c19257a3ca0ef91b1a5d",
           "content_version": "02.006.002",
-          "title_name": "PC5"
-        },
-        {
-          "tag": "v2.6.0",
-          "asset": "PPSA11018.zip",
-          "size": 328354255,
-          "sha256": "5af9d221c26af8807c35efe63a679aec98f9458570770477266fceb5ad6a387a",
-          "content_version": "02.006.000",
           "title_name": "PC5"
         }
       ]
@@ -2774,7 +2782,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1237,
+      "stars": 1247,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2877,7 +2885,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1799,
+      "stars": 1800,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -3005,18 +3013,26 @@
         "emulator",
         "snes"
       ],
-      "stars": 72,
+      "stars": 74,
       "release": {
-        "tag": "v2.12",
-        "asset": "Snes9xPS5-v2.12-PPSA99922.zip",
-        "size": 26644290,
-        "sha256": "45c99600a3988c54ef8b8ef42d0b81b347916655aad2793efc91245e10e6845c",
-        "content_version": "02.120.000",
+        "tag": "v2.13",
+        "asset": "Snes9xPS5-v2.13-PPSA99922.zip",
+        "size": 26744898,
+        "sha256": "7529f7b1800d792aa25c1a34d4f8873a1bae7045e8c160e5371c30cff64fe788",
+        "content_version": "02.130.000",
         "title_name": "Snes9x PS5",
-        "published_at": "2026-12-05T21:31:20Z",
-        "notes": "# Snes9x PS5 2.12: Netplay\n\nUp to four players on up to four PS5 consoles, as RetroArch's netplay does it. One console **hosts**, the others\n**join** it by IP address and TCP port. Every console runs the game itself and only the controllers' buttons travel\nover the network. A press that hasn't arrived yet is guessed, and when the guess was wrong the frames since are run\nagain from a saved state, unseen and unheard (rollback). So the game waits for the network only when a console falls\nmore than eight frames behind.\n\n## How to play\n\n1. Every console opens the **same game** (the same ROM, its patch included) with the same Snes9x PS5 version.\n2. On the host: **L3 + R3** (the pause menu), **Netplay**, **Host a game**, then **Back** and **Resume**. The game goes\n   on while the others join. The Netplay screen shows the address to give them, for example *Hosting: the others\n   join 192.168.0.10, TCP port 55435*.\n3. On each of the others: the pause menu, **Netplay**, **Host's address** (typed on the keyboard), **Join a game**.\n   Then **Resume** once the screen says *Player 2* (or 3, or 4).\n4. **Players on this console** (1 to 4) sets how many controllers each console brings. With a third player, the\n   multitap is plugged in on every console (Super Bomberman, Secret of Mana...).\n5. To stop, choose **Disconnect** on the Netplay screen, or close the game. When the host leaves, the session ends for\n   everyone.\n\n## During a session\n\n- **Joining and leaving:** the host's game goes to every console (a short pause) and play goes on.\n- **Pausing:** the pause menu on any console pauses the game on all of them until everyone has resumed.\n- **Staying in step:** about once a second the consoles compare a checksum of the game. If they ever disagree, the host\n  sends its game again.\n- **States and reset:** only the host loads a state or resets the game, and every console then gets it. Anyone can\n  save a state of the session's game in their own slots.\n- **Turned off:** cheats and fast forward. The host's Super FX clock applies to everyone.\n- **RetroAchievements:** hardcore mode must be off. Achievements are paused during the session.\n- **Battery saves:** the host's is written as usual. A console that joined writes none, and gets its own game back,\n  as it was, when it disconnects or the session ends.\n- **Refused:** another game or version, a different snes9x.conf setting that changes how a game runs (the first one\n  that differs is named), MSU-1 games without the `.msu` file, and games with a clock chip (S-RTC, SPC7110's clock).\n\n## Over the internet\n\nOn the same home network, the host's local address is enough. Across the internet, forward the TCP port (55435 by"
+        "published_at": "2026-12-29T15:42:45Z",
+        "notes": "**Works on PS5 firmware 1.00 to 14.42:** 1.00-1.14, 2.00-2.70, 3.00-3.21, 4.00-4.51, 5.00-5.50, 6.00-6.50,\n7.00-7.61, 8.00-8.60, 9.00-9.60, 10.00-10.60, 11.00-11.60, 12.00-12.70, 13.00-13.60, 14.00, 14.10, 14.20, 14.22, 14.23,\n14.40 and 14.42. The payload (installer and helper) is built with the payload SDK's newest start-up code; up to 2.12 it\ndidn't start on 14.20 and later.\n\n## New\n\n- **Fast forward is off by default** ([#5](https://github.com/MisterTemaki/snes9xPS5/issues/5)): a trigger touched by\n  accident sped the game up. Turn it on in Settings (or the pause menu), **Fast forward**: **Hold R2** (as before) or\n  **Toggle R2** (a press turns it on, the next one off). **If you used R2 to fast forward, turn it on again there.**\n- **HD Mode 7** (Settings, HD Mode 7: Off or 2x): the turning and zooming Mode 7 plane (F-Zero, Super Mario Kart,\n  Pilotwings, many RPG maps) drawn at twice the width and height, so a far road or a turned map has finer detail\n  instead of blocks. Each screen pixel of the plane is four points of it; the other layers and the sprites are as they\n  were. Written for Snes9x's own renderer (no bsnes code).\n- **CPU overclock** (Settings, CPU overclock: Off, +25%, +50%, +100%, +200%): the official Snes9x's new overclock,\n  extra lines in every frame in which only the SNES CPU runs, so a game that slows down because its CPU has too much\n  to do slows down less, with the music and the other chips at their own speed. During netplay the host's applies.\n- **Run-ahead** (Settings, Run-ahead: Off, 1 to 4 frames), as bsnes and RetroArch do it: a game that answers a button a\n  frame or two late shows the answer at once.\n- **Rewind** (Settings, Rewind; hold **L2 + Triangle** in the game): back a frame for every frame shown, up to a minute\n  or more.\n- **4:3 integer height** (Settings, Aspect ratio): the height a whole multiple of the game's lines (4x: 896), the width\n  4:3 of it (1194), so every line is as tall as the next and scanlines are even.\n- **Netplay:** the Netplay screen shows this console's internet address, the one the others enter to join over the\n  internet.\n\n## Fixes\n\n- MSU-1: a state saved while a track is picked but not playing opens that track again when it is loaded; track 0,\n  picked first after a reset, starts after its file's 8-byte header (the header was played as sound).\n- On-screen messages in the translated languages show their accented letters as plain ones (Snes9x's on-screen font\n  has none).\n- A .bps patch that would read or write outside its buffers is refused (the official Snes9x's new check, plus two\n  cases it leaves open: a length that runs on into the patch's checksums, a copy from before the ROM's start)."
       },
       "pins": [
+        {
+          "tag": "v2.12",
+          "asset": "Snes9xPS5-v2.12-PPSA99922.zip",
+          "size": 26644290,
+          "sha256": "45c99600a3988c54ef8b8ef42d0b81b347916655aad2793efc91245e10e6845c",
+          "content_version": "02.120.000",
+          "title_name": "Snes9x PS5"
+        },
         {
           "tag": "v2.11",
           "asset": "Snes9xPS5-v2.11-PPSA99922.zip",
@@ -3861,7 +3877,7 @@
         "mario",
         "libultraship"
       ],
-      "stars": 11,
+      "stars": 12,
       "release": {
         "tag": "v1.0.1",
         "asset": "Mario64-PS5-v1.0.1.zip",
@@ -4051,7 +4067,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 71,
+      "stars": 72,
       "release": {
         "tag": "01.000.339",
         "asset": "PPSA99874.zip",
@@ -4471,7 +4487,7 @@
         "racing",
         "need-for-speed"
       ],
-      "stars": 11,
+      "stars": 12,
       "release": {
         "tag": "01.000.004",
         "asset": "PPSA90505.zip",
@@ -4590,7 +4606,7 @@
         "gamecube",
         "mario"
       ],
-      "stars": 15,
+      "stars": 16,
       "release": {
         "tag": "v0.10.0",
         "asset": "Sunshine-PS5-v0.10.0.zip",
@@ -4874,7 +4890,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 77,
+      "stars": 78,
       "release": {
         "tag": "v0.14.5",
         "asset": "EVOPlayer-v0.14.5-PPSA99039.zip",
@@ -4938,7 +4954,7 @@
         "jellyfin",
         "video"
       ],
-      "stars": 4,
+      "stars": 5,
       "release": {
         "tag": "1.0.2",
         "asset": "Mortalfin-1.0.2.zip",
@@ -5201,7 +5217,7 @@
         "music",
         "spotify"
       ],
-      "stars": 31,
+      "stars": 32,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99061.zip",
@@ -5210,7 +5226,7 @@
         "content_version": "01.002.000",
         "title_name": "Spot5",
         "published_at": "2026-12-28T19:33:03Z",
-        "notes": "Spot5 is an unofficial Spotify app for jailbroken PS5 consoles, and now your music can keep playing while you play games.\n\n## What's new\n- **Background play.** Music goes on in games, on the home screen, and also when you close Spot5 there. Turn it on in Settings › Playback (off by default). It needs the ELF loader on port 9021. Works beside [Dcord](https://github.com/abhi245y/dcord), our Discord app for PS5.\n- **Control Center card.** Press the PS button and open Spot5's entry: cover, play/pause, next, previous, volume, stop.\n- **Search** for songs, artists, albums and playlists, with recent searches.\n- **Lyrics** in time with the song; choose a line to jump there. Off by default. From LRCLIB and Lastwave Lyrics; when on, they get the song's title, artist and length (LRCLIB also the album).\n- **Canvas.** The short looping video some songs have, in the cover's place. Off by default (Settings › Display).\n- **Repeat this list** button on Now Playing, and a **song menu** on any song: song radio, go to album or artist, details.\n- New look on every screen, faster long lists, clearer error messages.\n\n## Fixed\n- \"Could not connect\" and \"the pairing helper did not answer\" on 14.xx (#18, #19, #27). Firmware up to 14.42 is supported.\n- No sound on some consoles (#14, #15, #16). This should be fixed, but we have not confirmed it on those firmwares. Spot5 now says so on screen when it cannot open sound. Please tell us.\n- Your PS5 never shows up in the Spotify app: you can now sign in with a code (#17).\n- Names in Japanese, Chinese, Korean, Thai, Arabic, Hebrew and more Indian scripts now show (#13).\n\n## Install or update\n1. Download `PPSA99061.zip` below and unzip it.\n2. Copy the `PPSA99061` folder to `/data/homebrew/PPSA99061` over FTP (replace the old files to update; your login and settings are kept).\n3. Register it with your homebrew launcher, launch **Spot5**, and pick **PS5** in the Spotify app or sign in with a code.\n\nYou need Spotify Premium; free accounts do not work. Spotify DJ can't be played.\n\n## Please test\nTested on firmware 13.00 and 14.42. Other versions are expected to work. Open an [issue](https://github.com/abhi245y/spot5/issues) with your firmware and attach the log ([where to find it](https://github.com/abhi245y/spot5#something-not-working)).\n\n**[Join our Discord](https://discord.gg/khgDKpG7tZ)** for early updates, test versions and faster help (the server is shared with Dcord).\n\n**In the works:** add songs to Liked Songs and playlists, more than one account on one console, quieter music during a Dcord call.\n\nSHA-256 of `PPSA99061.zip`: `2dac3c4f9a3510166afd2d3a2dda1595bb60bb2c827ae2969980ff4cbe383528`"
+        "notes": "Spot5 is an unofficial Spotify app for jailbroken PS5 consoles, and now your music can keep playing while you play games.\n\n## What's new\n- **Background play.** Music goes on in games, on the home screen, and also when you close Spot5 there. Turn it on in Settings › Playback (off by default). It needs the ELF loader on port 9021. Works beside [Dcord](https://github.com/abhi245y/dcord), our Discord app for PS5.\n- **Control Center card.** Press the PS button and open Spot5's entry: cover, play/pause, next, previous, volume, stop.\n- **Search** for songs, artists, albums and playlists, with recent searches.\n- **Lyrics** in time with the song; choose a line to jump there. Off by default. From LRCLIB and Lastwave Lyrics; when on, they get the song's title, artist and length (LRCLIB also the album).\n- **Canvas.** The short looping video some songs have, in the cover's place. Off by default (Settings › Display).\n- **Repeat this list** button on Now Playing, and a **song menu** on any song: song radio, go to album or artist, details.\n- New look on every screen, faster long lists, clearer error messages.\n\n## Fixed\n- \"Could not connect\" and \"the pairing helper did not answer\" on 14.xx (#18, #19, #27). Firmware up to 14.42 is supported.\n- No sound on some consoles (#14, #15, #16). This should be fixed, but we have not confirmed it on those firmwares. Spot5 now says so on screen when it cannot open sound. Please tell us.\n- Your PS5 never shows up in the Spotify app: you can now sign in with a code (#17).\n- Names in Japanese, Chinese, Korean, Thai, Arabic, Hebrew and more Indian scripts now show (#13).\n\n## Install or update\n1. Download `PPSA99061.zip` below and unzip it.\n2. Copy the `PPSA99061` folder to `/data/homebrew/PPSA99061` over FTP (replace the old files to update; your login and settings are kept).\n3. Register it with your homebrew launcher, launch **Spot5**, and pick **PS5** in the Spotify app or sign in with a code.\n\nYou need Spotify Premium; free accounts do not work. Spotify DJ can't be played.\n\n## Update on v1.2.0 playback issue:\n\nThere is a know issue where some users getting\"Paused after 3 failed songs. Spotify didn't let this PS5 play ...\" error and I’ve now reproduced it myself on a test account.\n\nSpotify’s servers are refusing to send the audio decryption key (error 0 1) on Spot5’s current playback protocol. This is not a PS5 audio, firmware, or network issue, and it mostly affects newer Spotify Premium accounts (even though login, Home, and Library work fine). For old accounts this issue won't be there.\n\nI’m actively chcking how the official Spotify app handles login/playback for newer accounts and working on a fix. In the meantime, if you hit a black screen at launch, switch Spot5’s resolution from 1440p to 1080p or 4K"
       },
       "pins": [
         {
@@ -5607,7 +5623,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 72,
+      "stars": 73,
       "release": {
         "tag": "v1.9.2",
         "asset": "PPSA92878.zip",
@@ -5957,7 +5973,7 @@
         "library",
         "box-art"
       ],
-      "stars": 60,
+      "stars": 61,
       "release": {
         "tag": "01.401.000",
         "asset": "PPSA99062.zip",
@@ -6268,7 +6284,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 537,
+      "stars": 538,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
