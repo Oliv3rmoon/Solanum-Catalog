@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 88,
+      "stars": 89,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 71,
+      "stars": 72,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -1440,7 +1440,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 442,
+      "stars": 443,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1500,7 +1500,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 591,
+      "stars": 593,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -2570,16 +2570,24 @@
       ],
       "stars": 14,
       "release": {
-        "tag": "v2.4.0",
-        "asset": "GenesisPlusGXPS5-v2.4.0-PPSA99921.zip",
-        "size": 80403860,
-        "sha256": "4116820711a118d011370b7194abcaac992672cf615d84b4e675e0e1375f3428",
-        "content_version": "02.040.000",
+        "tag": "v2.5.0",
+        "asset": "GenesisPlusGXPS5-v2.5.0-PPSA99921.zip",
+        "size": 82165508,
+        "sha256": "f88aa980498a11db40c67dc296072e0fb886d51b614f948c5594cf4a91910473",
+        "content_version": "02.050.000",
         "title_name": "Genesis Plus GX PS5",
-        "published_at": "2026-12-06T21:38:54Z",
-        "notes": "2.4.0 brings RetroAchievements. It also carries what 2.3.0 and 2.2.3 added (netplay, and a cover fix), as those two\nwere not released on their own: everything new since 2.2.2 is below.\n\n## New: RetroAchievements\n\n[RetroAchievements](https://retroachievements.org) for Mega Drive / Genesis, Sega CD, Master System, Game Gear and\nSG-1000 games, as Snes9x PS5 2.11 has it, with RetroAchievements' own client library (rcheevos 12.5.0).\n\n- **Log in** from the shelf: Triangle (Settings) > **RetroAchievements** (the first row of SYSTEM) > Log in. The\n  password is typed on the on-screen keyboard, shown as `*****`, sent once and never stored: only the server's token is\n  kept (`/data/genplus/retroachievements/login.txt`, readable by its owner only). The next start logs in by itself.\n- **Games are recognised as RetroArch recognises them**: a cartridge by its ROM file (a ROM in a `.zip` or `.7z` is\n  the same game as the loose one), a Sega CD disc by its first sector (`.cue` and `.chd` alike). Their memory is read\n  the way RetroArch reads it from Genesis Plus GX, so the sets made with RetroArch's Genesis Plus GX work the same.\n- Small notifications over the game (bottom left of the picture): the game's progress when it starts, each unlock with\n  its badge, leaderboard attempts and scores, mastery; the live leaderboard value and challenge markers at the top\n  right. Rich presence is sent while you play.\n- **Pause menu**: an **Achievements** list (locked and unlocked, with progress) and a **Hardcore mode** row, with an\n  account only. Without an account nothing changes and nothing is sent.\n- **Hardcore mode, on by default**, as RetroAchievements asks: no loading of states (saving still works), no cheats, no\n  rewind, no netplay, and the region can't be Europe (PAL) (Auto is used instead). Pausing over and over is limited.\n  Turning hardcore on during a game resets the game; turning it off is allowed at any time. The rules apply only while\n  the game has achievements or leaderboards.\n- A save state keeps RetroAchievements' progress beside it (`<state>.ra`).\n- No network, or the server down: the game plays normally. Unlocks earned while the connection is lost are sent again\n  by themselves while the app stays open (one still waiting when it closes is lost). A game started without a\n  connection gets its achievements when the connection is back, and counts as softcore until it is closed (turning\n  hardcore on in the pause menu resets it into a hardcore session).\n- Hardcore unlocks need RetroAchievements' approval of the emulator: until Genesis Plus GX PS5 is approved, its server\n  counts them as softcore, and may show \"Warning: Unsupported Emulator\" at game start. It has not been submitted yet.\n\nSee the README's RetroAchievements section for the details."
+        "published_at": "2026-12-29T00:11:39Z",
+        "notes": "2.5.0 adds **32X games**, on a second emulator built into the app, and works on **firmware 1.00 to 14.42**: the\npayloads now also start on 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42.\n\n## New: the 32X\n\nRequested in [#5](https://github.com/MisterTemaki/genplusgxPS5/issues/5). Genesis Plus GX doesn't emulate the 32X, so\nthe app carries a second emulator for its games: **PicoDrive 2.05** (notaz, irixxxx and contributors), from\n[libretro/picodrive](https://github.com/libretro/picodrive) at `dbdec26`, the code RetroArch's PicoDrive core is built\nfrom. Every other game still runs on Genesis Plus GX: the app picks the emulator for each game.\n\n- **Games:** `.32x` files in `/data/genplus/roms/32X` (or anywhere else in `roms/`, on a USB drive, in a `.zip` or\n  `.7z`, on a network share). A 32X ROM named `.bin` or `.md` is a 32X game too: it runs on PicoDrive by its 32X\n  header, and the shelf lists it under 32X by its CRC or that header.\n- **No BIOS needed:** PicoDrive starts the 32X's two SH-2 processors itself.\n- **The shelf** has a **32X** tab. The 74 No-Intro 32X games get their names, and covers (libretro-thumbnails) and\n  borders (The Bezel Project) are found for them like for the other systems.\n- **Saves** in `saves/32X/`, **save states** in `states/32X/`, **rewind**, **fast forward**, **cheats** (libretro-database's\n  `Sega - 32X` files, or your own in `cheats/32X/`) and **RetroAchievements** (the game's memory read the way RetroArch\n  reads it from PicoDrive) work as for Mega Drive games.\n- **Settings that apply to 32X games:** Console region, the pad (3 or 6 buttons), the 4-player adapter, the FM sound\n  chip (YM2612 or YM3438), Remove the sprite limit and the Low-pass filter, plus the renderer, shaders, borders and\n  screen size. The picture has the shape Genesis Plus GX gives Mega Drive games, NTSC or PAL. Genesis Plus GX's own options (NTSC filter, overscan borders, Game Gear LCD ghosting, CD add-on) don't\n  apply to them.\n- **Not available for 32X games:** netplay (the Netplay page says so), and the Sega CD 32X discs.\n- PicoDrive's SH-2 recompiler needs memory it can turn into code, which a PS5 app can't have, so the SH-2s run on its\n  interpreter, as on RetroArch's platforms without the recompiler.\n\n## Firmware 1.00 to 14.42\n\nThe installer (`GenesisPlusGXPS5-v2.5.0.elf`) and the helper are payloads. They start with the ps5-payload-dev SDK's\nstart-up code, which finds the console's kernel by its firmware version and refuses to start on a version it doesn't\nknow. 2.4.0's start-up code knew firmware up to 13.60, so on 14.00 and later its installer did not start and the app\ncould not leave its sandbox.\n\n2.5.0 is built with the SDK's current start-up code (`master`, commit `ca939c8`, 2026-12-27), which knows every"
       },
       "pins": [
+        {
+          "tag": "v2.4.0",
+          "asset": "GenesisPlusGXPS5-v2.4.0-PPSA99921.zip",
+          "size": 80403860,
+          "sha256": "4116820711a118d011370b7194abcaac992672cf615d84b4e675e0e1375f3428",
+          "content_version": "02.040.000",
+          "title_name": "Genesis Plus GX PS5"
+        },
         {
           "tag": "v2.2.2",
           "asset": "GenesisPlusGXPS5-v2.2.2-PPSA99921.zip",
@@ -2619,7 +2627,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 439,
+      "stars": 440,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2662,7 +2670,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 261,
+      "stars": 262,
       "release": {
         "tag": "v2.7.2",
         "asset": "PPSA11018.zip",
@@ -2766,7 +2774,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1232,
+      "stars": 1237,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2869,7 +2877,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1795,
+      "stars": 1799,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2942,7 +2950,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 491,
+      "stars": 492,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -2997,7 +3005,7 @@
         "emulator",
         "snes"
       ],
-      "stars": 71,
+      "stars": 72,
       "release": {
         "tag": "v2.12",
         "asset": "Snes9xPS5-v2.12-PPSA99922.zip",
@@ -3047,7 +3055,7 @@
         "zelda",
         "libultraship"
       ],
-      "stars": 20,
+      "stars": 21,
       "release": {
         "tag": "v1.1.0",
         "asset": "PPSA99621.zip",
@@ -3345,7 +3353,7 @@
         "gamecube",
         "zelda"
       ],
-      "stars": 17,
+      "stars": 18,
       "release": {
         "tag": "v1.0.0",
         "asset": "Dusklight-PS5-v1.0.0.zip",
@@ -3759,7 +3767,7 @@
         "amiga",
         "platformer"
       ],
-      "stars": 32,
+      "stars": 33,
       "release": {
         "tag": "v1.0.2",
         "asset": "JamesPond2-PS5-1.0.2.zip",
@@ -4043,7 +4051,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 70,
+      "stars": 71,
       "release": {
         "tag": "01.000.339",
         "asset": "PPSA99874.zip",
@@ -5060,7 +5068,7 @@
         "video",
         "addons"
       ],
-      "stars": 12,
+      "stars": 13,
       "release": {
         "tag": "v0.1.0-alpha.7",
         "asset": "PPSA99997.zip",
@@ -5193,7 +5201,7 @@
         "music",
         "spotify"
       ],
-      "stars": 30,
+      "stars": 31,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99061.zip",
@@ -5949,18 +5957,26 @@
         "library",
         "box-art"
       ],
-      "stars": 59,
+      "stars": 60,
       "release": {
-        "tag": "01.400.000",
+        "tag": "01.401.000",
         "asset": "PPSA99062.zip",
-        "size": 54756623,
-        "sha256": "cc347c70f8a296d51ecc893e301bbb46ad5685bfa47437211d2c2bf8493a4ffc",
-        "content_version": "01.400.000",
+        "size": 66912736,
+        "sha256": "2b1f66eb7799a2b3dad3ab6f373d3c9213f570a8eb52cc25e9358fa5e90e9590",
+        "content_version": "01.401.000",
         "title_name": "ORION Media Center",
-        "published_at": "2026-12-28T11:29:21Z",
-        "notes": "ORION 1.4 is made ready for system software 14, starting a game looks like the real thing, and the library can fill the whole screen. Well over a hundred fixes come with it.\n\n> **On system software 14.x, install this one by hand, once.** *Update now* in ORION 1.3 and older cannot do it there: ORION closes and nothing changes. Close ORION, copy the new `PPSA99062` folder over the old one in `/data/homebrew/` (FTP or USB), and open ORION again. Your settings, favourites and box art stay, and later updates work by themselves again.\n\n**Already on ORION, on 13.60 or older:** it finds this update by itself (or Settings, About, *Check now*). A page of what changed shows once after the update. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n**On the screen**\n- **Full screen**: press the touchpad, and only your tabs and your games are left, each tab in its own view, and the 3D cases from one edge of the screen to the other. An emulator's games stand in one row, like on the console's own home screen, with the picture of the one in focus behind them. Settings, Library, *Full screen layout* gives every tab the row, or none.\n- **The real machines**: a game's disc, cartridge or card goes into a picture of the console or handheld it was made for, some 70 of them, each loaded the way the real one is.\n- **Cases as they were sold**: every system has its own case in the shape its region had, a cardboard box takes the shape of its cover, and no cover is cut. An opened case shows the game's own disc or cartridge where there is a picture of it.\n- **Menus beside the game**: a title's menu no longer covers its cover and name.\n\n**Games and emulators**\n- **PS3 games start in PS5SX3**, not only the emulator.\n- **Switch 2**: Mariachii and EglantinePS5 start their games from ORION.\n- **Apps from homebrew stores** and recompiled games show and start like the others.\n- **Games in several files** (`.cue`, `.gdi`, `.ccd`, `.mds`, `.m3u`) are one game everywhere: copied whole from a network drive, with their true size, and deleted whole.\n- **RomM's folder games** come file by file with every disc and track, and saves go under the name the emulator reads. A save never replaces a newer one on the console.\n\n**Settings**\n- **Questions first**: deleting a tab or a label, removing a folder or a drive, and going back to the ORION look ask first, with the cursor on the answer that leaves all as it is.\n- **The box art folder moves by itself**: choose another folder or drive and your box art is copied there while you go on. The old folder stays in use until all of it has arrived.\n\n### Fixed"
+        "published_at": "2026-12-29T03:30:27Z",
+        "notes": "**日本語と簡体字中国語に対応しました。 · 现已支持日语和简体中文。** ORION speaks Japanese and Simplified Chinese, and shows names in both. A few fixes players asked for come with it.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*). On system software 14.x with ORION 1.3 or older, install this one by hand, once: *Update now* in those versions cannot do it there. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n- **日本語 and 简体中文**: ORION uses them by itself where the console does, or choose one in Settings, System, *Language*. That makes eight languages.\n- **Japanese and Chinese names**: games, tabs, labels and files with such names are written as they are, in any language and any theme.\n\n### Fixed\n- **Hidden titles**: hiding a title now says how to bring it back (Settings, Tabs, *Hidden*).\n- **Move to tab…** offers Games, Homebrew and Media without a tab of your own too, and a hidden title you move is shown again.\n- **Names stay readable** over bright, moving backgrounds.\n- **No short standstill** of the picture while ORION saves or starts a game.\n\n### Please help: is the translation right?\nNo native speaker has read the Japanese and Chinese texts yet. If something reads wrong, tell us on [Discord](https://discord.gg/SS7N7ukzQv) or in an [issue](https://github.com/XeN-Made/Orion-Media-Center/issues): the words you see and what they should be are enough.\n\n誤訳や不自然な表現があれば、DiscordまたはGitHubのIssueで教えてください。\n如发现翻译错误或不自然的表达，请在 Discord 或 GitHub Issue 中告诉我们。\n\n### Good to know\n- ORION's own on-screen keyboard has no Japanese or Chinese letters, so *Search* finds only names it can type.\n- A console in Traditional Chinese gets the Simplified texts; names in traditional characters are shown. Korean is not there yet.\n- The download is about 9 MB larger, for the characters of both languages.\n- 3,047 automated tests pass, and both languages were tried on a PS5.\n\n### Links\n- Site: https://xen-made.github.io/Orion-Media-Center/\n- Questions and bug reports: [ORION Discord](https://discord.gg/SS7N7ukzQv), #bug-reports. Settings, About, *Share your logs* gives all of ORION's logs as one ZIP."
       },
       "pins": [
+        {
+          "tag": "01.400.000",
+          "asset": "PPSA99062.zip",
+          "size": 54756623,
+          "sha256": "cc347c70f8a296d51ecc893e301bbb46ad5685bfa47437211d2c2bf8493a4ffc",
+          "content_version": "01.400.000",
+          "title_name": "ORION Media Center"
+        },
         {
           "tag": "01.300.000",
           "asset": "PPSA99062.zip",
@@ -5991,14 +6007,6 @@
           "size": 42642819,
           "sha256": "7bfb2ef0ef072ff54e12de26a642381a6eb31df2b50d9c2a3135bf8b9b120290",
           "content_version": "01.200.000",
-          "title_name": "ORION Media Center"
-        },
-        {
-          "tag": "01.107.000",
-          "asset": "PPSA99062.zip",
-          "size": 42511416,
-          "sha256": "e38f72806f902e661dd5687a2ba4a622f3b8e6f31bbddcd73d5f23dc93f61246",
-          "content_version": "01.107.000",
           "title_name": "ORION Media Center"
         }
       ]
@@ -6533,7 +6541,7 @@
       "tags": [
         "trophies"
       ],
-      "stars": 16,
+      "stars": 17,
       "release": {
         "tag": "v0.1.1",
         "asset": "Trophy-Manager-v0.1.1-PPSA99842.zip",
