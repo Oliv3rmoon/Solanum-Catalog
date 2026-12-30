@@ -323,7 +323,7 @@
         "music",
         "vlc"
       ],
-      "stars": 89,
+      "stars": 88,
       "release": {
         "tag": "v0.6.1",
         "asset": "PPSA85300.zip",
@@ -690,7 +690,7 @@
         "cd",
         "media-player"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "v1.1.2",
         "asset": "PPSA98427.zip",
@@ -980,7 +980,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 112,
+      "stars": 113,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1154,7 +1154,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 280,
+      "stars": 282,
       "release": {
         "tag": "v5.5",
         "asset": "Porpoise-5.5.zip",
@@ -1217,7 +1217,7 @@
         "psp",
         "ppsspp"
       ],
-      "stars": 59,
+      "stars": 58,
       "release": {
         "tag": "v1.000.100",
         "asset": "PPSA99131.zip",
@@ -1500,7 +1500,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 594,
+      "stars": 595,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1934,7 +1934,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 959,
+      "stars": 962,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -2678,7 +2678,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 262,
+      "stars": 263,
       "release": {
         "tag": "v2.7.4",
         "asset": "PPSA11018.zip",
@@ -2782,7 +2782,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1252,
+      "stars": 1262,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2885,7 +2885,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1804,
+      "stars": 1808,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2958,7 +2958,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 492,
+      "stars": 493,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3588,15 +3588,25 @@
       ],
       "stars": 1,
       "release": {
-        "tag": "01.000.002",
+        "tag": "01.000.003",
         "asset": "PPSA99405.zip",
-        "size": 289058601,
-        "sha256": "6da4e6d24f5d51579a5ee78982f1c3b238d589cdbc893f101ebc1c2eae8c3fc8",
-        "content_version": "01.000.002",
+        "size": 289065744,
+        "sha256": "d85c0c6aab2505c2718639c5fc73bca72ebf7c562ddfda7c40517fd8a9e941be",
+        "content_version": "01.000.003",
         "title_name": "FUTBOL13",
-        "published_at": "2026-10-21T14:02:41Z",
-        "notes": "Autocorrect (Word, Edge, Windows) can turn the hyphens in a typed product code into an en dash (–) or an em dash (—). The registry can't take those, so the install stopped. `code.txt` now reads both as a plain hyphen. Also includes 01.000.001: UTF-16 `code.txt`, non-breaking and zero-width spaces trimmed, and a clearer message that names the file."
-      }
+        "published_at": "2026-12-30T11:33:12Z",
+        "notes": "### Changes\n- **Firmware 14.00 to 14.42.** On 14.x FUTBOL13 showed \"This console didn't grant permission to write, so nothing can be installed\" ([#3](https://github.com/7tg/futbol13/issues/3)). Its permission helper and file worker were built with a payload SDK that only knew firmware up to 13.60, so they quit at once. They now use a newer one. I have no 14.x console and haven't tested it there, so please report in #3 whether it works for you.\n\n### Install\n- Copy the PPSA99405 folder from the zip to /data/homebrew/PPSA99405 over the old one. Your saves and your installed copy stay as they are.\n\nSHA-256 of `PPSA99405.zip`: `d85c0c6aab2505c2718639c5fc73bca72ebf7c562ddfda7c40517fd8a9e941be`"
+      },
+      "pins": [
+        {
+          "tag": "01.000.002",
+          "asset": "PPSA99405.zip",
+          "size": 289058601,
+          "sha256": "6da4e6d24f5d51579a5ee78982f1c3b238d589cdbc893f101ebc1c2eae8c3fc8",
+          "content_version": "01.000.002",
+          "title_name": "FUTBOL13"
+        }
+      ]
     },
     {
       "id": "geometry-wars-2",
@@ -4067,18 +4077,26 @@
         "java",
         "sandbox"
       ],
-      "stars": 72,
+      "stars": 75,
       "release": {
-        "tag": "01.000.339",
+        "tag": "01.000.344",
         "asset": "PPSA99874.zip",
-        "size": 197251894,
-        "sha256": "c932312abc07fbb45e5b9e2369f6459dedcdfda4cacc6ae40a386f1fd3a64ec0",
-        "content_version": "01.000.339",
+        "size": 197283338,
+        "sha256": "21fb97b27c6103d6bfb0bf259b7c08c5a0a694c9a0a0f8bd45288021d5a432b6",
+        "content_version": "01.000.344",
         "title_name": "ProsperoCraft",
-        "published_at": "2026-12-27T16:48:35Z",
-        "notes": "### 12 more Vanilla versions\n\n- You can now play Vanilla Minecraft 1.18 through 1.20.4 on PS5. The 12 newly enabled versions are marked **Experimental**. Vanilla 1.20.1 remains supported.\n- These Java 17 versions are Vanilla only for now. Back up your worlds and use a separate instance when trying an older version.\n\n### Vitrail and Sodium\n\n- On Fabric 26.3, installing Vitrail 0.13.0-beta now offers to switch a newer launcher-managed Sodium installation to the compatible 0.9.2 release.\n- Hold X to approve the change for that instance. Cancel to keep your current Sodium version and leave Vitrail queued.\n\n### Launcher improvements and bug fixes\n\n- Hold-to-confirm buttons now show a progress bar for mod changes, instance deletion, storage cleanup and server shutdown.\n- Fixed startup dependency issues on older versions and a crash when opening Singleplayer on 1.18.\n- Updated Java 17 memory management and enabled Parallel GC.\n\n### Installation\n\nDownload **PPSA99874.zip** and install the complete extracted **PPSA99874** folder. The other attachments are for verification and development."
+        "published_at": "2026-12-30T18:57:35Z",
+        "notes": "### Minecraft 26.4 and 26.4.1\n\n- Create Vanilla instances for both versions.\n- Fabric is also available for both versions and is marked **Experimental**.\n\n### Launcher improvements\n\nA big thank you to Tom (@Shadow1363) for letting us bring his MCVR navigation, controls and icon improvements to ProsperoCraft. The launcher keeps the familiar ProsperoCraft themes.\n\n### Installation\n\nDownload **PPSA99874.zip** and install the full **PPSA99874** folder. The other attachments are for verification and development."
       },
       "pins": [
+        {
+          "tag": "01.000.339",
+          "asset": "PPSA99874.zip",
+          "size": 197251894,
+          "sha256": "c932312abc07fbb45e5b9e2369f6459dedcdfda4cacc6ae40a386f1fd3a64ec0",
+          "content_version": "01.000.339",
+          "title_name": "ProsperoCraft"
+        },
         {
           "tag": "01.000.330",
           "asset": "PPSA99874.zip",
@@ -4109,14 +4127,6 @@
           "size": 128697374,
           "sha256": "e1b48dcb60428229df05b8ad740ffbdf2820e8c439e7d865f2f5540938366c69",
           "content_version": "01.000.308",
-          "title_name": "ProsperoCraft"
-        },
-        {
-          "tag": "01.000.300",
-          "asset": "PPSA99874.zip",
-          "size": 128618598,
-          "sha256": "15c2f1727bd056aad04a877dc756b84c8a77aaa7ecd11734454ec80969149e7b",
-          "content_version": "01.000.300",
           "title_name": "ProsperoCraft"
         }
       ]
@@ -4340,16 +4350,24 @@
       ],
       "stars": 14,
       "release": {
-        "tag": "01.009.000",
+        "tag": "01.011.000",
         "asset": "PPSA99404.zip",
-        "size": 289572119,
-        "sha256": "f4f0c01d87d252c1690b0a22c8a073d69754ed90abf67611800277204329f2b7",
-        "content_version": "01.009.000",
+        "size": 293488923,
+        "sha256": "0f9a5c96ad7c43be94e0f8ada3b92fe285f9f1e69889cb7997d8d8d74fddd78e",
+        "content_version": "01.011.000",
         "title_name": "Sahin",
-        "published_at": "2026-12-28T10:02:21Z",
-        "notes": "### Changes\n- **No more trigger effect on L2 and R2.** They no longer vibrate with the rumble. The DualSense's normal rumble is unchanged.\n- **Controllers for split screen reworked.** The other signed-in users' DualSenses are controllers 2 to 4, now with the code merged into prospero-win ([#713](https://github.com/mpereiraesaa/prospero-win/pull/713), [#714](https://github.com/mpereiraesaa/prospero-win/pull/714)). They are opened only once the game asks for them.\n\n### Requirements\n- A PS5 that runs homebrew, with ShadowMount+ to install apps from /data/homebrew.\n- Your Blur folder in /data/sahin/base-games/Blur, or on a USB drive as a folder named Blur. The retail exe carries the SecuROM copy protection, which doesn't run under Wine: such a copy installs, then closes as soon as it starts, and the page tells you so. Sahin does not remove or get around SecuROM.\n\n### Install\n- Copy the PPSA99404 folder from the zip to /data/homebrew/PPSA99404 over the old one. Your saves and your installed copy stay as they are.\n\nSHA-256 of `PPSA99404.zip`: `f4f0c01d87d252c1690b0a22c8a073d69754ed90abf67611800277204329f2b7`"
+        "published_at": "2026-12-30T11:32:38Z",
+        "notes": "### Changes\n- **Firmware 14.00 to 14.42.** On 14.x Sahin showed \"This console didn't grant permission to write, so nothing can be installed\" ([#5](https://github.com/7tg/sahin/issues/5)). Its permission helper and file worker were built with a payload SDK that only knew firmware up to 13.60, so they quit at once. They now use a newer one. I have no 14.x console and haven't tested it there, so please report in #5 whether it works for you.\n\n### Requirements\n- A PS5 that runs homebrew, with ShadowMount+ to install apps from /data/homebrew, and elfldr on port 9021.\n- Your Blur folder in /data/sahin/base-games/Blur, or on a USB drive as a folder named Blur. The retail exe carries the SecuROM copy protection, which doesn't run under Wine: such a copy installs, then closes as soon as it starts, and the page tells you so. Sahin does not remove or get around SecuROM.\n\n### Install\n- Copy the PPSA99404 folder from the zip to /data/homebrew/PPSA99404 over the old one. Your saves and your installed copy stay as they are.\n\nSHA-256 of `PPSA99404.zip`: `0f9a5c96ad7c43be94e0f8ada3b92fe285f9f1e69889cb7997d8d8d74fddd78e`"
       },
       "pins": [
+        {
+          "tag": "01.009.000",
+          "asset": "PPSA99404.zip",
+          "size": 289572119,
+          "sha256": "f4f0c01d87d252c1690b0a22c8a073d69754ed90abf67611800277204329f2b7",
+          "content_version": "01.009.000",
+          "title_name": "Sahin"
+        },
         {
           "tag": "01.008.000",
           "asset": "PPSA99404.zip",
@@ -5299,7 +5317,7 @@
         "navidrome",
         "subsonic"
       ],
-      "stars": 3,
+      "stars": 4,
       "release": {
         "tag": "v0.1.0",
         "asset": "SymphonyStation5-v0.1.0.zip",
@@ -5330,7 +5348,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 17,
+      "stars": 18,
       "release": {
         "tag": "01.000.221",
         "asset": "SmartTube-PPSA98260.zip",
@@ -5481,7 +5499,7 @@
         "geforce-now",
         "cloud-gaming"
       ],
-      "stars": 32,
+      "stars": 33,
       "release": {
         "tag": "0.4.9",
         "asset": "OpenNOW-PS5-0.4.9.zip",
@@ -5553,7 +5571,7 @@
         "streaming",
         "pc"
       ],
-      "stars": 12,
+      "stars": 13,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99350.zip",
@@ -5593,7 +5611,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 59,
+      "stars": 60,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -5746,7 +5764,7 @@
         "home-screen",
         "emulators"
       ],
-      "stars": 32,
+      "stars": 33,
       "release": {
         "tag": "00.001.006",
         "asset": "PPSA99930.zip",
@@ -6284,7 +6302,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 538,
+      "stars": 539,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
@@ -6315,7 +6333,7 @@
         "stable-diffusion",
         "images"
       ],
-      "stars": 25,
+      "stars": 26,
       "release": {
         "tag": "v1.12.1",
         "asset": "PPSA99576.zip",
@@ -6417,7 +6435,7 @@
         "saves",
         "sync"
       ],
-      "stars": 158,
+      "stars": 159,
       "release": {
         "tag": "v1.5.1",
         "asset": "PPSA76677.zip",
