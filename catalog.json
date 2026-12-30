@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 39,
+      "stars": 41,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -419,7 +419,7 @@
         "emby",
         "video"
       ],
-      "stars": 72,
+      "stars": 73,
       "release": {
         "tag": "v0.9.1",
         "asset": "Jelly5-00.009.001.zip",
@@ -1217,7 +1217,7 @@
         "psp",
         "ppsspp"
       ],
-      "stars": 58,
+      "stars": 59,
       "release": {
         "tag": "v1.000.100",
         "asset": "PPSA99131.zip",
@@ -1934,7 +1934,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 958,
+      "stars": 959,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -2069,7 +2069,7 @@
         "xbox",
         "xemu"
       ],
-      "stars": 227,
+      "stars": 228,
       "release": {
         "tag": "v3.6",
         "asset": "PPSA97358.zip",
@@ -2224,7 +2224,7 @@
         "capture",
         "usb"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
         "tag": "v1.0.0",
         "asset": "PPSA17035.zip",
@@ -2635,7 +2635,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 440,
+      "stars": 441,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2678,18 +2678,26 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 263,
+      "stars": 262,
       "release": {
-        "tag": "v2.7.3",
+        "tag": "v2.7.4",
         "asset": "PPSA11018.zip",
-        "size": 321537729,
-        "sha256": "17bc22ce4246418b8bb086a97f713095f67c95f9ffade22d1ecbb3b04f55cae2",
-        "content_version": "02.007.003",
+        "size": 321538733,
+        "sha256": "18425c6c8f5b23178cb3a46812d5c37784746f979b0b7dc046a0d9999d401f0c",
+        "content_version": "02.007.004",
         "title_name": "PC5",
-        "published_at": "2026-12-29T10:44:21Z",
-        "notes": "PC5 2.7.3 adds **parental control**, **Steam game updates**, **ultrawide monitors**, **the owner's replies in My reports** and **faster Epic downloads**, and runs with full rights on **firmware 14.10, 14.23, 14.40 and 14.42**.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\n### New\n\n- **Firmware 14.10, 14.23, 14.40 and 14.42** (#1083, #1129, thanks to @Kavsta): PC5 opens its folder and USB drives there.\n- **Parental control** (#1066): a 4-digit PIN locks the games you choose (**Settings › Parental control**).\n- **Steam update** (#1085): **△ › Manage › Steam update** updates a game PC5 downloaded from Steam.\n- **My reports** (**Settings › Network › My reports**): read the owner's reply on the console, send the game's log from there, and try the settings a reply suggests with one button.\n- **Faster Epic downloads** (#1089): several parts of a game download at once, and a part that fails is tried again on Epic's other servers.\n- **Ultrawide monitors** (#1103, thanks to @mataide): 3440x1440 and 2560x1080 in **△ › Graphics › Resolution**. An ultrawide HDMI signal needs the optional payload `uw-patcher_v3.5.elf` (below), on firmware 13.xx only. See [Ultrawide](https://github.com/bornaradusin/PC5/wiki/Playing-games#ultrawide-3440x1440-2560x1080).\n- **Legacy NVIDIA PhysX** and **Visual C++ 2005 MFC** (#1094): downloaded once for a game that needs them.\n- **Unlinking your GitHub account** asks first.\n\n### Fixed\n\n- **Home**: the second line of a game's description was hidden behind Play Game (#1128, thanks to @SuitedTom).\n- **Attack on Titan 3** (#887): movies and story scenes were black.\n- **Sam & Max Seasons 2 and 3** from GOG (#994) opened Season 1's episodes, or none.\n- **Movies above 1080p** (#1024) stood still with Resolution at 1440p or 2160p.\n- **Path of Exile 2** (#1088) ran out of memory with Read data files on.\n- **Games on extended storage** (#1073) refused their launcher's hand-off (Ender Lilies).\n- **Recompiled Xbox 360 games** (#1079, Top Spin 4) could freeze the console at start.\n- **Godot games that crash in OpenGL** (#1037): PC5 switches them to Direct3D 12 by itself.\n- **Games that make direct system calls** (#1038): when the console closes one, PC5 says why and what to load.\n- **Epic downloads** (#1089) failed the SHA-1 check on files over 256 MB.\n- **Steam library** (#1089) left out free games not played yet.\n- **A failed Epic, Steam or GOG download** is kept in PC5's log, so it can be reported.\n- **PC5 opened without its rights** said the INSTALL folder isn't there."
+        "published_at": "2026-12-29T21:30:19Z",
+        "notes": "PC5 2.7.4 fixes **Steam sign-in** on firmware 14.10.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\n### Fixed\n\n- **Steam sign-in** (#1133) stopped at \"Steam's sign-in couldn't start.\" when PC5 couldn't save a file in its folder, and the log didn't say why.\n- **Logs**: the web page's **Logs** has the log of PC5 running now, so a problem can be sent without closing PC5 first.\n\n<!-- pc5-update-from: 2.7.3 -->"
       },
       "pins": [
+        {
+          "tag": "v2.7.3",
+          "asset": "PPSA11018.zip",
+          "size": 321537729,
+          "sha256": "17bc22ce4246418b8bb086a97f713095f67c95f9ffade22d1ecbb3b04f55cae2",
+          "content_version": "02.007.003",
+          "title_name": "PC5"
+        },
         {
           "tag": "v2.7.2",
           "asset": "PPSA11018.zip",
@@ -2720,14 +2728,6 @@
           "size": 328354917,
           "sha256": "7a75d2a93f8e3f5c426652776c1f97f672b094918777609e8b36c759d269a2cf",
           "content_version": "02.006.001",
-          "title_name": "PC5"
-        },
-        {
-          "tag": "v2.6.2",
-          "asset": "PPSA11018.zip",
-          "size": 328359701,
-          "sha256": "0e0d20b8c20e3aa56229698fc18be076a13287dc0d29c19257a3ca0ef91b1a5d",
-          "content_version": "02.006.002",
           "title_name": "PC5"
         }
       ]
@@ -2782,7 +2782,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1247,
+      "stars": 1252,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2885,7 +2885,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1800,
+      "stars": 1804,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -3474,7 +3474,7 @@
         "battle-net",
         "world-of-warcraft"
       ],
-      "stars": 24,
+      "stars": 25,
       "release": {
         "tag": "01.000.024",
         "asset": "PPSA99030.zip",
@@ -3679,7 +3679,7 @@
         "xbox",
         "fps"
       ],
-      "stars": 106,
+      "stars": 108,
       "release": {
         "tag": "build-144",
         "asset": "halo-ps5-release.zip",
@@ -5217,7 +5217,7 @@
         "music",
         "spotify"
       ],
-      "stars": 32,
+      "stars": 33,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99061.zip",
@@ -5593,7 +5593,7 @@
         "icons",
         "steamgriddb"
       ],
-      "stars": 58,
+      "stars": 59,
       "release": {
         "tag": "v1.4.0",
         "asset": "PS5_ArtSwap-v1.4.0.zip",
@@ -5623,7 +5623,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 73,
+      "stars": 74,
       "release": {
         "tag": "v1.9.2",
         "asset": "PPSA92878.zip",
@@ -5973,7 +5973,7 @@
         "library",
         "box-art"
       ],
-      "stars": 61,
+      "stars": 62,
       "release": {
         "tag": "01.401.000",
         "asset": "PPSA99062.zip",
