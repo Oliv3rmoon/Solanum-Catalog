@@ -27,7 +27,7 @@
         "sha256": "b965d966c48eaacf3d57c06b65ebb5f56fb23d05eddfcb4662ca72f05a04e1ed",
         "size": 115554
       },
-      "stars": 41,
+      "stars": 42,
       "release": {
         "tag": "v1.010.007",
         "asset": "Nightshade-v1.010.007.zip",
@@ -1009,18 +1009,26 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 35,
+      "stars": 37,
       "release": {
-        "tag": "v1.0.31",
-        "asset": "Crux2-v1.0.31.zip",
-        "size": 49636935,
-        "sha256": "99b288861f294955aa6d0f903c155d9ff8ef6140af749278de1d2933743c36ed",
-        "content_version": "01.031.000",
+        "tag": "v1.0.32",
+        "asset": "Crux2-v1.0.32.zip",
+        "size": 49689927,
+        "sha256": "9598be51cf53391cf88f1f921f2d4bf47b245b7469af289fd86a695a75d0367b",
+        "content_version": "01.032.000",
         "title_name": "Crux2",
-        "published_at": "2026-12-29T15:34:39Z",
-        "notes": "# Crux2 v1.0.31\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nScrambled textures in games that send textures while they draw are fixed, some games need less of the processor and the graphics chip, and PS3 controllers can connect through a USB Bluetooth adapter.\n\n## Added\n- **PS3 controllers by Bluetooth** (DualShock 3 and SIXAXIS), through a USB Bluetooth adapter. Experimental and off by default: Settings > Controls > PS3 Controllers via Bluetooth, then Pair a PS3 Controller with the controller on its USB cable. Pressure-sensitive buttons, rumble and the player's light are supported, and the PS button opens the quick menu (Settings on the main screens), as Options does on a DualSense.\n  - Adapters with a CSR8510 chip should work as they are. Those with a Realtek RTL8761B or RTL8761C need their firmware, which Crux2 downloads once. Intel and MediaTek adapters are not supported.\n  - A paired controller no longer connects to its PlayStation 3 until it is plugged into that again with the cable.\n  - The console's own Bluetooth is not used.\n\n## Changed\n- **Bilinear (Sharp)** shows the same picture without first making an enlarged copy of it. At 6x on a 4K screen the copy was 6144x6144 pixels, made anew every frame. It is still made when sharpening, downsampling, SMAA, a TV shader, a look or frame generation is on.\n- Less work for the graphics chip in games that clear their depth buffer in two halves with one draw: four full-screen copies a frame are gone in SLUS-21672, and they grew with Upscaling.\n- Less processor time for sound in every game, and for graphics in games that clear memory with draws wider than the buffer (SLUS-21672).\n- Texture upscaling (RTE): Real-ESRGAN gets ready when the game starts, so its first texture no longer holds up a frame.\n- Nothing else moved: PCSX2 (`a06903e`), the graphics driver, the optimisation profile and save states are those of v1.0.30.\n\n## Fixed\n- A game that is closed while it shakes the controller no longer leaves it shaking.\n- USB controllers (PS3, Xbox 360 and generic ones, guitars and drums) were never looked for on a console: Crux2 gave up on them as it started. Pairing a PS3 controller needs this too.\n- Broken menus and graphics (scrambled textures, coloured blocks, missing parts), with the software renderer too, in games that send textures to the graphics chip while they draw (SLUS-21672, issue 33). Graphics DMA Batching ran the drawing ahead of the textures; it now stands aside in such games.\n\n## Tested\nTested on a PS5:"
+        "published_at": "2026-12-31T12:24:11Z",
+        "notes": "# Crux2 v1.0.32\n\n> [!IMPORTANT]\n> No games, BIOS files, firmware, dongles or keys are included, and none ever will be. Use only legally obtained backups of games you own, and a BIOS and dongle dumped from your own PlayStation 2 or arcade board.\n\nGames no longer wait when an effect appears for the first time, optimised shaders always take over from the quickly built ones, and the CRKD Les Paul (Xbox edition) works.\n\n## Added\n- **Ubershaders**, on by default (Settings > System > PlayStation 5; restart Crux2 after changing it). A new effect is drawn at once with one general shader while its own is compiled in the background, so the game doesn't stop for it. The general shader needs more of the graphics chip, but only until the effect's own is ready.\n  - The first start after this update prepares the general shader in the background, about 14 seconds on a PS5. Wait that long in the menus before you start a game: until then a new effect can still make it stop. Later starts have it at once.\n  - The graphics driver also compiles its saved shaders once more after this update, as they are needed.\n- **A 60 fps patch for SCES-53247** (CRC CBBC2E7F), the first game fix of Crux2's own: the right game speed, 480p progressive, no interlacing, no blur. Off by default: turn it on under Patches and cheats on the game's page, then start the game afresh. Crux2 downloads it by itself.\n- The CRKD Les Paul's phone setting (0351:5500) is read as a guitar: frets, strum, Start, the Xbox button (quick menu) and the whammy bar.\n- The boot log says how many effects were drawn at once and compiled behind, how many optimised shaders are in use, and how the reading of a USB controller goes.\n\n## Changed\n- The shaders a game is known to need are prepared in the background when it starts. Until now that took up to 3 ms of each frame until they were done.\n- USB guitars and controllers are asked to start, as a PC asks them, and once more after ten seconds without input. Xbox 360 type ones also get their player light.\n- A game's saved list of shaders no longer holds the same one several times.\n- Nothing else moved: PCSX2 (`a06903e`), the graphics driver, RTE, the optimisation profile and save states are those of v1.0.31.\n\n## Fixed\n- Fast Shader Compilation could keep the quickly built, slower shaders in use after the optimised ones were ready, which cost time on the graphics chip. This helps with Ubershaders off too.\n- The CRKD Les Paul, Xbox edition, on its PC setting (0351:1000, issue 42): Crux2 says to press the guitar's Xbox button once, since it sends nothing before that; that press opens no quick menu; and yellow and blue are no longer swapped.\n\n## Tested\nTested on a PS5, with a test build of the same code:"
       },
       "pins": [
+        {
+          "tag": "v1.0.31",
+          "asset": "Crux2-v1.0.31.zip",
+          "size": 49636935,
+          "sha256": "99b288861f294955aa6d0f903c155d9ff8ef6140af749278de1d2933743c36ed",
+          "content_version": "01.031.000",
+          "title_name": "Crux2"
+        },
         {
           "tag": "v1.0.30",
           "asset": "Crux2-v1.0.30.zip",
@@ -1051,14 +1059,6 @@
           "size": 49289959,
           "sha256": "33abb073435a345446156821fb75320b699ef2f083316935c6fb1c998a2d9150",
           "content_version": "01.027.000",
-          "title_name": "Crux2"
-        },
-        {
-          "tag": "v1.0.26",
-          "asset": "Crux2-v1.0.26.zip",
-          "size": 39988206,
-          "sha256": "c7257da4a0743487ade019a51e1d25fcc2950db06e9425689d891f38ef048c5d",
-          "content_version": "01.026.000",
           "title_name": "Crux2"
         }
       ]
@@ -1154,7 +1154,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 282,
+      "stars": 283,
       "release": {
         "tag": "v5.5",
         "asset": "Porpoise-5.5.zip",
@@ -1440,7 +1440,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 443,
+      "stars": 444,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1500,7 +1500,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 595,
+      "stars": 596,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -1944,7 +1944,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 962,
+      "stars": 966,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -2007,7 +2007,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 46,
+      "stars": 48,
       "release": {
         "tag": "build34",
         "asset": "PSSwanStation-PS5-PPSA99248-build34.zip",
@@ -2205,7 +2205,7 @@
         "screenshots",
         "capture"
       ],
-      "stars": 39,
+      "stars": 40,
       "release": {
         "tag": "1.0",
         "asset": "PPSA99773.zip",
@@ -2645,7 +2645,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 440,
+      "stars": 439,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2688,7 +2688,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 267,
+      "stars": 268,
       "release": {
         "tag": "v2.7.5",
         "asset": "PPSA11018.zip",
@@ -2792,7 +2792,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1264,
+      "stars": 1268,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2865,7 +2865,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 272,
+      "stars": 271,
       "release": {
         "tag": "v0.3.0",
         "asset": "prospero-win-v0.3.0.zip",
@@ -2895,7 +2895,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1809,
+      "stars": 1812,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2968,7 +2968,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 494,
+      "stars": 495,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3729,7 +3729,7 @@
         "xbox",
         "fps"
       ],
-      "stars": 108,
+      "stars": 109,
       "release": {
         "tag": "build-144",
         "asset": "halo-ps5-release.zip",
@@ -4137,18 +4137,26 @@
         "java",
         "sandbox"
       ],
-      "stars": 75,
+      "stars": 76,
       "release": {
-        "tag": "01.000.344",
+        "tag": "01.000.348",
         "asset": "PPSA99874.zip",
-        "size": 197283338,
-        "sha256": "21fb97b27c6103d6bfb0bf259b7c08c5a0a694c9a0a0f8bd45288021d5a432b6",
-        "content_version": "01.000.344",
+        "size": 197287187,
+        "sha256": "05683caef696ddbeb98ac6cac57bec262a9a78113a6bfd552077c787b0cc2cef",
+        "content_version": "01.000.348",
         "title_name": "ProsperoCraft",
-        "published_at": "2026-12-30T18:57:35Z",
-        "notes": "### Minecraft 26.4 and 26.4.1\n\n- Create Vanilla instances for both versions.\n- Fabric is also available for both versions and is marked **Experimental**.\n\n### Launcher improvements\n\nA big thank you to Tom (@Shadow1363) for letting us bring his MCVR navigation, controls and icon improvements to ProsperoCraft. The launcher keeps the familiar ProsperoCraft themes.\n\n### Installation\n\nDownload **PPSA99874.zip** and install the full **PPSA99874** folder. The other attachments are for verification and development."
+        "published_at": "2026-12-31T09:36:29Z",
+        "notes": "### DualSense support in Controlify 4\n\nFixed a startup error that left Controlify unable to detect the DualSense on Fabric 26.3. Tested on PS5 with Controlify 4.1.0. You can keep your existing instance and controller settings.\n\n### Minecraft 1.21.x\n\n- Changed audio startup to address crashes when launching Fabric 1.21.1 and 1.21.11 on firmware 14.42.\n- Adjusted terrain generation to use up to six background workers on those two Fabric versions. Your render distance stays unchanged.\n- Updated text rendering on 1.21 and 1.21.1 to reduce flickering in menus.\n\n### Installation\n\nDownload **PPSA99874.zip** and install the full **PPSA99874** folder. The other attachments are for verification and development."
       },
       "pins": [
+        {
+          "tag": "01.000.344",
+          "asset": "PPSA99874.zip",
+          "size": 197283338,
+          "sha256": "21fb97b27c6103d6bfb0bf259b7c08c5a0a694c9a0a0f8bd45288021d5a432b6",
+          "content_version": "01.000.344",
+          "title_name": "ProsperoCraft"
+        },
         {
           "tag": "01.000.339",
           "asset": "PPSA99874.zip",
@@ -4179,14 +4187,6 @@
           "size": 128718660,
           "sha256": "1668a93840396185790f339970733cc15eed889023c3f60f820ef596879e178f",
           "content_version": "01.000.313",
-          "title_name": "ProsperoCraft"
-        },
-        {
-          "tag": "01.000.308",
-          "asset": "PPSA99874.zip",
-          "size": 128697374,
-          "sha256": "e1b48dcb60428229df05b8ad740ffbdf2820e8c439e7d865f2f5540938366c69",
-          "content_version": "01.000.308",
           "title_name": "ProsperoCraft"
         }
       ]
@@ -4408,18 +4408,26 @@
         "blur",
         "racing"
       ],
-      "stars": 14,
+      "stars": 15,
       "release": {
-        "tag": "01.011.000",
+        "tag": "01.012.000",
         "asset": "PPSA99404.zip",
-        "size": 293488923,
-        "sha256": "0f9a5c96ad7c43be94e0f8ada3b92fe285f9f1e69889cb7997d8d8d74fddd78e",
-        "content_version": "01.011.000",
+        "size": 293490172,
+        "sha256": "26a70cf9185c78a6be5a00362a1240ba051f4c59c8dde99a687c8cb29f344ecb",
+        "content_version": "01.012.000",
         "title_name": "Sahin",
-        "published_at": "2026-12-30T11:32:38Z",
-        "notes": "### Changes\n- **Firmware 14.00 to 14.42.** On 14.x Sahin showed \"This console didn't grant permission to write, so nothing can be installed\" ([#5](https://github.com/7tg/sahin/issues/5)). Its permission helper and file worker were built with a payload SDK that only knew firmware up to 13.60, so they quit at once. They now use a newer one. I have no 14.x console and haven't tested it there, so please report in #5 whether it works for you.\n\n### Requirements\n- A PS5 that runs homebrew, with ShadowMount+ to install apps from /data/homebrew, and elfldr on port 9021.\n- Your Blur folder in /data/sahin/base-games/Blur, or on a USB drive as a folder named Blur. The retail exe carries the SecuROM copy protection, which doesn't run under Wine: such a copy installs, then closes as soon as it starts, and the page tells you so. Sahin does not remove or get around SecuROM.\n\n### Install\n- Copy the PPSA99404 folder from the zip to /data/homebrew/PPSA99404 over the old one. Your saves and your installed copy stay as they are.\n\nSHA-256 of `PPSA99404.zip`: `0f9a5c96ad7c43be94e0f8ada3b92fe285f9f1e69889cb7997d8d8d74fddd78e`"
+        "published_at": "2026-12-31T17:59:46Z",
+        "notes": "### Changes\n- **A random crash is fixed.** Blur could close to the home screen with no error, in the middle of a race for example. When the game asked for the sine or cosine of a very large angle, Wine's math code could write past its own memory. That only happens in the low-precision mode Direct3D 9 games run in. The log of a crashed online race led to it, and the same crash was reproduced and fixed on a PC. The fix hasn't had a long play test on a console yet.\n- This may be the crash in [#2](https://github.com/7tg/sahin/issues/2). If Blur still closes on you with this version, please attach your `/data/prospero-win/logs/` folder there.\n\n### Requirements\n- A PS5 that runs homebrew, with ShadowMount+ to install apps from /data/homebrew, and elfldr on port 9021.\n- Your Blur folder in /data/sahin/base-games/Blur, or on a USB drive as a folder named Blur. The retail exe carries the SecuROM copy protection, which doesn't run under Wine: such a copy installs, then closes as soon as it starts, and the page tells you so. Sahin does not remove or get around SecuROM.\n\n### Install\n- Copy the PPSA99404 folder from the zip to /data/homebrew/PPSA99404 over the old one. Your saves and your installed copy stay as they are.\n\nSHA-256 of `PPSA99404.zip`: `26a70cf9185c78a6be5a00362a1240ba051f4c59c8dde99a687c8cb29f344ecb`"
       },
       "pins": [
+        {
+          "tag": "01.011.000",
+          "asset": "PPSA99404.zip",
+          "size": 293488923,
+          "sha256": "0f9a5c96ad7c43be94e0f8ada3b92fe285f9f1e69889cb7997d8d8d74fddd78e",
+          "content_version": "01.011.000",
+          "title_name": "Sahin"
+        },
         {
           "tag": "01.009.000",
           "asset": "PPSA99404.zip",
@@ -4458,7 +4466,7 @@
         "zelda",
         "libultraship"
       ],
-      "stars": 39,
+      "stars": 40,
       "release": {
         "tag": "v1.2.2",
         "asset": "PPSA99620.zip",
@@ -4916,7 +4924,7 @@
         "wii-u",
         "zelda"
       ],
-      "stars": 17,
+      "stars": 18,
       "release": {
         "tag": "ps5-v0.1.4",
         "asset": "PPSA99641.zip",
@@ -5356,7 +5364,7 @@
         "addons",
         "torrent"
       ],
-      "stars": 15,
+      "stars": 16,
       "release": {
         "tag": "0.6.00",
         "asset": "PPSA74126.zip",
@@ -5428,7 +5436,7 @@
         "video",
         "sponsorblock"
       ],
-      "stars": 18,
+      "stars": 19,
       "release": {
         "tag": "01.000.221",
         "asset": "SmartTube-PPSA98260.zip",
@@ -5721,7 +5729,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 74,
+      "stars": 76,
       "release": {
         "tag": "v1.9.2",
         "asset": "PPSA92878.zip",
@@ -6382,7 +6390,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 539,
+      "stars": 540,
       "release": {
         "tag": "v0.8.4",
         "asset": "ps5lm-plus-v0.8.4.zip",
