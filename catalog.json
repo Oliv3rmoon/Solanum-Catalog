@@ -1662,14 +1662,24 @@
       ],
       "stars": 13,
       "release": {
-        "tag": "v1.0.1",
+        "tag": "v1.0.2",
         "asset": "PPSA99630.zip",
-        "size": 54967294,
-        "sha256": "0b50f2e63660db79724022e90575910728800feb0699d254a36f3c66af971b5c",
-        "published_at": "2026-10-05T16:03:23Z",
-        "notes": "### Simpler ProsperoStore game setup — helper v1.2.0\n\nAlready installed the app from ProsperoStore? Download **PS5-Install-Helper-v1.2.0.zip** below.\n\n1. Open **Store-Setup-Windows.cmd** or run `sh store-setup.sh` on Linux/macOS.\n2. Choose your game file/prepared folder, then an output location on your computer or USB.\n3. Wait for **READY**, then copy the finished title folder's contents into the existing app folder.\n\nThe download knows which game it is for. Preparation and verification run together;\nthere is no title ID to type, no app ZIP to select, and no console connection during setup.\nEach run uses a new folder and opens it when ready. The manifest and validation report\nstay beside the title folder. Transfer remains separate and can use your preferred method.\n\n[Updated installation guide](https://github.com/mshivam019/morrowind-ps5/blob/main/INSTALL.md)\n\nPython 3.9+ is still required. Native file pickers fall back to text prompts if unavailable.\nThe supported game inputs in INSTALL.md still apply: this helper does not convert raw N64\nROMs or compile Wind Waker HD/Link's Awakening private modules. The output contains game\ndata only; the store-installed app is still required.\n\nAll seven packaged helpers passed 23 host tests each plus their game-specific setup flow\nwith synthetic game fixtures. Existing real app staging folders passed validation.\nLinux's native picker passed a smoke check; native Windows/macOS execution and alternate\nphysical console storage gameplay remain unverified. Game builds and prior assets are unchanged.\n\n---\n\n### Offline folder verification — helper v1.1.0\n\nDownload **PS5-Install-Helper-v1.1.0.zip** below and follow [INSTALL.md](https://github.com/mshivam019/morrowind-ps5/blob/main/INSTALL.md).\nIt supersedes the optional v1.0.0 desktop helper; the PS5 app and older release assets remain unchanged.\n\n- Preparation leaves a SHA-256 manifest **beside** the ready-to-copy title folder.\n- Run **Validate-Files-Windows.cmd**, `sh validate-files.sh`, or `python3 validate-files.py --src /path/to/PPSA99630`.\n- Checks are offline/read-only and report missing/changed files, wrong metadata and invalid layout.\n- `--require-complete` rejects app-only/data-only staging; omit it for a store game's data overlay.\n- Keep the original manifest to check a copy on USB; `--manifest` accepts its separate location.\n- `--report` writes an optional new JSON result. No game contents, keys or saves are bundled.\n\nThese checks establish copy integrity since preparation and expected layout, not game authenticity,\nmodule compatibility, registration or gameplay. All seven published app ZIPs were checked byte for byte;\n18 host tests pass per repository, including real localhost FTP and validator failure cases.",
-        "content_version": "01.000.001"
-      }
+        "size": 52947865,
+        "sha256": "d6dbb8edcc420799801550a87af26c5d42a3a64973bbf31b3c6e2ab149f2fe3a",
+        "content_version": "01.000.002",
+        "title_name": "Morrowind - OpenMW",
+        "published_at": "2026-12-30T21:40:14Z",
+        "notes": "# Morrowind for PS5 v1.0.2\n\nThis fixes the blue picture. Checked on a PS5: the colours are correct.\n\n## What changed\n\n- **Blue tint fixed.** Red and blue were swapped on the way to the screen. ([#1](https://github.com/mshivam019/morrowind-ps5/issues/1))\n- **Console on the controller.** You can assign the in-game console to a controller button in **Options > Controls > Controller**. This part has not been tested on a console yet. ([#2](https://github.com/mshivam019/morrowind-ps5/issues/2))\n\nIf the colours are still wrong, please say so in [#1](https://github.com/mshivam019/morrowind-ps5/issues/1) with a photo of the screen.\n\n## Updating\n\n1. Close the game on the PS5.\n2. Install the new `PPSA99630.zip` over the old app.\n3. Keep your `Data Files` folder and your saves.\n\n## New installation\n\nInstall `PPSA99630.zip` and follow [INSTALL.md](https://github.com/mshivam019/morrowind-ps5/blob/v1.0.2/INSTALL.md). You need your own Morrowind, Tribunal and Bloodmoon game files. None are included."
+      },
+      "pins": [
+        {
+          "tag": "v1.0.1",
+          "asset": "PPSA99630.zip",
+          "size": 54967294,
+          "sha256": "0b50f2e63660db79724022e90575910728800feb0699d254a36f3c66af971b5c",
+          "content_version": "01.000.001"
+        }
+      ]
     },
     {
       "id": "doom3-bfg",
@@ -1997,7 +2007,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 45,
+      "stars": 46,
       "release": {
         "tag": "build34",
         "asset": "PSSwanStation-PS5-PPSA99248-build34.zip",
@@ -2635,7 +2645,7 @@
         "pc-games",
         "steam"
       ],
-      "stars": 441,
+      "stars": 440,
       "release": {
         "tag": "v6.0.0-alpha-6",
         "asset": "PS5_MihawkOS-v6.0.0-alpha-6-PPSA99170.zip",
@@ -2678,18 +2688,26 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 263,
+      "stars": 267,
       "release": {
-        "tag": "v2.7.4",
+        "tag": "v2.7.5",
         "asset": "PPSA11018.zip",
-        "size": 321538733,
-        "sha256": "18425c6c8f5b23178cb3a46812d5c37784746f979b0b7dc046a0d9999d401f0c",
-        "content_version": "02.007.004",
+        "size": 321539650,
+        "sha256": "e7c487f3670353e59670c2bcf0f9a9812e570e25e76fc0d9ebc22f06a1faed55",
+        "content_version": "02.007.005",
         "title_name": "PC5",
-        "published_at": "2026-12-29T21:30:19Z",
-        "notes": "PC5 2.7.4 fixes **Steam sign-in** on firmware 14.10.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\n### Fixed\n\n- **Steam sign-in** (#1133) stopped at \"Steam's sign-in couldn't start.\" when PC5 couldn't save a file in its folder, and the log didn't say why.\n- **Logs**: the web page's **Logs** has the log of PC5 running now, so a problem can be sent without closing PC5 first.\n\n<!-- pc5-update-from: 2.7.3 -->"
+        "published_at": "2026-12-30T22:04:10Z",
+        "notes": "PC5 2.7.5 fixes Steam sign-in on firmware 14.10, plus a couple of other things.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\n### Fixed\n\n- **Steam sign-in** (#1133) got past Steam Guard and then failed with \"The console couldn't keep the sign-in.\" when an older PC5 had left its Steam folder locked.\n- **Logs** stopped after the first line, and \"PC5 running now\" was missing, when the log files were locked the same way.\n- **DualSense rumble** (#1118) kept going at full strength in some SDL3 games, like Thief Remastered, until you closed the game.\n- **Reports from PC5** with a long log left out the start, where a game that quits right away says why. The first errors from the start are included too.\n\n<!-- pc5-update-from: 2.7.4 -->"
       },
       "pins": [
+        {
+          "tag": "v2.7.4",
+          "asset": "PPSA11018.zip",
+          "size": 321538733,
+          "sha256": "18425c6c8f5b23178cb3a46812d5c37784746f979b0b7dc046a0d9999d401f0c",
+          "content_version": "02.007.004",
+          "title_name": "PC5"
+        },
         {
           "tag": "v2.7.3",
           "asset": "PPSA11018.zip",
@@ -2720,14 +2738,6 @@
           "size": 321376965,
           "sha256": "0e1839a5050003e3f196554244de6f2bd7e59b43c5dc17da5e2fa2fa3a06091e",
           "content_version": "02.007.000",
-          "title_name": "PC5"
-        },
-        {
-          "tag": "v2.6.1",
-          "asset": "PPSA11018.zip",
-          "size": 328354917,
-          "sha256": "7a75d2a93f8e3f5c426652776c1f97f672b094918777609e8b36c759d269a2cf",
-          "content_version": "02.006.001",
           "title_name": "PC5"
         }
       ]
@@ -2782,7 +2792,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1262,
+      "stars": 1264,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2885,7 +2895,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1808,
+      "stars": 1809,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2958,7 +2968,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 493,
+      "stars": 494,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3073,15 +3083,25 @@
       ],
       "stars": 21,
       "release": {
-        "tag": "v1.1.0",
+        "tag": "v1.1.2",
         "asset": "PPSA99621.zip",
-        "size": 20780733,
-        "sha256": "1b53678522e2c2f453c186ecb7af863abdf27a8b2515f8af4f1b43c8fcb17722",
-        "content_version": "01.000.000",
+        "size": 19844694,
+        "sha256": "d53450f35c79b72d5605e045db9813d4a006f5f274492b5739544d98a78bbe1f",
+        "content_version": "01.001.002",
         "title_name": "2 Ship 2 Harkinian",
-        "published_at": "2026-10-05T15:56:24Z",
-        "notes": "### Simpler ProsperoStore game setup — helper v1.2.0\n\nAlready installed the app from ProsperoStore? Download **PS5-Install-Helper-v1.2.0.zip** below.\n\n1. Open **Store-Setup-Windows.cmd** or run `sh store-setup.sh` on Linux/macOS.\n2. Choose your game file/prepared folder, then an output location on your computer or USB.\n3. Wait for **READY**, then copy the finished title folder's contents into the existing app folder.\n\nThe download knows which game it is for. Preparation and verification run together;\nthere is no title ID to type, no app ZIP to select, and no console connection during setup.\nEach run uses a new folder and opens it when ready. The manifest and validation report\nstay beside the title folder. Transfer remains separate and can use your preferred method.\n\n[Updated installation guide](https://github.com/mshivam019/tmm64-ps5/blob/main/INSTALL.md)\n\nPython 3.9+ is still required. Native file pickers fall back to text prompts if unavailable.\nThe supported game inputs in INSTALL.md still apply: this helper does not convert raw N64\nROMs or compile Wind Waker HD/Link's Awakening private modules. The output contains game\ndata only; the store-installed app is still required.\n\nAll seven packaged helpers passed 23 host tests each plus their game-specific setup flow\nwith synthetic game fixtures. Existing real app staging folders passed validation.\nLinux's native picker passed a smoke check; native Windows/macOS execution and alternate\nphysical console storage gameplay remain unverified. Game builds and prior assets are unchanged.\n\n---\n\n### Offline folder verification — helper v1.1.0\n\nDownload **PS5-Install-Helper-v1.1.0.zip** below and follow [INSTALL.md](https://github.com/mshivam019/tmm64-ps5/blob/main/INSTALL.md).\nIt supersedes the optional v1.0.0 desktop helper; the PS5 app and older release assets remain unchanged.\n\n- Preparation leaves a SHA-256 manifest **beside** the ready-to-copy title folder.\n- Run **Validate-Files-Windows.cmd**, `sh validate-files.sh`, or `python3 validate-files.py --src /path/to/PPSA99621`.\n- Checks are offline/read-only and report missing/changed files, wrong metadata and invalid layout.\n- `--require-complete` rejects app-only/data-only staging; omit it for a store game's data overlay.\n- Keep the original manifest to check a copy on USB; `--manifest` accepts its separate location.\n- `--report` writes an optional new JSON result. No game contents, keys or saves are bundled.\n\nThese checks establish copy integrity since preparation and expected layout, not game authenticity,\nmodule compatibility, registration or gameplay. All seven published app ZIPs were checked byte for byte;\n18 host tests pass per repository, including real localhost FTP and validator failure cases."
-      }
+        "published_at": "2026-12-31T05:43:09Z",
+        "notes": "# 2 Ship 2 Harkinian (Majora's Mask) for PS5 v1.1.2\n\nFixes settings that were lost or changed when you restarted the game.\n\n## What changed\n\n- **Settings with decimals are now remembered.** Earlier versions dropped everything after the decimal point when the game started, so 0.5 became 0 and 1.5 became 1. This affected settings such as Internal Resolution and the gyro and camera sensitivities.\n- **No more blank picture after a restart.** An Internal Resolution below 100% was loaded as 0%, so only the menu was visible. This version sets it back to 100% if an older one left it at 0%. After that, set the resolution you want again.\n\nSensitivities that an older version already changed stay as they are, so please check them once.\n\n[v1.1.1](https://github.com/mshivam019/tmm64-ps5/releases/tag/v1.1.1) added gyro aiming and fixed the anti-aliasing (MSAA) crash.\n\n**Testing:** the same fix is confirmed on a PS5 in the [Ocarina of Time port](https://github.com/mshivam019/oot64-ps5/releases/tag/v1.2.2), where a 50% Internal Resolution survives a restart. This Majora's Mask version has not been started on a console yet.\n\n## Updating\n\n1. Close the game on the PS5.\n2. Install the new `PPSA99621.zip` over the old app.\n3. Keep your `mm.o2r`, your `mods` folder and your saves.\n\n## New installation\n\nInstall `PPSA99621.zip` and follow [INSTALL.md](https://github.com/mshivam019/tmm64-ps5/blob/v1.1.2/INSTALL.md). You need your own game. None is included."
+      },
+      "pins": [
+        {
+          "tag": "v1.1.0",
+          "asset": "PPSA99621.zip",
+          "size": 20780733,
+          "sha256": "1b53678522e2c2f453c186ecb7af863abdf27a8b2515f8af4f1b43c8fcb17722",
+          "content_version": "01.000.000",
+          "title_name": "2 Ship 2 Harkinian"
+        }
+      ]
     },
     {
       "id": "a2-racer-2",
@@ -3136,15 +3156,25 @@
       ],
       "stars": 2,
       "release": {
-        "tag": "v1.0.0",
+        "tag": "v1.0.1",
         "asset": "PPSA99660.zip",
-        "size": 11411532,
-        "sha256": "de3b3ef792973c89556a56f3cce19e5a24b098fb4c1e33e168a526453433b60d",
-        "content_version": "01.000.004",
+        "size": 11395938,
+        "sha256": "3259c0f095be5cbd58efff087c893d96ef2622e33df462366d88a8e3ed155974",
+        "content_version": "01.000.005",
         "title_name": "Animal Crossing",
-        "published_at": "2026-10-14T10:01:24Z",
-        "notes": "# Animal Crossing for PS5 — v1.0.0\n\nThe downloads were refreshed on October 20 to fix the blue/cyan tint caused by reversed red and blue display channels. This replaces the earlier v1.0.0 app files.\n\n## Downloads\n\n- **PPSA99660.zip**: native PS5 app folder for manual or store installation.\n- **Windows/Linux ZIPs**: the same PS5 app with file-preparation, transfer and validation tools.\n- **PS5-Install-Helper-v1.2.0.zip**: optional game-data setup for an app already installed from ProsperoStore. Older helper versions are retained below; use v1.2.0.\n- **Source archive**: matching port and dependency source, including the display-format patch.\n\n## Updating an existing installation\n\nSave and close Animal Crossing, download the refreshed app, then merge its files into your installed `PPSA99660` folder. Keep your existing `data` folder and saves. You do not need to prepare the ISO or HD textures again. The game-data helper alone does not update the app executable.\n\n[Installation, USB/offline copying, optional Wi-Fi FTP and update recovery](https://github.com/mshivam019/ac-ps5/blob/main/INSTALL.md)\n\n## Features and requirements\n\n- Native 4K rendering with a 60 Hz presentation target; optional 1080p build profile.\n- DualSense controls, PlayStation prompts, normal saves and optional HD textures.\n- A compatible homebrew-capable PS5 and native-title loader.\n- Your own Animal Crossing USA GAFE01 revision 0 ISO/GCM in `data/rom/game.iso`.\n\nM.2, wired LAN and PS5 Upload are optional. Manual copying needs no Python; the optional desktop setup helper requires Python 3.9+. No game image, HD texture pack, keys or saves are included."
-      }
+        "published_at": "2026-12-30T21:53:55Z",
+        "notes": "# Animal Crossing for PS5 — v1.0.1\n\nThis release fixes the black screen that appeared if you left the title screen\nalone for about a minute. The game now returns to the Nintendo logo and starts\nthe next title scene.\n\nThe black screen fix is confirmed on a PS5: the title screen fades out and the\npicture comes back. The other fixes were tested in a Linux build of the same code.\n\n## Fixes\n\n- Fixed the permanent black screen after the title screen fades out.\n- Fixed a possible crash while it rains.\n- Fixed several places where a 64-bit address was cut to 32 bits: the train,\n  villager houses, insects, the town tune editor and sound messages.\n- Includes the October 20 color fix from v1.0.0.\n\n## Updating\n\nSave and close Animal Crossing. Merge the new `PPSA99660` files into your\ninstalled `PPSA99660` folder and keep your `data` folder and saves. You do not\nneed to prepare the ISO or HD textures again.\n\n## Downloads\n\n- `PPSA99660.zip` contains the app folder for manual or store installation.\n- The Windows and Linux ZIPs contain the same PS5 app with installer tools.\n- `PS5-Install-Helper-v1.2.0.zip` is an optional helper that prepares your game\n  files. It has not changed.\n\n## Requirements\n\n- A PS5 that can run homebrew titles.\n- Your own Animal Crossing USA GAFE01 revision 0 ISO/GCM. No game data, HD\n  texture pack or saves are included."
+      },
+      "pins": [
+        {
+          "tag": "v1.0.0",
+          "asset": "PPSA99660.zip",
+          "size": 11411532,
+          "sha256": "de3b3ef792973c89556a56f3cce19e5a24b098fb4c1e33e168a526453433b60d",
+          "content_version": "01.000.004",
+          "title_name": "Animal Crossing"
+        }
+      ]
     },
     {
       "id": "apricotgs",
@@ -3474,7 +3504,7 @@
         "battle-net",
         "world-of-warcraft"
       ],
-      "stars": 25,
+      "stars": 26,
       "release": {
         "tag": "01.000.024",
         "asset": "PPSA99030.zip",
@@ -3526,15 +3556,25 @@
       ],
       "stars": 10,
       "release": {
-        "tag": "v0.1.0",
+        "tag": "v0.2.0",
         "asset": "PPSA99690.zip",
-        "size": 16289990,
-        "sha256": "e39554fca8ce175ad608ba48290eeea053a17e350057e146ad6c7994fad85384",
-        "content_version": "01.000.000",
+        "size": 16333829,
+        "sha256": "5d0103c5b8b40930ed10b28dd219f637ae8739ab65354c392af3d31d3df1a25a",
+        "content_version": "01.001.000",
         "title_name": "Forza Horizon",
-        "published_at": "2026-10-16T07:20:45Z",
-        "notes": "## Desktop setup v1.3.0: native Windows — October 19, 2026\n\nUse **`Forza-PS5-v0.1.0-setup-v1.3.0.zip`** with this v0.1.0 app. This supersedes the older setup packages below. The app ZIP and existing assets are unchanged; this repository remains private.\n\n**Windows x64:** install 64-bit Python 3.11+ and Git for Windows, extract the setup ZIP and run **`Setup-Windows.cmd`**. Select your ISO and output folder. No Linux, WSL2, Visual Studio or manually installed compiler is required. Setup downloads checksum-pinned native Windows tools. It checks for Microsoft's Visual C++ Redistributable x64 and provides its install link if missing.\n\nLinux remains supported through `sh setup.sh`. The same package includes prepared-folder reuse, SHA-256 validation and optional FTP. You can copy the finished folder by any supported method; no M.2, PS5 Upload or wired network requirement. Native macOS ISO compilation is not implemented.\n\n[Installation guide](https://github.com/mshivam019/fh-ps5/blob/bab9b31260f308f4145e70039372105e814cfde4/INSTALL.md). Setup source: `bab9b31260f308f4145e70039372105e814cfde4`. Verify the download using its matching `.sha256` file.\n\n**Validation:** 40 tests passed in the freshly extracted package. Native Windows Python, code generation, LLVM compilation and full-folder packaging passed with real game inputs **under Wine on Linux**. All 86,832 generated guest function bodies match the Linux build. The finished folder passed checks for 2,432 files. Modules retain the released app ABI and pass runtime-import checks.\n\nA physical Windows machine/file-picker test and fresh console gameplay test remain pending. These are desktop installation improvements, not a new game build or performance update. Never share generated modules or disc contents.\n\n---\n\n## Desktop setup update v1.2.0 — October 19, 2026\n\nUse **`Forza-PS5-v0.1.0-setup-v1.2.0-linux.zip`** for the updated desktop workflow with this v0.1.0 app. The original app ZIP and older assets are unchanged. This remains a private release.\n\n- Run `sh setup.sh` to choose your ISO/output location on Linux or Windows WSL2.\n- Reuse an existing prepared game folder with `Prepare-Game-Files-Windows.cmd` or `sh prepare-game-files.sh`; this route needs Python 3.9+ and no compiler.\n- Output is a ready-to-copy title folder with a SHA-256 manifest. Optional `--app` includes the app ZIP for a complete folder.\n- Separate validation and optional FTP commands. Copy manually by any supported method; no M.2, PS5 Upload or wired network requirement.\n- Disc executable hashes, module exports/interface and matching app executable are checked. Preserve saves/settings when copying."
-      }
+        "published_at": "2026-12-30T20:27:57Z",
+        "notes": "# Forza Horizon for PS5 v0.2.0\n\nFixes most of the stutter while driving.\n\n## What changed\n\n- **Smoother driving.** While the world loaded, the game's main threads spent most of each slow frame going to sleep and waking up on one internal lock. They now try for the lock briefly before sleeping. In the last measured drive, one frame in 205 seconds reached 50 ms, at an average of 30.0 FPS. That was one PS5 on firmware 9.00; your results may differ.\n- **Graphics commands are processed on two threads**, each on CPU cores of its own, following the PC project's split command processor.\n- **Slow frames are explained in the log**, with the time each thread spent running, waiting and queuing for locks.\n\nShort hitches while the game starts and loads remain.\n\n## Updating from v0.1.0\n\n1. Close the game.\n2. Replace `eboot.bin` in your installed `PPSA99690` folder with the one from the new `PPSA99690.zip`.\n\n**You don't need to run setup again.** Game files prepared for v0.1.0, your saves and your `forza.toml` keep working. Don't delete the old title folder.\n\n## New installation\n\nInstall `PPSA99690.zip`, then prepare the game files from your own Forza Horizon Xbox 360 disc 1 (USA) with `Forza-PS5-v0.2.0-setup.zip`. See [INSTALL.md](https://github.com/mshivam019/fh-ps5/blob/v0.2.0/INSTALL.md).\n\nThe Windows setup can download its tools again; the pinned ReXGlue build had been taken down ([#3](https://github.com/mshivam019/fh-ps5/issues/3)).\n\nThe setup ZIP was not run on a real disc image for this release. The app accepts the same game module as v0.1.0.\n\n## If something goes wrong\n\nThese settings in `forza.toml` turn off the new behaviour one at a time:\n\n- `ps5_region_spin_us = 0`\n- `ps5_thread_placement = false`\n- `gpu_split_command_processor = false`\n\nPlease attach the newest file from the title's `logs` folder when you report a problem.\n\nGame files, generated game code and saves are not included."
+      },
+      "pins": [
+        {
+          "tag": "v0.1.0",
+          "asset": "PPSA99690.zip",
+          "size": 16289990,
+          "sha256": "e39554fca8ce175ad608ba48290eeea053a17e350057e146ad6c7994fad85384",
+          "content_version": "01.000.000",
+          "title_name": "Forza Horizon"
+        }
+      ]
     },
     {
       "id": "foxhollow",
@@ -3855,17 +3895,27 @@
         "zelda",
         "adventure"
       ],
-      "stars": 19,
+      "stars": 18,
       "release": {
-        "tag": "v0.1.0",
+        "tag": "v0.1.2",
         "asset": "PPSA99670.zip",
-        "size": 12437393,
-        "sha256": "fa46808a12b972909050617dfc99e92bbe77a67265abf0108fc475670f01d53a",
-        "content_version": "01.000.000",
+        "size": 12438066,
+        "sha256": "ee58a8667f56c4da349c89d4d489a8dee9a25b2755303acf3710ddb28c8a999f",
+        "content_version": "01.000.002",
         "title_name": "Link's Awakening",
-        "published_at": "2026-10-14T11:27:11Z",
-        "notes": "### Simpler ProsperoStore game setup — helper v1.2.0\n\nAlready installed the app from ProsperoStore? Download **PS5-Install-Helper-v1.2.0.zip** below.\n\n1. Open **Store-Setup-Windows.cmd** or run `sh store-setup.sh` on Linux/macOS.\n2. Choose your game file/prepared folder, then an output location on your computer or USB.\n3. Wait for **READY**, then copy the finished title folder's contents into the existing app folder.\n\nThe download knows which game it is for. Preparation and verification run together;\nthere is no title ID to type, no app ZIP to select, and no console connection during setup.\nEach run uses a new folder and opens it when ready. The manifest and validation report\nstay beside the title folder. Transfer remains separate and can use your preferred method.\n\n[Updated installation guide](https://github.com/mshivam019/la-ps5/blob/main/INSTALL.md)\n\nPython 3.9+ is still required. Native file pickers fall back to text prompts if unavailable.\nThe supported game inputs in INSTALL.md still apply: this helper does not convert raw N64\nROMs or compile Wind Waker HD/Link's Awakening private modules. The output contains game\ndata only; the store-installed app is still required.\n\nAll seven packaged helpers passed 23 host tests each plus their game-specific setup flow\nwith synthetic game fixtures. Existing real app staging folders passed validation.\nLinux's native picker passed a smoke check; native Windows/macOS execution and alternate\nphysical console storage gameplay remain unverified. Game builds and prior assets are unchanged.\n\n---\n\n### Offline folder verification — helper v1.1.0\n\nDownload **PS5-Install-Helper-v1.1.0.zip** below and follow [INSTALL.md](https://github.com/mshivam019/la-ps5/blob/main/INSTALL.md).\nIt supersedes the optional v1.0.0 desktop helper; the PS5 app and older release assets remain unchanged.\n\n- Preparation leaves a SHA-256 manifest **beside** the ready-to-copy title folder.\n- Run **Validate-Files-Windows.cmd**, `sh validate-files.sh`, or `python3 validate-files.py --src /path/to/PPSA99670`.\n- Checks are offline/read-only and report missing/changed files, wrong metadata and invalid layout.\n- `--require-complete` rejects app-only/data-only staging; omit it for a store game's data overlay.\n- Keep the original manifest to check a copy on USB; `--manifest` accepts its separate location.\n- `--report` writes an optional new JSON result. No game contents, keys or saves are bundled.\n\nThese checks establish copy integrity since preparation and expected layout, not game authenticity,\nmodule compatibility, registration or gameplay. All seven published app ZIPs were checked byte for byte;\n18 host tests pass per repository, including real localhost FTP and validator failure cases."
-      }
+        "published_at": "2026-12-30T21:27:21Z",
+        "notes": "# Link's Awakening for PS5 v0.1.2\n\nYou can now change the language of the game's text. **This has not been tested on a console yet.**\n\n## What changed\n\n- **New setting: Gameplay > Game language.** Choose English, Japanese, French, German, Italian, Spanish, Dutch, Russian, Korean, Simplified Chinese or Traditional Chinese. English is still the default. ([#1](https://github.com/mshivam019/la-ps5/issues/1))\n- The change applies the next time the game starts. The app's own menus stay in English.\n- In Japanese, Korean and Chinese, a few labels may show empty boxes, because the app's replacement for the Switch system font does not have those characters.\n\nIf you try another language, please say in [#1](https://github.com/mshivam019/la-ps5/issues/1) whether it works.\n\n## Updating\n\n1. Close the game on the PS5.\n2. Update the app with `PPSA99670.zip`.\n3. Keep your `extracted` and `user` folders. They hold your game files, saves and settings.\n\n**Coming from v0.1.1?** Your game files still work, so you don't need to convert your game again.\n\n**Coming from v0.1.0?** Your game files still work too, but the crash fix from [v0.1.1](https://github.com/mshivam019/la-ps5/releases/tag/v0.1.1) needs a new `extracted/game.la`. To get it, convert your game once more with `Links-Awakening-PS5-v0.1.2-setup-linux.zip`.\n\n## New installation\n\nInstall `PPSA99670.zip`, then follow [INSTALL.md](https://github.com/mshivam019/la-ps5/blob/v0.1.2/INSTALL.md).\n\n`Links-Awakening-PS5-v0.1.0-dependency-sources.tar.gz` is unchanged and still matches this app. Game files, keys, generated game code and saves are not included."
+      },
+      "pins": [
+        {
+          "tag": "v0.1.0",
+          "asset": "PPSA99670.zip",
+          "size": 12437393,
+          "sha256": "fa46808a12b972909050617dfc99e92bbe77a67265abf0108fc475670f01d53a",
+          "content_version": "01.000.000",
+          "title_name": "Link's Awakening"
+        }
+      ]
     },
     {
       "id": "mario-64",
@@ -3950,15 +4000,25 @@
       ],
       "stars": 7,
       "release": {
-        "tag": "v0.1.0",
+        "tag": "v0.1.1",
         "asset": "PPSA99680.zip",
-        "size": 8953619,
-        "sha256": "e37e3c543d62efa6e2de5146244c6f63129efd5658974134fd0cfea1f04b3bff",
-        "content_version": "01.000.000",
+        "size": 8956325,
+        "sha256": "448c3d262d1afc0f55a26917bb0a8c99f81825c599e0e146b76d4f46d12155bc",
+        "content_version": "01.000.001",
         "title_name": "Naruto: Rise of a Ninja",
-        "published_at": "2026-10-15T09:11:35Z",
-        "notes": "## Desktop setup v1.3.0: native Windows — October 19, 2026\n\nUse **`Naruto-PS5-v0.1.0-setup-v1.3.0.zip`** with this v0.1.0 app. This supersedes the older setup packages below. The app ZIP and existing assets are unchanged; this repository remains private.\n\n**Windows x64:** install 64-bit Python 3.11+ and Git for Windows, extract the setup ZIP and run **`Setup-Windows.cmd`**. Select your ISO and output folder. No Linux, WSL2, Visual Studio or manually installed compiler is required. Setup downloads checksum-pinned native Windows tools. It checks for Microsoft's Visual C++ Redistributable x64 and provides its install link if missing.\n\nLinux remains supported through `sh setup.sh`. The same package includes prepared-folder reuse, SHA-256 validation and optional FTP. You can copy the finished folder by any supported method; no M.2, PS5 Upload or wired network requirement. Native macOS ISO compilation is not implemented.\n\n[Installation guide](https://github.com/mshivam019/naruto-ps5/blob/621030302f6b0fb17fded7793d0751fc680e6c8b/INSTALL.md). Setup source: `621030302f6b0fb17fded7793d0751fc680e6c8b`. Verify the download using its matching `.sha256` file.\n\n**Validation:** 40 tests passed in the freshly extracted package. Native Windows Python, code generation, LLVM compilation and full-folder packaging passed with real game inputs **under Wine on Linux**. All 30,172 generated guest function bodies match the Linux build. The finished folder passed checks for 134 files. Modules retain the released app ABI and pass runtime-import checks. Naruto's external-drive files are now available and its complete-folder check has passed too.\n\nA physical Windows machine/file-picker test and fresh console gameplay test remain pending. These are desktop installation improvements, not a new game build or performance update. Never share generated modules or disc contents.\n\n---\n\n## Desktop setup update v1.2.0 — October 19, 2026\n\nUse **`Naruto-PS5-v0.1.0-setup-v1.2.0-linux.zip`** for the updated desktop workflow with this v0.1.0 app. The original app ZIP and older assets are unchanged. This remains a private release.\n\n- Run `sh setup.sh` to choose your ISO/output location on Linux or Windows WSL2.\n- Reuse an existing prepared game folder with `Prepare-Game-Files-Windows.cmd` or `sh prepare-game-files.sh`; this route needs Python 3.9+ and no compiler.\n- Output is a ready-to-copy title folder with a SHA-256 manifest. Optional `--app` includes the app ZIP for a complete folder.\n- Separate validation and optional FTP commands. Copy manually by any supported method; no M.2, PS5 Upload or wired network requirement.\n- Disc executable hashes, module exports/interface and matching app executable are checked. Preserve saves/settings when copying."
-      }
+        "published_at": "2026-12-30T22:02:01Z",
+        "notes": "# Naruto: Rise of a Ninja for PS5 v0.1.1\n\nBusy places run much closer to 30 FPS.\n\n## What changed\n\n- **Faster village and open world.** In the busiest village views, the frame rate went from about 23 FPS to about 28 FPS, and the hitches over 50 ms there are gone. Lighter views hold 30 FPS most of the time. Measured on one PS5; short dips can still happen. ([#4](https://github.com/mshivam019/naruto-ps5/issues/4))\n- **Language setting.** Set `user_language` in `narutorise.toml`: 1 English, 3 German, 4 French, 5 Spanish, 6 Italian. The language must be on your disc. This setting has not been tested in the game. ([#2](https://github.com/mshivam019/naruto-ps5/issues/2))\n\n## Updating from v0.1.0\n\n1. Close the game on the PS5.\n2. Install the new `PPSA99680.zip` over the old app.\n3. Keep your `game` and `user` folders. Prepared game files and saves still work.\n\n## New installation\n\nGet `PPSA99680.zip` and `Naruto-PS5-v0.1.1-setup.zip`, then follow [INSTALL.md](https://github.com/mshivam019/naruto-ps5/blob/v0.1.1/INSTALL.md).\n\nThe dependency source archive is the one from v0.1.0; those libraries have not changed. The engine changes are in this version's source, in `ps5/patches/rexglue-ps5.patch`. No game files or generated game code are included."
+      },
+      "pins": [
+        {
+          "tag": "v0.1.0",
+          "asset": "PPSA99680.zip",
+          "size": 8953619,
+          "sha256": "e37e3c543d62efa6e2de5146244c6f63129efd5658974134fd0cfea1f04b3bff",
+          "content_version": "01.000.000",
+          "title_name": "Naruto: Rise of a Ninja"
+        }
+      ]
     },
     {
       "id": "nfs-black-box",
@@ -4400,15 +4460,25 @@
       ],
       "stars": 39,
       "release": {
-        "tag": "v1.2.0",
+        "tag": "v1.2.2",
         "asset": "PPSA99620.zip",
-        "size": 26520796,
-        "sha256": "ec67bdd356f57fbf8766771ef410243feb41072a07f04822a67f2b2aa603e119",
-        "content_version": "01.000.000",
+        "size": 25542410,
+        "sha256": "b257ee96b993afd6b9e536468489675e231d8c29999490f494153d00d2ca7817",
+        "content_version": "01.002.002",
         "title_name": "Ship of Harkinian",
-        "published_at": "2026-10-05T15:56:21Z",
-        "notes": "### Simpler ProsperoStore game setup — helper v1.2.0\n\nAlready installed the app from ProsperoStore? Download **PS5-Install-Helper-v1.2.0.zip** below.\n\n1. Open **Store-Setup-Windows.cmd** or run `sh store-setup.sh` on Linux/macOS.\n2. Choose your game file/prepared folder, then an output location on your computer or USB.\n3. Wait for **READY**, then copy the finished title folder's contents into the existing app folder.\n\nThe download knows which game it is for. Preparation and verification run together;\nthere is no title ID to type, no app ZIP to select, and no console connection during setup.\nEach run uses a new folder and opens it when ready. The manifest and validation report\nstay beside the title folder. Transfer remains separate and can use your preferred method.\n\n[Updated installation guide](https://github.com/mshivam019/oot64-ps5/blob/main/INSTALL.md)\n\nPython 3.9+ is still required. Native file pickers fall back to text prompts if unavailable.\nThe supported game inputs in INSTALL.md still apply: this helper does not convert raw N64\nROMs or compile Wind Waker HD/Link's Awakening private modules. The output contains game\ndata only; the store-installed app is still required.\n\nAll seven packaged helpers passed 23 host tests each plus their game-specific setup flow\nwith synthetic game fixtures. Existing real app staging folders passed validation.\nLinux's native picker passed a smoke check; native Windows/macOS execution and alternate\nphysical console storage gameplay remain unverified. Game builds and prior assets are unchanged.\n\n---\n\n### Offline folder verification — helper v1.1.0\n\nDownload **PS5-Install-Helper-v1.1.0.zip** below and follow [INSTALL.md](https://github.com/mshivam019/oot64-ps5/blob/main/INSTALL.md).\nIt supersedes the optional v1.0.0 desktop helper; the PS5 app and older release assets remain unchanged.\n\n- Preparation leaves a SHA-256 manifest **beside** the ready-to-copy title folder.\n- Run **Validate-Files-Windows.cmd**, `sh validate-files.sh`, or `python3 validate-files.py --src /path/to/PPSA99620`.\n- Checks are offline/read-only and report missing/changed files, wrong metadata and invalid layout.\n- `--require-complete` rejects app-only/data-only staging; omit it for a store game's data overlay.\n- Keep the original manifest to check a copy on USB; `--manifest` accepts its separate location.\n- `--report` writes an optional new JSON result. No game contents, keys or saves are bundled.\n\nThese checks establish copy integrity since preparation and expected layout, not game authenticity,\nmodule compatibility, registration or gameplay. All seven published app ZIPs were checked byte for byte;\n18 host tests pass per repository, including real localhost FTP and validator failure cases."
-      }
+        "published_at": "2026-12-31T05:42:57Z",
+        "notes": "# Ship of Harkinian (Ocarina of Time) for PS5 v1.2.2\n\nFixes settings that were lost or changed when you restarted the game, and removes heavy logging. Coming from v1.2.0 or older, you also get the v1.2.1 fixes.\n\n## What changed\n\n- **Settings with decimals are now remembered.** Earlier versions dropped everything after the decimal point when the game started, so 0.5 became 0 and 1.5 became 1.\n- **No more blank picture after a restart.** An Internal Resolution below 100% was loaded as 0%, so only the menu was visible. This version sets it back to 100% if an older one left it at 0%. After that, set the resolution you want again.\n- **Far less logging.** The graphics driver no longer writes a log line for every object it draws. The v1.2.1 notes first said this was already done, which was wrong. I haven't measured how much it helps the frame rate.\n\nFrom [v1.2.1](https://github.com/mshivam019/oot64-ps5/releases/tag/v1.2.1): the anti-aliasing (MSAA) crash and the upside-down picture are fixed. If your game was stuck after turning on MSAA, updating should get you back in with your save. Don't delete `download0.dat`.\n\n**Tested on a PS5:** the game starts and plays, and an Internal Resolution of 50% is still set and shows the picture after a restart.\n\n## Updating\n\n1. Close the game on the PS5.\n2. Install the new `PPSA99620.zip` over the old app.\n3. Keep your `oot.o2r`, your `mods` folder and your saves.\n\n## New installation\n\nInstall `PPSA99620.zip` and follow [INSTALL.md](https://github.com/mshivam019/oot64-ps5/blob/v1.2.2/INSTALL.md). You need your own game. None is included."
+      },
+      "pins": [
+        {
+          "tag": "v1.2.0",
+          "asset": "PPSA99620.zip",
+          "size": 26520796,
+          "sha256": "ec67bdd356f57fbf8766771ef410243feb41072a07f04822a67f2b2aa603e119",
+          "content_version": "01.000.000",
+          "title_name": "Ship of Harkinian"
+        }
+      ]
     },
     {
       "id": "shipwright-vulkan",
@@ -4624,7 +4694,7 @@
         "gamecube",
         "mario"
       ],
-      "stars": 16,
+      "stars": 17,
       "release": {
         "tag": "v0.10.0",
         "asset": "Sunshine-PS5-v0.10.0.zip",
@@ -4848,15 +4918,25 @@
       ],
       "stars": 17,
       "release": {
-        "tag": "ps5-v0.1.2",
+        "tag": "ps5-v0.1.4",
         "asset": "PPSA99641.zip",
-        "size": 7990303,
-        "sha256": "8c04cb3d4e8c4158b79bfd27e63670c15433f596e1c362090ef56c20d6cd1ac1",
-        "content_version": "01.000.002",
+        "size": 8000102,
+        "sha256": "da0a0a18573e476f4e2a060a9b98860f0e33c24b368fecf4f2f0bd1904ba4fcb",
+        "content_version": "01.000.004",
         "title_name": "Wind Waker HD",
-        "published_at": "2026-10-14T06:28:15Z",
-        "notes": "### Simpler ProsperoStore game setup — helper v1.2.0\n\nAlready installed the app from ProsperoStore? Download **PS5-Install-Helper-v1.2.0.zip** below.\n\n1. Open **Store-Setup-Windows.cmd** or run `sh store-setup.sh` on Linux/macOS.\n2. Choose your game file/prepared folder, then an output location on your computer or USB.\n3. Wait for **READY**, then copy the finished title folder's contents into the existing app folder.\n\nThe download knows which game it is for. Preparation and verification run together;\nthere is no title ID to type, no app ZIP to select, and no console connection during setup.\nEach run uses a new folder and opens it when ready. The manifest and validation report\nstay beside the title folder. Transfer remains separate and can use your preferred method.\n\n[Updated installation guide](https://github.com/mshivam019/ww-ps5/blob/main/INSTALL.md)\n\nPython 3.9+ is still required. Native file pickers fall back to text prompts if unavailable.\nThe supported game inputs in INSTALL.md still apply: this helper does not convert raw N64\nROMs or compile Wind Waker HD/Link's Awakening private modules. The output contains game\ndata only; the store-installed app is still required.\n\nAll seven packaged helpers passed 23 host tests each plus their game-specific setup flow\nwith synthetic game fixtures. Existing real app staging folders passed validation.\nLinux's native picker passed a smoke check; native Windows/macOS execution and alternate\nphysical console storage gameplay remain unverified. Game builds and prior assets are unchanged.\n\n---\n\n### Offline folder verification — helper v1.1.0\n\nDownload **PS5-Install-Helper-v1.1.0.zip** below and follow [INSTALL.md](https://github.com/mshivam019/ww-ps5/blob/main/INSTALL.md).\nIt supersedes the optional v1.0.0 desktop helper; the PS5 app and older release assets remain unchanged.\n\n- Preparation leaves a SHA-256 manifest **beside** the ready-to-copy title folder.\n- Run **Validate-Files-Windows.cmd**, `sh validate-files.sh`, or `python3 validate-files.py --src /path/to/PPSA99641`.\n- Checks are offline/read-only and report missing/changed files, wrong metadata and invalid layout.\n- `--require-complete` rejects app-only/data-only staging; omit it for a store game's data overlay.\n- Keep the original manifest to check a copy on USB; `--manifest` accepts its separate location.\n- `--report` writes an optional new JSON result. No game contents, keys or saves are bundled.\n\nThese checks establish copy integrity since preparation and expected layout, not game authenticity,\nmodule compatibility, registration or gameplay. All seven published app ZIPs were checked byte for byte;\n18 host tests pass per repository, including real localhost FTP and validator failure cases."
-      }
+        "published_at": "2026-12-31T05:44:18Z",
+        "notes": "# Wind Waker HD for PS5 v0.1.4\n\nTaking a picture with the Picto Box should no longer crash the game. **Confirmed on a PS5:** taking a picture, saving it and opening the album all work.\n\n## What changed\n- Fixed the crash when taking a picture with the Picto Box. Saved pictures also show correctly in the album. ([#7](https://github.com/mshivam019/ww-ps5/issues/7))\n\nThe fixes come from the upstream ZeldaWWHDRecomp project.\n\n## Already playing v0.1.2 or v0.1.3?\nClose the game and replace the app files with the ones in `PPSA99641.zip`. Keep your `game/` and `user/` folders. You don't need to run setup again.\n\n## New installation\n1. Install `PPSA99641.zip` with your native-title launcher.\n2. Extract `Wind-Waker-HD-PS5-v0.1.4-setup.zip` on your computer and run its Setup launcher.\n3. Choose your own USA Wii U version 0 WUX or extracted game folder. Copy the generated `game/` and `user/` folders into the installed `PPSA99641` folder while the game is closed.\n\n[Installation guide](https://github.com/mshivam019/ww-ps5/blob/main/INSTALL.md)\n\n## What was tested\nOn Linux, the old code crashed when taking a picture. The new code took one, saved it and showed it in the album. Setup was run on Linux with a real extracted game folder. On a PS5, the game starts from a fresh setup, saves and plays normally apart from some stutters, and the Picto Box works. Setup on Windows and macOS was not tested for this release.\n\nThe dependency sources archive is unchanged. Game files, keys and saves are not included."
+      },
+      "pins": [
+        {
+          "tag": "ps5-v0.1.2",
+          "asset": "PPSA99641.zip",
+          "size": 7990303,
+          "sha256": "8c04cb3d4e8c4158b79bfd27e63670c15433f596e1c362090ef56c20d6cd1ac1",
+          "content_version": "01.000.002",
+          "title_name": "Wind Waker HD"
+        }
+      ]
     },
     {
       "id": "xashps5",
@@ -5235,7 +5315,7 @@
         "music",
         "spotify"
       ],
-      "stars": 33,
+      "stars": 34,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99061.zip",
@@ -5764,7 +5844,7 @@
         "home-screen",
         "emulators"
       ],
-      "stars": 33,
+      "stars": 34,
       "release": {
         "tag": "00.001.006",
         "asset": "PPSA99930.zip",
@@ -6575,7 +6655,7 @@
       "tags": [
         "trophies"
       ],
-      "stars": 17,
+      "stars": 18,
       "release": {
         "tag": "v0.1.1",
         "asset": "Trophy-Manager-v0.1.1-PPSA99842.zip",
