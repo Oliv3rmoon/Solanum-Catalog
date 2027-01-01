@@ -846,18 +846,26 @@
         "video",
         "streaming"
       ],
-      "stars": 17,
+      "stars": 18,
       "release": {
-        "tag": "v1.6.0.8",
-        "asset": "wiliwili-PS5-v1.6.0.8.zip",
-        "size": 64162186,
-        "sha256": "d00eee1db2d1a5a855deb6ae6db9a701413e3cb7b927fc0719a2aee6c5ee306b",
-        "content_version": "01.600.008",
+        "tag": "v1.6.0.9",
+        "asset": "wiliwili-PS5-v1.6.0.9.zip",
+        "size": 64181823,
+        "sha256": "0367959affcb58a97fc56280f0c9ae77d9d65f80f76e762f78ac70d019d48ea3",
+        "content_version": "01.600.009",
         "title_name": "wiliwili",
-        "published_at": "2026-12-09T10:22:15Z",
-        "notes": "### What's New / 更新日志\n\n#### English\n1. **Critical Playback Crash Fix (`CE-108255-1` / `SYSTEM_XO_VIOLATION`)**: Fixed a crash when playing live streams and scaled 8-bit videos on PS5 (see [#6](https://github.com/carlchina/wiliwili/issues/6)). Replaced `sws-scaler=fast-bilinear` with `bilinear` so FFmpeg `libswscale` no longer invokes `ff_init_hscaler_mmxext` to copy inline-assembly templates from PS5's execute-only `.text` (`xotext`) segment.\n2. **Build & Packaging Updates**:\n   - Updated `scripts/ps5/package_ffpfs.sh` to support `ps5-dump-forge` `v0.6.2` standalone CLI releases.\n   - Updated the pinned RADV SDK archive SHA-256 in `scripts/ps5/title/fetch_deps.sh`.\n   - Switched release publishing to verified local builds (`scripts/ps5/release_local.sh`), ensuring `eboot.bin` links against the patched FFmpeg and tested PS5 SDK.\n\n#### 中文\n1. **修复播放视频/直播时 `CE-108255-1` 闪退问题**（[#6](https://github.com/carlchina/wiliwili/issues/6)）：\n   - 将 PS5 平台的 `sws-scaler` 从 `fast-bilinear` 调整为 `bilinear`，避免 FFmpeg `libswscale` 在缩放 8-bit 视频（尤其是 720p 直播流及部分点播视频）时调用 `ff_init_hscaler_mmxext` 从 PS5 Execute-Only（`.text`/`xotext`）段拷贝机器码模板，从而彻底消除 `0xa0020328 (SYSTEM_XO_VIOLATION)` 闪退。\n2. **构建与打包流程优化**：\n   - 更新 `scripts/ps5/package_ffpfs.sh`，适配 `ps5-dump-forge v0.6.2` 新版 CLI 产物格式；\n   - 更新 `scripts/ps5/title/fetch_deps.sh` 中 RADV SDK 归档校验值；\n   - 改用本地验证环境编译并发布 Release（`scripts/ps5/release_local.sh`），确保发布包与本地实机测试环境（含完整 FFmpeg 补丁）完全一致。\n\n--------\n\n### 发布文件说明 / Release Packages\n\n- **`PPSA99099.ffpfsc`（强烈推荐）**：高压缩比单文件镜像包。推荐搭配 **ShadowMountPlus**（1.7beta6 或更高版本）使用，免解压、免传输大量碎文件，安装与加载速度更快。\n- **`wiliwili-PS5-v1.6.0.8.zip`**：传统 ZIP 压缩包，解压后得到 `PPSA99099` 完整目录，适合通过 FTP 工具上传到主机的 `/data/homebrew/` 目录下。\n\n--------\n\n### 运行环境要求 / Requirements\n\n1. 已破解的 PlayStation 5 主机（支持 kstuff 环境）\n2. ShadowMountPlus 1.7beta6 或更高版本\n3. 最新版本的 kstuff payload\n\n--------\n\n### 安装方法 / Installation\n\n#### 方式一：使用 `.ffpfsc` 镜像包（推荐）\n1. 下载 `PPSA99099.ffpfsc`。\n2. 放入 U 盘插入 PS5，或通过 FTP 传入主机（如 `/data/` 目录）。\n3. 使用最新版 **ShadowMountPlus** 挂载安装，即可在系统主界面启动运行。\n\n#### 方式二：使用 ZIP 压缩包（FTP 上传）"
+        "published_at": "2027-01-01T15:41:18Z",
+        "notes": "### What's New / 更新日志\n\n#### English\n\n1. **Playback Fixes**:\n   - Fixed H.264 videos failing to play with hardware decoding: access units were cleaned as HEVC, which dropped H.264 key frames (`0x67` SPS / `0x68` PPS / `0x65` IDR), so the decoder rejected the first picture (`0x811d0303`) and playback stayed on the loading screen. Also fixed detection of the first NAL unit after a 4-byte start code. — **Gintautas Kazlauskas (@gitautas)**\n   - Fixed corrupted / frozen video when a stream changes its parameter sets (SPS/PPS) mid-stream, e.g. on adaptive-quality switches or ad transitions. Previously the container's original parameter sets were pushed in front of every packet, overwriting the new ones; the decoder now follows parameter sets carried in the stream and restores the container's sets on seek. Applies to both H.264 and HEVC. — **Gintautas Kazlauskas (@gitautas)**\n   - Added AV1 software decoding: dav1d 1.6.0 is built and linked into FFmpeg (`libdav1d`), Optimize the playback efficiency of videos encoded in AV1. — **carlchina**\n2. **Subtitles**:\n   - Subtitle tracks are now fetched from the web player endpoint (`/x/v2/subtitle/web/view`) when the player API returns none, with up to 6 attempts on empty responses and fallback to the previous list. — **Gintautas Kazlauskas (@gitautas)**\n   - When the app language is English, an English subtitle track is selected automatically, with human-made tracks preferred over AI-generated ones. — **Gintautas Kazlauskas (@gitautas)**\n3. **New Option: English Video Titles**:\n   - Added a setting \"**English video titles (translated by Bilibili)**\" (off by default). When enabled, video listing requests ask Bilibili's web API for machine-translated English titles/parts. — **Gintautas Kazlauskas (@gitautas)**\n4. **PS5 Fixes & Polish**:\n   - Requests now carry the current headers and cookie on every call, so per-thread sessions no longer keep a stale login state. — **Gintautas Kazlauskas (@gitautas)**\n   - Focus highlight on PS5 is now lit on the exact frame focus lands, removing the one-step-behind trailing highlight. — **carlchina**\n\n#### 中文\n\n1. **播放修复**：\n   - 修复 H.264 视频硬件解码无法播放的问题：此前访问单元按 HEVC 规则清理，把 H.264 关键帧（`0x67` SPS / `0x68` PPS / `0x65` IDR）误删，导致解码器拒绝首帧（`0x811d0303`）、播放器停在加载中。同时修正了 4 字节起始码后首个 NAL 单元的识别。— **Gintautas Kazlauskas（@gitautas）**"
       },
       "pins": [
+        {
+          "tag": "v1.6.0.8",
+          "asset": "wiliwili-PS5-v1.6.0.8.zip",
+          "size": 64162186,
+          "sha256": "d00eee1db2d1a5a855deb6ae6db9a701413e3cb7b927fc0719a2aee6c5ee306b",
+          "content_version": "01.600.008",
+          "title_name": "wiliwili"
+        },
         {
           "tag": "v1.6.0.7",
           "asset": "wiliwili-PS5-v1.6.0.7.zip",
@@ -980,7 +988,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 113,
+      "stars": 114,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1081,7 +1089,7 @@
         "dreamcast",
         "flycast"
       ],
-      "stars": 46,
+      "stars": 47,
       "release": {
         "tag": "v1.4.8",
         "asset": "PSFlyCast-v1.4.8.zip",
@@ -1440,7 +1448,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 444,
+      "stars": 443,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -1500,7 +1508,7 @@
         "3ds",
         "switch"
       ],
-      "stars": 596,
+      "stars": 597,
       "release": {
         "tag": "v5.1.0",
         "asset": "PS5-ECAM-v5.1.0.zip",
@@ -2007,7 +2015,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 48,
+      "stars": 49,
       "release": {
         "tag": "build34",
         "asset": "PSSwanStation-PS5-PPSA99248-build34.zip",
@@ -2690,16 +2698,24 @@
       ],
       "stars": 270,
       "release": {
-        "tag": "v2.7.5",
+        "tag": "v2.7.6",
         "asset": "PPSA11018.zip",
-        "size": 321539650,
-        "sha256": "e7c487f3670353e59670c2bcf0f9a9812e570e25e76fc0d9ebc22f06a1faed55",
-        "content_version": "02.007.005",
+        "size": 321539875,
+        "sha256": "f16de4d2d91d8af4467d1e38595211c64c1ef4066479c9bd7ca8f5778d97b78a",
+        "content_version": "02.007.006",
         "title_name": "PC5",
-        "published_at": "2026-12-30T22:04:10Z",
-        "notes": "PC5 2.7.5 fixes Steam sign-in on firmware 14.10, plus a couple of other things.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\n### Fixed\n\n- **Steam sign-in** (#1133) got past Steam Guard and then failed with \"The console couldn't keep the sign-in.\" when an older PC5 had left its Steam folder locked.\n- **Logs** stopped after the first line, and \"PC5 running now\" was missing, when the log files were locked the same way.\n- **DualSense rumble** (#1118) kept going at full strength in some SDL3 games, like Thief Remastered, until you closed the game.\n- **Reports from PC5** with a long log left out the start, where a game that quits right away says why. The first errors from the start are included too.\n\n<!-- pc5-update-from: 2.7.4 -->"
+        "published_at": "2027-01-01T13:41:54Z",
+        "notes": "PC5 2.7.6 fixes a white flash in The Sims 4 and makes a few logs more useful.\n\n### Install\n\n- **ProsperoStore**: update PC5 from its page in the store.\n- **PC5's own updater**: **Settings › System › Update now**, or **Update now** when PC5 asks as it opens. PC5 restarts by itself when the update is installed.\n\n### Fixed\n\n- **The Sims 4** (#1147) flashed a white window with a title bar while it loaded, like when you switch categories in Create a Sim. Thanks @SuitedTom!\n- **Steam downloads** (#1133) that fail on the game's file list say which part failed, and the log says why.\n- **Kernel messages** (#1112) from right before the console turns off are kept in the log.\n\n<!-- pc5-update-from: 2.7.5 -->"
       },
       "pins": [
+        {
+          "tag": "v2.7.5",
+          "asset": "PPSA11018.zip",
+          "size": 321539650,
+          "sha256": "e7c487f3670353e59670c2bcf0f9a9812e570e25e76fc0d9ebc22f06a1faed55",
+          "content_version": "02.007.005",
+          "title_name": "PC5"
+        },
         {
           "tag": "v2.7.4",
           "asset": "PPSA11018.zip",
@@ -2730,14 +2746,6 @@
           "size": 321382117,
           "sha256": "ea9215ef423c4fe6208d7b0249cec150cb2544d5617f20c6b76da38a2e015a14",
           "content_version": "02.007.001",
-          "title_name": "PC5"
-        },
-        {
-          "tag": "v2.7.0",
-          "asset": "PPSA11018.zip",
-          "size": 321376965,
-          "sha256": "0e1839a5050003e3f196554244de6f2bd7e59b43c5dc17da5e2fa2fa3a06091e",
-          "content_version": "02.007.000",
           "title_name": "PC5"
         }
       ]
@@ -2792,7 +2800,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1269,
+      "stars": 1275,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2895,7 +2903,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1814,
+      "stars": 1817,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2968,7 +2976,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 496,
+      "stars": 499,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -3083,16 +3091,24 @@
       ],
       "stars": 21,
       "release": {
-        "tag": "v1.1.2",
+        "tag": "v1.2.0",
         "asset": "PPSA99621.zip",
-        "size": 19844694,
-        "sha256": "d53450f35c79b72d5605e045db9813d4a006f5f274492b5739544d98a78bbe1f",
-        "content_version": "01.001.002",
+        "size": 21193654,
+        "sha256": "36d287e2ed1086586a9c8f8023fc33b260796a54ee3d52192f24e3bbae0790d2",
+        "content_version": "01.002.000",
         "title_name": "2 Ship 2 Harkinian",
-        "published_at": "2026-12-31T05:43:09Z",
-        "notes": "# 2 Ship 2 Harkinian (Majora's Mask) for PS5 v1.1.2\n\nFixes settings that were lost or changed when you restarted the game.\n\n## What changed\n\n- **Settings with decimals are now remembered.** Earlier versions dropped everything after the decimal point when the game started, so 0.5 became 0 and 1.5 became 1. This affected settings such as Internal Resolution and the gyro and camera sensitivities.\n- **No more blank picture after a restart.** An Internal Resolution below 100% was loaded as 0%, so only the menu was visible. This version sets it back to 100% if an older one left it at 0%. After that, set the resolution you want again.\n\nSensitivities that an older version already changed stay as they are, so please check them once.\n\n[v1.1.1](https://github.com/mshivam019/tmm64-ps5/releases/tag/v1.1.1) added gyro aiming and fixed the anti-aliasing (MSAA) crash.\n\n**Testing:** the same fix is confirmed on a PS5 in the [Ocarina of Time port](https://github.com/mshivam019/oot64-ps5/releases/tag/v1.2.2), where a 50% Internal Resolution survives a restart. This Majora's Mask version has not been started on a console yet.\n\n## Updating\n\n1. Close the game on the PS5.\n2. Install the new `PPSA99621.zip` over the old app.\n3. Keep your `mm.o2r`, your `mods` folder and your saves.\n\n## New installation\n\nInstall `PPSA99621.zip` and follow [INSTALL.md](https://github.com/mshivam019/tmm64-ps5/blob/v1.1.2/INSTALL.md). You need your own game. None is included."
+        "published_at": "2027-01-01T14:51:18Z",
+        "notes": "# 2 Ship 2 Harkinian (Majora's Mask) for PS5 v1.2.0\n\n**You no longer need a PC to convert the game.** Copy your own ROM to the PS5, start the app, and it does the rest.\n\n**Not tried on a PS5 yet.** The same code was tested on a PC that copied the PS5's limits. If something goes wrong, please [open an issue](https://github.com/mshivam019/tmm64-ps5/issues) and go back to [v1.1.2](https://github.com/mshivam019/tmm64-ps5/releases/tag/v1.1.2).\n\n## What changed\n\n- **Your ROM is converted on the console.** Name it `mm.z64` (or `.n64`, `.v64`) and put it in `PPSA99621/assets/`. The first start shows a progress bar and then the game. This happens once, and the result stays after updates.\n- **Clear messages.** If the ROM is missing, still zipped, incomplete, damaged or another game, the app says so.\n- **Easier HD textures.** Put the unpacked pack in `assets/mods/` and name it `hd.o2r`. The HD pack of MM Reloaded 11.0.3 also works under its own name. You only need `mods.txt` for several packs or other names.\n- **Fixed:** closing the app from a message at the start could crash it.\n\n## Updating\n\n1. Close the game on the PS5.\n2. Install the new `PPSA99621.zip` over the old app.\n3. Keep your `mm.o2r`, your `mods` folder and your saves. An `mm.o2r` made on a PC works as before, and then no ROM is needed.\n\n## New installation\n\nInstall `PPSA99621.zip`, copy your ROM to `assets/mm.z64` and start the game. [INSTALL.md](https://github.com/mshivam019/tmm64-ps5/blob/v1.2.0/INSTALL.md) has the details. You need your own game, in the US version. None is included."
       },
       "pins": [
+        {
+          "tag": "v1.1.2",
+          "asset": "PPSA99621.zip",
+          "size": 19844694,
+          "sha256": "d53450f35c79b72d5605e045db9813d4a006f5f274492b5739544d98a78bbe1f",
+          "content_version": "01.001.002",
+          "title_name": "2 Ship 2 Harkinian"
+        },
         {
           "tag": "v1.1.0",
           "asset": "PPSA99621.zip",
@@ -3276,7 +3292,7 @@
         "xbox",
         "racing"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "v0.2.2",
         "asset": "Burnout3-PS5-0.2.2.zip",
@@ -3833,7 +3849,7 @@
         "amiga",
         "platformer"
       ],
-      "stars": 33,
+      "stars": 34,
       "release": {
         "tag": "v1.0.2",
         "asset": "JamesPond2-PS5-1.0.2.zip",
@@ -4137,7 +4153,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 76,
+      "stars": 77,
       "release": {
         "tag": "01.000.348",
         "asset": "PPSA99874.zip",
@@ -4333,7 +4349,7 @@
         "xbox",
         "prince-of-persia"
       ],
-      "stars": 7,
+      "stars": 6,
       "release": {
         "tag": "01.005.000",
         "asset": "PPSA99023-01.005.000.zip",
@@ -4468,16 +4484,24 @@
       ],
       "stars": 40,
       "release": {
-        "tag": "v1.2.2",
+        "tag": "v1.3.0",
         "asset": "PPSA99620.zip",
-        "size": 25542410,
-        "sha256": "b257ee96b993afd6b9e536468489675e231d8c29999490f494153d00d2ca7817",
-        "content_version": "01.002.002",
+        "size": 30817338,
+        "sha256": "23f0fe181de870113dd4254d8fcd67859ad48fc2ee1fa5464e8992c403be580b",
+        "content_version": "01.003.000",
         "title_name": "Ship of Harkinian",
-        "published_at": "2026-12-31T05:42:57Z",
-        "notes": "# Ship of Harkinian (Ocarina of Time) for PS5 v1.2.2\n\nFixes settings that were lost or changed when you restarted the game, and removes heavy logging. Coming from v1.2.0 or older, you also get the v1.2.1 fixes.\n\n## What changed\n\n- **Settings with decimals are now remembered.** Earlier versions dropped everything after the decimal point when the game started, so 0.5 became 0 and 1.5 became 1.\n- **No more blank picture after a restart.** An Internal Resolution below 100% was loaded as 0%, so only the menu was visible. This version sets it back to 100% if an older one left it at 0%. After that, set the resolution you want again.\n- **Far less logging.** The graphics driver no longer writes a log line for every object it draws. The v1.2.1 notes first said this was already done, which was wrong. I haven't measured how much it helps the frame rate.\n\nFrom [v1.2.1](https://github.com/mshivam019/oot64-ps5/releases/tag/v1.2.1): the anti-aliasing (MSAA) crash and the upside-down picture are fixed. If your game was stuck after turning on MSAA, updating should get you back in with your save. Don't delete `download0.dat`.\n\n**Tested on a PS5:** the game starts and plays, and an Internal Resolution of 50% is still set and shows the picture after a restart.\n\n## Updating\n\n1. Close the game on the PS5.\n2. Install the new `PPSA99620.zip` over the old app.\n3. Keep your `oot.o2r`, your `mods` folder and your saves.\n\n## New installation\n\nInstall `PPSA99620.zip` and follow [INSTALL.md](https://github.com/mshivam019/oot64-ps5/blob/v1.2.2/INSTALL.md). You need your own game. None is included."
+        "published_at": "2027-01-01T14:50:56Z",
+        "notes": "# Ship of Harkinian (Ocarina of Time) for PS5 v1.3.0\n\n**You no longer need a PC to convert the game.** Copy your own ROM to the PS5, start the app, and it does the rest.\n\n**Not tried on a PS5 yet.** The same code was tested on a PC that copied the PS5's limits. If something goes wrong, please [open an issue](https://github.com/mshivam019/oot64-ps5/issues) and go back to [v1.2.2](https://github.com/mshivam019/oot64-ps5/releases/tag/v1.2.2).\n\n## What changed\n\n- **Your ROM is converted on the console.** Name it `oot.z64` (or `.n64`, `.v64`) and put it in `PPSA99620/assets/`. The first start shows a progress bar and then the game. This happens once, and the result stays after updates.\n- **Clear messages.** If the ROM is missing, still zipped, incomplete, damaged or another game, the app says so.\n- **Easier HD textures.** Put the unpacked pack in `assets/mods/` and name it `hd.o2r`. The HD pack of OoT Reloaded 11.0.0 also works under its own name. You only need `mods.txt` for several packs or other names.\n- **Master Quest:** add that ROM as `oot-mq.z64`.\n\n## Updating\n\n1. Close the game on the PS5.\n2. Install the new `PPSA99620.zip` over the old app.\n3. Keep your `oot.o2r`, your `mods` folder and your saves. An `oot.o2r` made on a PC works as before, and then no ROM is needed.\n\n## New installation\n\nInstall `PPSA99620.zip`, copy your ROM to `assets/oot.z64` and start the game. [INSTALL.md](https://github.com/mshivam019/oot64-ps5/blob/v1.3.0/INSTALL.md) has the details. You need your own game. None is included."
       },
       "pins": [
+        {
+          "tag": "v1.2.2",
+          "asset": "PPSA99620.zip",
+          "size": 25542410,
+          "sha256": "b257ee96b993afd6b9e536468489675e231d8c29999490f494153d00d2ca7817",
+          "content_version": "01.002.002",
+          "title_name": "Ship of Harkinian"
+        },
         {
           "tag": "v1.2.0",
           "asset": "PPSA99620.zip",
@@ -4996,7 +5020,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 80,
+      "stars": 82,
       "release": {
         "tag": "v0.14.5",
         "asset": "EVOPlayer-v0.14.5-PPSA99039.zip",
@@ -5323,7 +5347,7 @@
         "music",
         "spotify"
       ],
-      "stars": 34,
+      "stars": 36,
       "release": {
         "tag": "v1.2.0",
         "asset": "PPSA99061.zip",
@@ -5729,7 +5753,7 @@
         "temperature",
         "payloads"
       ],
-      "stars": 76,
+      "stars": 78,
       "release": {
         "tag": "v1.9.2",
         "asset": "PPSA92878.zip",
