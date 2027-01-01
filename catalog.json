@@ -1154,7 +1154,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 283,
+      "stars": 284,
       "release": {
         "tag": "v5.5",
         "asset": "Porpoise-5.5.zip",
@@ -1944,7 +1944,7 @@
         "llm",
         "llama-cpp"
       ],
-      "stars": 966,
+      "stars": 968,
       "release": {
         "tag": "v0.13.0",
         "asset": "ps5lm-app-v0.13.0.zip",
@@ -2688,7 +2688,7 @@
         "pc-games",
         "launcher"
       ],
-      "stars": 268,
+      "stars": 270,
       "release": {
         "tag": "v2.7.5",
         "asset": "PPSA11018.zip",
@@ -2792,7 +2792,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1268,
+      "stars": 1269,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2865,7 +2865,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 271,
+      "stars": 272,
       "release": {
         "tag": "v0.3.0",
         "asset": "prospero-win-v0.3.0.zip",
@@ -2895,7 +2895,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1812,
+      "stars": 1814,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -2968,7 +2968,7 @@
         "libretro",
         "es-de"
       ],
-      "stars": 495,
+      "stars": 496,
       "release": {
         "tag": "v4.7.0-beta-4",
         "asset": "PS5_RetroArch-v4.7.0-beta-4.zip",
@@ -4996,7 +4996,7 @@
         "nuvio",
         "addons"
       ],
-      "stars": 78,
+      "stars": 80,
       "release": {
         "tag": "v0.14.5",
         "asset": "EVOPlayer-v0.14.5-PPSA99039.zip",
@@ -6523,7 +6523,7 @@
         "saves",
         "sync"
       ],
-      "stars": 159,
+      "stars": 160,
       "release": {
         "tag": "v1.5.1",
         "asset": "PPSA76677.zip",
