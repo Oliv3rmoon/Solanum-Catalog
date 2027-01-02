@@ -988,7 +988,7 @@
         "ps1",
         "pcsx-rearmed"
       ],
-      "stars": 114,
+      "stars": 115,
       "release": {
         "tag": "v2.0.0",
         "asset": "PSXS5-v2.0.0.zip",
@@ -1162,7 +1162,7 @@
         "wii",
         "dolphin"
       ],
-      "stars": 284,
+      "stars": 285,
       "release": {
         "tag": "v5.5",
         "asset": "Porpoise-5.5.zip",
@@ -1390,7 +1390,7 @@
         "j2me",
         "java"
       ],
-      "stars": 2,
+      "stars": 3,
       "release": {
         "tag": "v0.5.0",
         "asset": "CapyMobile-00.005.000.zip",
@@ -1448,7 +1448,7 @@
         "xbox-360",
         "xenia"
       ],
-      "stars": 443,
+      "stars": 444,
       "release": {
         "tag": "v1.0.2",
         "asset": "PPSA50011.zip",
@@ -2015,7 +2015,7 @@
         "ps1",
         "swanstation"
       ],
-      "stars": 49,
+      "stars": 50,
       "release": {
         "tag": "build34",
         "asset": "PSSwanStation-PS5-PPSA99248-build34.zip",
@@ -2554,7 +2554,7 @@
         "switch",
         "eden"
       ],
-      "stars": 13,
+      "stars": 12,
       "release": {
         "tag": "v6.000.000",
         "asset": "ProsperoEden-v6.000.000.zip",
@@ -2800,7 +2800,7 @@
         "windows",
         "pc-games"
       ],
-      "stars": 1275,
+      "stars": 1279,
       "release": {
         "tag": "v0.14.0",
         "asset": "playden-ps5-0.14.0.zip",
@@ -2903,7 +2903,7 @@
         "ps2",
         "pcsx2"
       ],
-      "stars": 1817,
+      "stars": 1819,
       "release": {
         "tag": "vk-285-355",
         "asset": "PS5SX2-vk-285-355.zip",
@@ -3170,7 +3170,7 @@
         "gamecube",
         "life-sim"
       ],
-      "stars": 2,
+      "stars": 3,
       "release": {
         "tag": "v1.0.1",
         "asset": "PPSA99660.zip",
@@ -3570,7 +3570,7 @@
         "xbox-360",
         "racing"
       ],
-      "stars": 10,
+      "stars": 11,
       "release": {
         "tag": "v0.2.0",
         "asset": "PPSA99690.zip",
@@ -4153,7 +4153,7 @@
         "java",
         "sandbox"
       ],
-      "stars": 77,
+      "stars": 79,
       "release": {
         "tag": "01.000.348",
         "asset": "PPSA99874.zip",
@@ -4564,7 +4564,7 @@
         "half-life-2",
         "source-engine"
       ],
-      "stars": 8,
+      "stars": 9,
       "release": {
         "tag": "v0.1.4-alpha",
         "asset": "PPSA20040.zip",
@@ -5141,7 +5141,7 @@
         "addons",
         "hdr"
       ],
-      "stars": 19,
+      "stars": 20,
       "release": {
         "tag": "v1.0.1.11-native-experimental",
         "asset": "PPSA99288.zip",
@@ -5349,16 +5349,24 @@
       ],
       "stars": 36,
       "release": {
-        "tag": "v1.2.0",
+        "tag": "v1.3.0",
         "asset": "PPSA99061.zip",
-        "size": 12327285,
-        "sha256": "2dac3c4f9a3510166afd2d3a2dda1595bb60bb2c827ae2969980ff4cbe383528",
-        "content_version": "01.002.000",
+        "size": 21762783,
+        "sha256": "7f53dcaacda9c6c06ddab895271bb41a50c472592340bf538fcc6ead431a6ca4",
+        "content_version": "01.003.000",
         "title_name": "Spot5",
-        "published_at": "2026-12-28T19:33:03Z",
-        "notes": "Spot5 is an unofficial Spotify app for jailbroken PS5 consoles, and now your music can keep playing while you play games.\n\n## What's new\n- **Background play.** Music goes on in games, on the home screen, and also when you close Spot5 there. Turn it on in Settings › Playback (off by default). It needs the ELF loader on port 9021. Works beside [Dcord](https://github.com/abhi245y/dcord), our Discord app for PS5.\n- **Control Center card.** Press the PS button and open Spot5's entry: cover, play/pause, next, previous, volume, stop.\n- **Search** for songs, artists, albums and playlists, with recent searches.\n- **Lyrics** in time with the song; choose a line to jump there. Off by default. From LRCLIB and Lastwave Lyrics; when on, they get the song's title, artist and length (LRCLIB also the album).\n- **Canvas.** The short looping video some songs have, in the cover's place. Off by default (Settings › Display).\n- **Repeat this list** button on Now Playing, and a **song menu** on any song: song radio, go to album or artist, details.\n- New look on every screen, faster long lists, clearer error messages.\n\n## Fixed\n- \"Could not connect\" and \"the pairing helper did not answer\" on 14.xx (#18, #19, #27). Firmware up to 14.42 is supported.\n- No sound on some consoles (#14, #15, #16). This should be fixed, but we have not confirmed it on those firmwares. Spot5 now says so on screen when it cannot open sound. Please tell us.\n- Your PS5 never shows up in the Spotify app: you can now sign in with a code (#17).\n- Names in Japanese, Chinese, Korean, Thai, Arabic, Hebrew and more Indian scripts now show (#13).\n\n## Install or update\n1. Download `PPSA99061.zip` below and unzip it.\n2. Copy the `PPSA99061` folder to `/data/homebrew/PPSA99061` over FTP (replace the old files to update; your login and settings are kept).\n3. Register it with your homebrew launcher, launch **Spot5**, and pick **PS5** in the Spotify app or sign in with a code.\n\nYou need Spotify Premium; free accounts do not work. Spotify DJ can't be played.\n\n## Update on v1.2.0 playback issue:\n\nThere is a know issue where some users getting\"Paused after 3 failed songs. Spotify didn't let this PS5 play ...\" error and I’ve now reproduced it myself on a test account.\n\nSpotify’s servers are refusing to send the audio decryption key (error 0 1) on Spot5’s current playback protocol. This is not a PS5 audio, firmware, or network issue, and it mostly affects newer Spotify Premium accounts (even though login, Home, and Library work fine). For old accounts this issue won't be there.\n\nI’m actively chcking how the official Spotify app handles login/playback for newer accounts and working on a fix. In the meantime, if you hit a black screen at launch, switch Spot5’s resolution from 1440p to 1080p or 4K"
+        "published_at": "2027-01-02T06:04:38Z",
+        "notes": "Spot5 is an unofficial Spotify app for jailbroken PS5 consoles, and 1.3 brings a new Control Center menu, lossless music, support for Spotify Free and updates inside Spot5.\n\n## Before you update\n\n- **Install this version by hand once.** Spot5 1.2.x has no updater. You can install later versions through Spot5 updater. This applied only If you are not using any ps5 homebrew stores.\n- **Restart your PS5 once** after the update to see the new Control Center menu.\n- **If 1.2.0 showed a network message or Home stayed empty**, go to Settings › Account › Log out, then sign in again with a code. Spotify no longer accepts some logins made from the phone in 1.2.0.\n\n## New\n\n- **New look** on every screen, with colours that match the cover, moving covers and an animated start screen.\n- **Your profile** shows your picture, followers, this month's top songs and artists, recent plays and public playlists.\n- **Lossless music.** Premium Platinum members can listen to songs in FLAC.\n- **Spotify Free** accounts can play music at up to 160 kbps.\n- **Control Center menu.** See a big cover with colours to match. Scroll through the whole queue in Up next, pick a song or start Song radio. Open the gear for settings.\n- **Liked Songs and playlists.** Add songs to Liked Songs or your own playlists, or take them out. You can do this in Spot5 and in the Control Center menu.\n- **Updates inside Spot5.** Choose Off, Ask first or Automatic in Settings › About › Updates. See What's new after an update or read the release notes in Settings › About.\n- **Collect logs.** Scan a QR code in Settings › About to get the logs on your phone. Spot5 hides names, addresses, keys and song titles. You'll also find Ko-fi and GitHub codes in About.\n\n## Improvemets\n\n- **Pages you opened before** show up right away. Spot5 asks Spotify for data less often.\n- **Start screen** shows what Spot5 is loading.\n- **Settings** now explain what each option does when you select it.\n- **Names.** Spot5 uses your Spotify name and your PS5's name. It can now show names in Punjabi and Gujarati too.\n- **Hold the touchpad** for just 2 seconds to quit Spot5.\n- **Background play and Lyrics** are on by default for new installs.\n- **App store updates** keep your login and settings even when the store replaces the Spot5 folder.\n\n## Fixed\n\n- **Newer Premium accounts.** Songs no longer stop with “Paused after 3 failed songs”.\n- **Black screen at 1440p.** If Spot5 can't start at 1440p, it switches to 1080p.\n- **Pairing with the Spotify app** on your phone works more reliably.\n- **Saved logins.** If Spotify no longer accepts your login, Spot5 asks you to sign in again. Before, it said to check the network and Home stayed empty.\n- **Short connection drops** no longer bring up a message."
       },
       "pins": [
+        {
+          "tag": "v1.2.0",
+          "asset": "PPSA99061.zip",
+          "size": 12327285,
+          "sha256": "2dac3c4f9a3510166afd2d3a2dda1595bb60bb2c827ae2969980ff4cbe383528",
+          "content_version": "01.002.000",
+          "title_name": "Spot5"
+        },
         {
           "tag": "v1.1.0",
           "asset": "PPSA99061.zip",
@@ -5462,16 +5470,24 @@
       ],
       "stars": 19,
       "release": {
-        "tag": "01.000.221",
+        "tag": "01.000.222",
         "asset": "SmartTube-PPSA98260.zip",
-        "size": 41674899,
-        "sha256": "e66db9dc695d9e027b0261565c51f7545376a5ba9ad1fb861e87d45c7c23878e",
-        "content_version": "01.000.221",
+        "size": 41674506,
+        "sha256": "8da228253ae2b87d654a4585854d137fed83061819119d11de988f8d464d54ab",
+        "content_version": "01.000.222",
         "title_name": "SmartTube",
-        "published_at": "2026-12-26T01:48:39Z",
-        "notes": "1.0.221: truer colours, fewer surprise video skips, quieter highlight pill (#40)\n\n1.0.221: truer colours, fewer surprise video skips, quieter highlight pill"
+        "published_at": "2027-01-02T05:42:54Z",
+        "notes": "1.0.222: right stick sets the video volume (#49)\n\n* Right stick up/down sets the video volume in the player\n\nPushing the right stick up makes the video louder and down makes it\nquieter, one step of 10% a push, repeating while held. A toast shows the\nlevel. This changes the app's own video volume (the setting that was\nalready saved but had no control); the TV's volume is out of reach.\n\n- core/stick_step.hpp: turns a stick axis into steps, with a release\n  threshold below the press one so a thumb resting near the edge does\n  not step on every wobble.\n- ToastStack::replace rewrites a toast in place, so stepping the volume\n  shows one toast instead of a stack that chimes on each step.\n- Settings > Player > Controls gets a Video volume row for the same\n  setting, and the README lists the new control.\n\n\n* 1.0.222: right stick sets the video volume\n\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>"
       },
       "pins": [
+        {
+          "tag": "01.000.221",
+          "asset": "SmartTube-PPSA98260.zip",
+          "size": 41674899,
+          "sha256": "e66db9dc695d9e027b0261565c51f7545376a5ba9ad1fb861e87d45c7c23878e",
+          "content_version": "01.000.221",
+          "title_name": "SmartTube"
+        },
         {
           "tag": "01.000.220",
           "asset": "SmartTube-PPSA98260.zip",
@@ -5502,14 +5518,6 @@
           "size": 41651334,
           "sha256": "8744888ff2f897df1a8a7a1eb962b80e8647d69ee0b7f7494e80e1b10daf14e6",
           "content_version": "01.000.217",
-          "title_name": "SmartTube"
-        },
-        {
-          "tag": "01.000.216",
-          "asset": "SmartTube-PPSA98260.zip",
-          "size": 41398346,
-          "sha256": "a52737eaa905fe0e93d47e92dac698d8483c07dcf411c47b2d52696db7d67147",
-          "content_version": "01.000.216",
           "title_name": "SmartTube"
         }
       ]
@@ -5876,7 +5884,7 @@
         "home-screen",
         "emulators"
       ],
-      "stars": 34,
+      "stars": 35,
       "release": {
         "tag": "00.001.006",
         "asset": "PPSA99930.zip",
@@ -5988,7 +5996,7 @@
         "roms",
         "emulators"
       ],
-      "stars": 13,
+      "stars": 14,
       "release": {
         "tag": "v1.1.1",
         "asset": "PPSA75837.zip",
@@ -6105,16 +6113,24 @@
       ],
       "stars": 62,
       "release": {
-        "tag": "01.401.000",
+        "tag": "01.402.000",
         "asset": "PPSA99062.zip",
-        "size": 66912736,
-        "sha256": "2b1f66eb7799a2b3dad3ab6f373d3c9213f570a8eb52cc25e9358fa5e90e9590",
-        "content_version": "01.401.000",
+        "size": 66922742,
+        "sha256": "49b7bfad145debe855f4b2d3096b7c81a7800b9af64284cab3b9fddedab31dea",
+        "content_version": "01.402.000",
         "title_name": "ORION Media Center",
-        "published_at": "2026-12-29T03:30:27Z",
-        "notes": "**日本語と簡体字中国語に対応しました。 · 现已支持日语和简体中文。** ORION speaks Japanese and Simplified Chinese, and shows names in both. A few fixes players asked for come with it.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*). On system software 14.x with ORION 1.3 or older, install this one by hand, once: *Update now* in those versions cannot do it there. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n- **日本語 and 简体中文**: ORION uses them by itself where the console does, or choose one in Settings, System, *Language*. That makes eight languages.\n- **Japanese and Chinese names**: games, tabs, labels and files with such names are written as they are, in any language and any theme.\n\n### Fixed\n- **Hidden titles**: hiding a title now says how to bring it back (Settings, Tabs, *Hidden*).\n- **Move to tab…** offers Games, Homebrew and Media without a tab of your own too, and a hidden title you move is shown again.\n- **Names stay readable** over bright, moving backgrounds.\n- **No short standstill** of the picture while ORION saves or starts a game.\n\n### Please help: is the translation right?\nNo native speaker has read the Japanese and Chinese texts yet. If something reads wrong, tell us on [Discord](https://discord.gg/SS7N7ukzQv) or in an [issue](https://github.com/XeN-Made/Orion-Media-Center/issues): the words you see and what they should be are enough.\n\n誤訳や不自然な表現があれば、DiscordまたはGitHubのIssueで教えてください。\n如发现翻译错误或不自然的表达，请在 Discord 或 GitHub Issue 中告诉我们。\n\n### Good to know\n- ORION's own on-screen keyboard has no Japanese or Chinese letters, so *Search* finds only names it can type.\n- A console in Traditional Chinese gets the Simplified texts; names in traditional characters are shown. Korean is not there yet.\n- The download is about 9 MB larger, for the characters of both languages.\n- 3,047 automated tests pass, and both languages were tried on a PS5.\n\n### Links\n- Site: https://xen-made.github.io/Orion-Media-Center/\n- Questions and bug reports: [ORION Discord](https://discord.gg/SS7N7ukzQv), #bug-reports. Settings, About, *Share your logs* gives all of ORION's logs as one ZIP."
+        "published_at": "2027-01-01T21:22:42Z",
+        "notes": "**Tell ORION which console a recompiled or ported game comes from**, and it gets that console's case, its disc or cartridge, and its launch animation. There is also more room for very large libraries.\n\n**Already on ORION:** it finds this update by itself (or Settings, About, *Check now*). On system software 14.x with ORION 1.3 or older, install this one by hand, once: *Update now* in those versions cannot do it there. **New install:** download `PPSA99062.zip`, extract it and upload the `PPSA99062` folder whole to `/data/homebrew/` with a plain FTP client (binary mode). The [README](https://github.com/XeN-Made/Orion-Media-Center#readme) has every step.\n\n### New\n- **Console… in a title's options**: choose the console a recompiled or ported game was made for, from 58 of them. Its case, *Open case*, the disc or cartridge and the launch animation then match: a Nintendo 64 cartridge goes into a Nintendo 64. The game stays on its tab and starts exactly as before, and *Automatic* brings its own look back. Asked for in [issue 34](https://github.com/XeN-Made/Orion-Media-Center/issues/34). Thank you!\n\n### Fixed\n- **Very large libraries**: ORION's memory now grows when it is needed. Reading many thousand games while a RomM list comes in could fill it, which can end ORION.\n- **Crash notes**: should ORION crash, it now writes down where it happened. The note is in the ZIP of *Share your logs*, which makes a bug report much more useful.\n\n### Good to know\n- No native speaker has read the Japanese and Chinese texts yet. If something reads wrong, tell us on [Discord](https://discord.gg/SS7N7ukzQv) or in an [issue](https://github.com/XeN-Made/Orion-Media-Center/issues).\n- 3,055 automated tests pass, and the console choice was tried on a PS5 with a recompiled game and a homebrew title.\n\n### Links\n- Site: https://xen-made.github.io/Orion-Media-Center/\n- Questions and bug reports: [ORION Discord](https://discord.gg/SS7N7ukzQv), #bug-reports. Settings, About, *Share your logs* gives all of ORION's logs as one ZIP."
       },
       "pins": [
+        {
+          "tag": "01.401.000",
+          "asset": "PPSA99062.zip",
+          "size": 66912736,
+          "sha256": "2b1f66eb7799a2b3dad3ab6f373d3c9213f570a8eb52cc25e9358fa5e90e9590",
+          "content_version": "01.401.000",
+          "title_name": "ORION Media Center"
+        },
         {
           "tag": "01.400.000",
           "asset": "PPSA99062.zip",
@@ -6145,14 +6161,6 @@
           "size": 42646598,
           "sha256": "f8303cfe41a520daeffc7a190fdf68ad94a731665925253ed15b1b7acf79ced6",
           "content_version": "01.201.000",
-          "title_name": "ORION Media Center"
-        },
-        {
-          "tag": "01.200.000",
-          "asset": "PPSA99062.zip",
-          "size": 42642819,
-          "sha256": "7bfb2ef0ef072ff54e12de26a642381a6eb31df2b50d9c2a3135bf8b9b120290",
-          "content_version": "01.200.000",
           "title_name": "ORION Media Center"
         }
       ]
